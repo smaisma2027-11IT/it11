@@ -47,7 +47,7 @@ h2 { margin-top: 0; color: var(--primary-dark); font-size: 1.28rem; border-botto
 .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); }
 .action-btn { background: var(--primary); color: #fff; border: none; padding: 11px 20px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
 .action-btn:hover { background: var(--primary-dark); }
-.certificate { display: none; margin-top: 20px; padding: 24px; border: 3px double var(--primary); border-radius: 16px; background: #f0f9ff; text-align: center; }
+.certificate { display: none; margin-top: 20px; text-align: center; }
 .student-input { padding: 10px 14px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 1rem; width: 260px; max-width: 100%; margin-left: 8px; }
 .status-banner { margin-top: 14px; padding: 14px; border-radius: 10px; font-weight: 600; }
 .status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
@@ -60,13 +60,48 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.quiz-opt:disabled { cursor: default; color: inherit; }
+.certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.certificate::before { content: ""; position: absolute; inset: 9px; border: 1px solid #d4a73c; border-radius: 8px; pointer-events: none; }
+.certificate .corner { position: absolute; width: 84px; height: 84px; pointer-events: none; }
+.certificate .c1 { top: 0; right: 0; transform: scaleX(-1); }
+.certificate .c2 { top: 0; left: 0; }
+.certificate .c3 { bottom: 0; right: 0; transform: scale(-1); }
+.certificate .c4 { bottom: 0; left: 0; transform: scaleY(-1); }
+.cert-body { position: relative; }
+.cert-body p { margin: 0 0 12px; }
+.cert-medal { width: 64px; height: 64px; display: block; margin: 0 auto 8px; }
+.cert-title { margin: 0 0 6px; font-size: 1.7rem; color: var(--primary-dark); }
+.cert-rule { width: 150px; height: 2px; margin: 0 auto 18px; background: linear-gradient(90deg, transparent, #d4a73c, transparent); }
+#cert-student-name { display: inline-block; min-width: 240px; max-width: 100%; margin: 0 0 16px; padding: 0 20px 6px; font-size: 1.9rem; color: #0f172a; border: none; border-bottom: 1px dashed #d4a73c; }
+#cert-score { display: inline-block; padding: 6px 22px; border-radius: 999px; background: #e0f2fe; color: var(--primary-dark); font-weight: 700; }
+#cert-meta { color: var(--muted); font-size: 0.92rem; }
+@media print {
+  /* هامش صفري يخفي عنوان الملف والتاريخ اللذين يضيفهما المتصفح */
+  @page { size: A4 landscape; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .container { max-width: none; margin: 0; }
+  header, .tabs, #sec-2 > *:not(#cert-box), .no-print { display: none !important; }
+  .section { border: none; box-shadow: none; padding: 0; border-radius: 0; }
+  .certificate { box-sizing: border-box; width: calc(100vw - 24mm); height: calc(100vh - 24mm); margin: 12mm; padding: 14mm 24mm; break-inside: avoid; }
+  #cert-box[style*="block"] { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+  .certificate .corner { width: 38mm; height: 38mm; }
+  .cert-body { width: 100%; font-size: 15pt; }
+  .cert-body p { margin-bottom: 6mm; }
+  .cert-medal { width: 26mm; height: 26mm; margin-bottom: 4mm; }
+  .cert-title { font-size: 30pt; }
+  .cert-rule { width: 80mm; margin-bottom: 8mm; }
+  #cert-student-name { font-size: 30pt; min-width: 110mm; margin-bottom: 8mm; }
+  #cert-score { font-size: 16pt; }
+  #cert-meta { font-size: 12pt; margin-bottom: 0; }
+}
 </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="top-nav">
-        <span class="badge">الأسبوع 2 (2026/1/15-11) | الصف الحادي عشر - المسار التكنولوجي</span>
+        <span class="badge">الأسبوع 2 (2027/1/14-10) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (2): تخطيط نطاق ووقت المشروع (الجزء 1)</h1>
@@ -96,14 +131,24 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
       <div id="quiz-container"></div>
       <div style="margin-top:20px; border-top:1px solid #e2e8f0; padding-top:16px;">
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." />
-        <button class="action-btn" onclick="generateCertificate('الدرس (2): تخطيط نطاق ووقت المشروع (الجزء 1)', 533)">إصدار بطاقة إنجاز النشاط</button>
+        <button class="action-btn" onclick="generateCertificate()">إصدار بطاقة إنجاز النشاط</button>
       </div>
       <div class="certificate" id="cert-box">
-        <h3 style="color:var(--primary-dark); margin-top:0;">شهادة إتمام النشاط التربوي</h3>
-        <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
-        <h2 id="cert-student-name" style="border:none; color:#0f172a; margin:8px 0;"></h2>
-        <p>قد أتمّ بنجاح نشاط <strong>الدرس (2): تخطيط نطاق ووقت المشروع (الجزء 1)</strong> (الأسبوع 2).</p>
-        <p id="cert-score" style="font-weight:bold; color:var(--success);"></p>
+        <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
+        <div class="cert-body">
+          <svg class="cert-medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 36 15 61l9-4 6 6 4-22zM42 36l7 25-9-4-6 6-4-22z" fill="#0284c7"/><circle cx="32" cy="24" r="21" fill="#d4a73c"/><circle cx="32" cy="24" r="16.5" fill="#fff"/><path d="m32 12 3.6 7.6 8.3 1.1-6.1 5.7 1.6 8.3-7.4-4.1-7.4 4.1 1.6-8.3-6.1-5.7 8.3-1.1z" fill="#d4a73c"/></svg>
+          <h3 class="cert-title">شهادة إتمام النشاط التربوي</h3>
+          <div class="cert-rule"></div>
+          <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
+          <h2 id="cert-student-name"></h2>
+          <p>قد أتمّ نشاط <strong>الدرس (2): تخطيط نطاق ووقت المشروع (الجزء 1)</strong> (الأسبوع 2).</p>
+          <p><span id="cert-score"></span></p>
+          <p id="cert-meta"></p>
+          <div class="no-print">
+            <button class="action-btn" onclick="printCertificate()">طباعة / حفظ PDF</button>
+            <button class="choice-btn" onclick="retryQuiz()">إعادة المحاولة</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -115,27 +160,40 @@ function switchTab(index) {
   document.querySelectorAll(".section").forEach((s, i) => s.classList.toggle("active", i === index));
 }
 let quizScore = 0;
+let quizTotal = 0;
+let quizAttempt = 1;
+let quizItems = [];
 const quizAnswered = new Set();
 function initQuiz(quizData) {
+  quizItems = quizData; quizTotal = quizData.length; quizScore = 0; quizAnswered.clear();
   const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
   quizData.forEach((item, qIdx) => {
     const card = document.createElement("div");
     card.className = "quiz-card";
     card.innerHTML = `<strong>${item.q}</strong>`;
     const optsDiv = document.createElement("div");
     optsDiv.className = "quiz-options";
-    item.options.forEach((opt, oIdx) => {
+    // خلط ترتيب الخيارات في كل مرة
+    const order = item.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    order.forEach((oIdx) => {
       const btn = document.createElement("button");
       btn.className = "quiz-opt";
-      btn.textContent = opt;
+      btn.textContent = item.options[oIdx];
+      btn.dataset.ok = oIdx === item.answer ? "1" : "0";
       btn.onclick = () => {
-        optsDiv.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("correct", "wrong"));
-        if (oIdx === item.answer) {
-          btn.classList.add("correct");
-          if (!quizAnswered.has(qIdx)) { quizAnswered.add(qIdx); quizScore++; }
-        } else {
-          btn.classList.add("wrong");
-        }
+        // تُحتسب الإجابة الأولى فقط، ثم تظهر الإجابة الصحيحة
+        if (quizAnswered.has(qIdx)) return;
+        quizAnswered.add(qIdx);
+        if (oIdx === item.answer) quizScore++; else btn.classList.add("wrong");
+        optsDiv.querySelectorAll(".quiz-opt").forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.ok === "1") b.classList.add("correct");
+        });
       };
       optsDiv.appendChild(btn);
     });
@@ -143,12 +201,30 @@ function initQuiz(quizData) {
     container.appendChild(card);
   });
 }
-function generateCertificate(topicTitle, totalQ) {
+function retryQuiz() {
+  quizAttempt++;
+  document.getElementById("cert-box").style.display = "none";
+  initQuiz(quizItems);
+  document.getElementById("quiz-container").scrollIntoView();
+}
+function generateCertificate() {
   const name = document.getElementById("student-name").value.trim();
   if (!name) { alert("يرجى كتابة اسم الطالب أولاً."); return; }
+  if (quizAnswered.size < quizTotal) { alert(`أجب عن جميع الأسئلة أولاً (أجبت عن ${quizAnswered.size} من ${quizTotal}).`); return; }
+  const d = new Date();
   document.getElementById("cert-student-name").textContent = name;
-  document.getElementById("cert-score").textContent = `درجة التحقق من الفهم: ${quizScore} من ${totalQ}`;
+  document.getElementById("cert-score").textContent = `درجة التحقق من الفهم: ${quizScore} من ${quizTotal}`;
+  document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
+  document.getElementById("cert-box").scrollIntoView();
+}
+function printCertificate() {
+  // عنوان الصفحة يصبح الاسم المقترح لملف PDF
+  const old = document.title;
+  const name = document.getElementById("cert-student-name").textContent.replace(/[\\/:*?"<>|]/g, " ").trim();
+  document.title = `الأسبوع 2 - ${name}`;
+  window.addEventListener("afterprint", () => { document.title = old; }, { once: true });
+  window.print();
 }
 
     const quizData = [

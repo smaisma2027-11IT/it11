@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأسبوع 11 | مراجعة شاملة لاختبارات منتصف الفصل الدراسي الثاني</title>
+  <style>
+:root {
+  --bg: #f0f7ff;
+  --card: #ffffff;
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --accent: #0ea5e9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --border: #bae6fd;
+}
+* { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+body { margin: 0; background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%); color: var(--text); line-height: 1.7; padding: 20px; }
+.container { max-width: 960px; margin: 0 auto; }
+header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08); border-top: 6px solid var(--primary); }
+.top-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.home-link { text-decoration: none; background: #e0f2fe; color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+.badge { display: inline-block; background: #e0f2fe; color: var(--primary-dark); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+h1 { margin: 8px 0 4px; font-size: 1.6rem; color: var(--primary-dark); }
+.subtitle { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { flex: 1; min-width: 190px; padding: 13px 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 12px; font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
+.section { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+.section.active { display: block; }
+h2 { margin-top: 0; color: var(--primary-dark); font-size: 1.28rem; border-bottom: 2px solid #e0f2fe; padding-bottom: 10px; }
+.item-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.choice-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.choice-btn:hover { background: #f0f9ff; }
+.choice-btn.ok { background: var(--success); color: #fff; border-color: var(--success); }
+.choice-btn.bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+.quiz-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.quiz-options { display: grid; gap: 8px; margin-top: 10px; }
+.quiz-opt { text-align: right; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.95rem; }
+.quiz-opt:hover { background: #f0f9ff; }
+.quiz-opt.correct { background: #dcfce7; border-color: var(--success); font-weight: 700; }
+.quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); }
+.action-btn { background: var(--primary); color: #fff; border: none; padding: 11px 20px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+.action-btn:hover { background: var(--primary-dark); }
+.certificate { display: none; margin-top: 20px; text-align: center; }
+.student-input { padding: 10px 14px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 1rem; width: 260px; max-width: 100%; margin-left: 8px; }
+.status-banner { margin-top: 14px; padding: 14px; border-radius: 10px; font-weight: 600; }
+.status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.status-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.status-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+.box-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+input[type="range"], input[type="number"], select { padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+.quiz-opt:disabled { cursor: default; color: inherit; }
+.certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.certificate::before { content: ""; position: absolute; inset: 9px; border: 1px solid #d4a73c; border-radius: 8px; pointer-events: none; }
+.certificate .corner { position: absolute; width: 84px; height: 84px; pointer-events: none; }
+.certificate .c1 { top: 0; right: 0; transform: scaleX(-1); }
+.certificate .c2 { top: 0; left: 0; }
+.certificate .c3 { bottom: 0; right: 0; transform: scale(-1); }
+.certificate .c4 { bottom: 0; left: 0; transform: scaleY(-1); }
+.cert-body { position: relative; }
+.cert-body p { margin: 0 0 12px; }
+.cert-medal { width: 64px; height: 64px; display: block; margin: 0 auto 8px; }
+.cert-title { margin: 0 0 6px; font-size: 1.7rem; color: var(--primary-dark); }
+.cert-rule { width: 150px; height: 2px; margin: 0 auto 18px; background: linear-gradient(90deg, transparent, #d4a73c, transparent); }
+#cert-student-name { display: inline-block; min-width: 240px; max-width: 100%; margin: 0 0 16px; padding: 0 20px 6px; font-size: 1.9rem; color: #0f172a; border: none; border-bottom: 1px dashed #d4a73c; }
+#cert-score { display: inline-block; padding: 6px 22px; border-radius: 999px; background: #e0f2fe; color: var(--primary-dark); font-weight: 700; }
+#cert-meta { color: var(--muted); font-size: 0.92rem; }
+@media print {
+  /* هامش صفري يخفي عنوان الملف والتاريخ اللذين يضيفهما المتصفح */
+  @page { size: A4 landscape; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .container { max-width: none; margin: 0; }
+  header, .tabs, #sec-2 > *:not(#cert-box), .no-print { display: none !important; }
+  .section { border: none; box-shadow: none; padding: 0; border-radius: 0; }
+  .certificate { box-sizing: border-box; width: calc(100vw - 24mm); height: calc(100vh - 24mm); margin: 12mm; padding: 14mm 24mm; break-inside: avoid; }
+  #cert-box[style*="block"] { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+  .certificate .corner { width: 38mm; height: 38mm; }
+  .cert-body { width: 100%; font-size: 15pt; }
+  .cert-body p { margin-bottom: 6mm; }
+  .cert-medal { width: 26mm; height: 26mm; margin-bottom: 4mm; }
+  .cert-title { font-size: 30pt; }
+  .cert-rule { width: 80mm; margin-bottom: 8mm; }
+  #cert-student-name { font-size: 30pt; min-width: 110mm; margin-bottom: 8mm; }
+  #cert-score { font-size: 16pt; }
+  #cert-meta { font-size: 12pt; margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-nav">
+        <span class="badge">الأسبوع 11 (2027/3/18-14) | الصف الحادي عشر - المسار التكنولوجي</span>
+        <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
+      </div>
+      <h1>مراجعة شاملة لاختبارات منتصف الفصل الدراسي الثاني</h1>
+      <p class="subtitle">مراجعة الوحدتين الأولى والثالثة (إدارة المشاريع + شمولية التصميم)</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">1. بطاقات المراجعة السريعة</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. تصنيف المفاهيم الشامل</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار التجريبي</button>
+    </div>
+
+    <section class="section active" id="sec-0">
+      <h2>أولاً: بطاقات المراجعة السريعة (اضغط لإظهار الإجابة)</h2>
+    <div class="grid-2">
+      <div class="box-panel"><strong>س1: ما عناصر مثلث إدارة المشاريع؟</strong><p id="a1" style="display:none; color:var(--primary-dark); font-weight:700;">النطاق (Scope)، الزمن (Time)، والتكلفة (Cost)، ويتوسطها الجودة.</p><button class="choice-btn" onclick="document.getElementById('a1').style.display='block'">إظهار الإجابة</button></div>
+      <div class="box-panel"><strong>س2: ما المقصود بنظرية البجعة السوداء؟</strong><p id="a2" style="display:none; color:var(--primary-dark); font-weight:700;">أحداث نادرة وغير متوقعة ذات أثر كبير جداً على تكلفة المشروع وجدوله.</p><button class="choice-btn" onclick="document.getElementById('a2').style.display='block'">إظهار الإجابة</button></div>
+      <div class="box-panel"><strong>س3: قارن بين خوارزمية FCFS و SJF؟</strong><p id="a3" style="display:none; color:var(--primary-dark); font-weight:700;">FCFS تنفذ من يصل أولاً، بينما SJF تنفذ العملية الأقصر وقتاً أولاً.</p><button class="choice-btn" onclick="document.getElementById('a3').style.display='block'">إظهار الإجابة</button></div>
+      <div class="box-panel"><strong>س4: ما الفرق بين UI و UX؟</strong><p id="a4" style="display:none; color:var(--primary-dark); font-weight:700;">UI هي الواجهة البصرية التي يراها المستخدم، وUX هي الشعور وسهولة التفاعل الكلية.</p><button class="choice-btn" onclick="document.getElementById('a4').style.display='block'">إظهار الإجابة</button></div>
+    </div>
+    </section>
+
+    <section class="section" id="sec-1">
+      <h2>ثانياً: فرز المفاهيم بين الوحدة الأولى والوحدة الثالثة</h2>
+    <div id="list-w12"></div>
+    <p id="sum-w12" style="font-weight:700; color:var(--primary-dark);"></p>
+    </section>
+
+    <section class="section" id="sec-2">
+      <h2>ثالثاً: اختبر فهمك وأصدر بطاقة الإنجاز</h2>
+      <div id="quiz-container"></div>
+      <div style="margin-top:20px; border-top:1px solid #e2e8f0; padding-top:16px;">
+        <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." />
+        <button class="action-btn" onclick="generateCertificate()">إصدار بطاقة إنجاز النشاط</button>
+      </div>
+      <div class="certificate" id="cert-box">
+        <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
+        <div class="cert-body">
+          <svg class="cert-medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 36 15 61l9-4 6 6 4-22zM42 36l7 25-9-4-6 6-4-22z" fill="#0284c7"/><circle cx="32" cy="24" r="21" fill="#d4a73c"/><circle cx="32" cy="24" r="16.5" fill="#fff"/><path d="m32 12 3.6 7.6 8.3 1.1-6.1 5.7 1.6 8.3-7.4-4.1-7.4 4.1 1.6-8.3-6.1-5.7 8.3-1.1z" fill="#d4a73c"/></svg>
+          <h3 class="cert-title">شهادة إتمام النشاط التربوي</h3>
+          <div class="cert-rule"></div>
+          <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
+          <h2 id="cert-student-name"></h2>
+          <p>قد أتمّ نشاط <strong>مراجعة شاملة لاختبارات منتصف الفصل الدراسي الثاني</strong> (الأسبوع 11).</p>
+          <p><span id="cert-score"></span></p>
+          <p id="cert-meta"></p>
+          <div class="no-print">
+            <button class="action-btn" onclick="printCertificate()">طباعة / حفظ PDF</button>
+            <button class="choice-btn" onclick="retryQuiz()">إعادة المحاولة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    
+function switchTab(index) {
+  document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === index));
+  document.querySelectorAll(".section").forEach((s, i) => s.classList.toggle("active", i === index));
+}
+let quizScore = 0;
+let quizTotal = 0;
+let quizAttempt = 1;
+let quizItems = [];
+const quizAnswered = new Set();
+function initQuiz(quizData) {
+  quizItems = quizData; quizTotal = quizData.length; quizScore = 0; quizAnswered.clear();
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  quizData.forEach((item, qIdx) => {
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    card.innerHTML = `<strong>${item.q}</strong>`;
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "quiz-options";
+    // خلط ترتيب الخيارات في كل مرة
+    const order = item.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    order.forEach((oIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "quiz-opt";
+      btn.textContent = item.options[oIdx];
+      btn.dataset.ok = oIdx === item.answer ? "1" : "0";
+      btn.onclick = () => {
+        // تُحتسب الإجابة الأولى فقط، ثم تظهر الإجابة الصحيحة
+        if (quizAnswered.has(qIdx)) return;
+        quizAnswered.add(qIdx);
+        if (oIdx === item.answer) quizScore++; else btn.classList.add("wrong");
+        optsDiv.querySelectorAll(".quiz-opt").forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.ok === "1") b.classList.add("correct");
+        });
+      };
+      optsDiv.appendChild(btn);
+    });
+    card.appendChild(optsDiv);
+    container.appendChild(card);
+  });
+}
+function retryQuiz() {
+  quizAttempt++;
+  document.getElementById("cert-box").style.display = "none";
+  initQuiz(quizItems);
+  document.getElementById("quiz-container").scrollIntoView();
+}
+function generateCertificate() {
+  const name = document.getElementById("student-name").value.trim();
+  if (!name) { alert("يرجى كتابة اسم الطالب أولاً."); return; }
+  if (quizAnswered.size < quizTotal) { alert(`أجب عن جميع الأسئلة أولاً (أجبت عن ${quizAnswered.size} من ${quizTotal}).`); return; }
+  const d = new Date();
+  document.getElementById("cert-student-name").textContent = name;
+  document.getElementById("cert-score").textContent = `درجة التحقق من الفهم: ${quizScore} من ${quizTotal}`;
+  document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
+  document.getElementById("cert-box").style.display = "block";
+  document.getElementById("cert-box").scrollIntoView();
+}
+function printCertificate() {
+  // عنوان الصفحة يصبح الاسم المقترح لملف PDF
+  const old = document.title;
+  const name = document.getElementById("cert-student-name").textContent.replace(/[\\/:*?"<>|]/g, " ").trim();
+  document.title = `الأسبوع 11 - ${name}`;
+  window.addEventListener("afterprint", () => { document.title = old; }, { once: true });
+  window.print();
+}
+
+    const quizData = [
+      { q: "1. في مصفوفة أيزنهاور، ماذا نفعل بالمهام (المهمة وغير العاجلة)؟", options: ["نُجدولها ونخطط لتنفيذها بتركيز", "نحذفها فوراً", "نفوّضها دون متابعة"], answer: 0 },
+      { q: "2. أي خوارزمية جدولة تعطي كل عملية شريحة زمنية متساوية (Time Quantum)؟", options: ["Round Robin", "FCFS", "SJF"], answer: 0 },
+      { q: "3. إضافة نص بديل للصور (Alt Text) يخدم بالدرجة الأولى:", options: ["المستخدمين المكفوفين وضعاف البصر عبر قارئات الشاشة", "زيادة حجم الملف فقط", "تسريع المعالج"], answer: 0 }
+    ];
+    initQuiz(quizData);
+    
+    const w12Data = [
+      { n: "تحديد المعالم الرئيسة (Milestones) وتبعيات المهام في GanttProject", t: "u1" },
+      { n: "توفير خيارات التباين العالي وقارئ الشاشة لذوي الاحتياجات الخاصة", t: "u3" },
+      { n: "خوارزميات جدولة العمليات في وحدة المعالجة المركزية (CPU)", t: "u1" },
+      { n: "مقارنة نظام ملفات Windows بنظام ملفات Android", t: "u3" }
+    ];
+    let w12Hits = 0; const w12Set = new Set();
+    w12Data.forEach((it, i) => {
+      const d = document.createElement("div"); d.className = "item-row";
+      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
+        <button class="choice-btn" onclick="chkW12(${i},'u1',this)">الوحدة 1: إدارة المشاريع</button>
+        <button class="choice-btn" onclick="chkW12(${i},'u3',this)">الوحدة 3: شمولية التصميم</button></div>`;
+      document.getElementById("list-w12").appendChild(d);
+    });
+    function chkW12(i, c, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
+      const ok = w12Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
+      if (ok && !w12Set.has(i)) { w12Set.add(i); w12Hits++; } else if (!ok && w12Set.has(i)) { w12Set.delete(i); w12Hits--; }
+      document.getElementById("sum-w12").textContent = `النتيجة: ${w12Hits} من ${w12Data.length}`;
+    }
+    
+  </script>
+</body>
+</html>
