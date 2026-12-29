@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 21 | تقييم المشاريع النهائية والمراجعة الشاملة للفصل الثاني</title>
+  <title>الأسبوع 21 | مراجعة المشروع وأدوات الفصل الدراسي الثاني</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -105,52 +105,46 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 21 (2027/5/27-23) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>تقييم المشاريع النهائية والمراجعة الشاملة للفصل الثاني</h1>
-      <p class="subtitle">استكمال المشاريع + مراجعة شاملة لاختبارات نهاية الفصل الدراسي الثاني</p>
+      <h1>مراجعة المشروع وأدوات الفصل الدراسي الثاني</h1>
+      <p class="subtitle">المراجعة النهائية — المرجع: كتاب الطالب، ص 7، 65، 164، 281، 328</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. قائمة التحقق النهائية للمشروع</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. المراجعة الشاملة للمنهج</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. خطوات مشروع الوحدة</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. أدوات الفصل الدراسي</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-      <h2>أولاً: بطاقة التسليم النهائي لمشروع التطبيق الذكي</h2>
-    <p>تأكد من استيفاء جميع متطلبات المشروع العملي قبل المناقشة والتقييم النهائي:</p>
-    <div class="box-panel">
-      <div class="item-row"><span><strong>1. تعدد الشاشات وعمل أزرار التنقل بسلاسة</strong></span><input type="checkbox" id="f1" checked onchange="calcW20()" /></div>
-      <div class="item-row"><span><strong>2. تفعيل وظائف التكبير والتصغير وتغيير الألوان</strong></span><input type="checkbox" id="f2" checked onchange="calcW20()" /></div>
-      <div class="item-row"><span><strong>3. تفعيل ميزة تحويل النص إلى كلام (Text-to-Speech)</strong></span><input type="checkbox" id="f3" checked onchange="calcW20()" /></div>
-      <div class="item-row"><span><strong>4. تصدير ملف APK وتجربته بنجاح على الهاتف</strong></span><input type="checkbox" id="f4" onchange="calcW20()" /></div>
-      <div id="w20-banner" class="status-banner status-warn">جاهزية التسليم: 75% — تبقّى تصدير ملف APK وتجربته النهائية.</div>
-    </div>
+    <h2>أولاً: مشروع الوحدة: تطبيق بإمكانية وصول لضعاف البصر</h2>
+    <p>حدّد الخطوات التي أنجزتها من مشروع تطبيق الملاعب في الدوحة:</p>
+    <div class="box-panel"><label class="item-row"><span><strong>1. البحث عن معلومات وصور الملعبين</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><label class="item-row"><span><strong>2. نموذج منخفض الدقة على الورق</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><label class="item-row"><span><strong>3. نموذج متوسط الدقة في Pencil Project</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><label class="item-row"><span><strong>4. تطبيق من ثلاث شاشات في MIT App Inventor</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><label class="item-row"><span><strong>5. أزرار Zoom In و Zoom Out</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><label class="item-row"><span><strong>6. حفظ التطبيق وتشغيله واختباره</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><div id="chk-out" class="status-banner status-warn" role="status"></div></div><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 328</p>
     </section>
 
     <section class="section" id="sec-1">
-      <h2>ثانياً: تصنيف الأدوات البرمجية المستخدمة طوال الفصل الدراسي</h2>
-    <div id="list-w20"></div>
-    <p id="sum-w20" style="font-weight:700; color:var(--primary-dark);"></p>
+    <h2>ثانياً: فيمَ استخدمنا كل برنامج؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 18، 65، 164، 281</p>
     </section>
 
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -160,7 +154,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>تقييم المشاريع النهائية والمراجعة الشاملة للفصل الثاني</strong> (الأسبوع 21).</p>
+          <p>قد أتمّ نشاط <strong>مراجعة المشروع وأدوات الفصل الدراسي الثاني</strong> (الأسبوع 21).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -227,7 +221,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -252,7 +246,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -260,7 +254,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -279,42 +273,43 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "أي برنامج يُستخدم لإدارة المهام والجدول الزمني وتعيين الموارد في الوحدة الأولى؟", "options": ["GanttProject", "Pencil Project", "MIT App Inventor"], "answer": 0},
-  {"q": "أي أداة تُستخدم لبناء تطبيقات الهواتف الذكية باللبنات البرمجية في الوحدة الثالثة؟", "options": ["MIT App Inventor", "GanttProject", "Pencil Project"], "answer": 0},
-  {"q": "ما الهدف الأسمى لوحدة شمولية التصميم؟", "options": ["استفادة جميع الفئات من التكنولوجيا", "زيادة عدد الشاشات في كل تطبيق", "تخصيص التطبيقات للمستخدم الخبير"], "answer": 0},
-  {"q": "أي أداة استُخدمت لتصميم النماذج الأولية قبل البرمجة؟", "options": ["Pencil Project", "GanttProject", "MIT App Inventor"], "answer": 0},
-  {"q": "أي مما يلي من متطلبات التسليم النهائي لمشروع التطبيق؟", "options": ["تصدير ملف APK وتجربته على الهاتف", "رسم مخطط الشبكة للمهام والتبعيات", "إعداد خطة المشتريات مع الموردين"], "answer": 0}
+  {"q": "ما البرنامج المستخدم لإدارة المشاريع وإنشاء مخطط Gantt؟", "options": ["GanttProject", "Pencil Project", "MIT App Inventor"], "answer": 0},
+  {"q": "ما البرنامج المستخدم لإنشاء برنامج تطبيق الهاتف الذكي؟", "options": ["MIT App Inventor", "Pencil Project", "Microsoft Excel"], "answer": 0},
+  {"q": "من كم شاشة يتكون تطبيق مشروع الوحدة الثالثة؟", "options": ["ثلاث شاشات", "شاشة واحدة", "خمس شاشات"], "answer": 0},
+  {"q": "ما الأداة المستخدمة لإنشاء نموذج أولي متوسط الدقة؟", "options": ["Pencil Project", "GanttProject", "aiStarter"], "answer": 0},
+  {"q": "ما البرنامج المستخدم لمقارنة الميزانية المتوقعة بالتكلفة الفعلية؟", "options": ["Microsoft Excel", "GanttProject", "Pencil Project"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-    function calcW20() {
-      const n = ['f1','f2','f3','f4'].filter(id => document.getElementById(id).checked).length;
-      const pct = n * 25;
-      const b = document.getElementById("w20-banner");
-      if (pct === 100) { b.className = "status-banner status-ok"; b.textContent = "جاهزية التسليم: 100% — مشروعك مكتمل وجاهز للمناقشة والتقييم النهائي!"; }
-      else { b.className = "status-banner status-warn"; b.textContent = `جاهزية التسليم: ${pct}% — يرجى استكمال المتطلبات المتبقية قبل التقييم.`; }
-    }
-    const w20Data = [
-      { n: "GanttProject", t: "pm" },
-      { n: "Pencil Project", t: "proto" },
-      { n: "MIT App Inventor", t: "app" }
-    ];
-    let w20Hits = 0; const w20Set = new Set();
-    w20Data.forEach((it, i) => {
-      const d = document.createElement("div"); d.className = "item-row";
-      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-        <button class="choice-btn" onclick="chkW20(${i},'pm',this)">إدارة المشاريع والجدولة</button>
-        <button class="choice-btn" onclick="chkW20(${i},'proto',this)">تصميم النماذج الأولية</button>
-        <button class="choice-btn" onclick="chkW20(${i},'app',this)">برمجة تطبيقات الهواتف</button></div>`;
-      document.getElementById("list-w20").appendChild(d);
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
     });
-    function chkW20(i, c, btn) {
-      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-      const ok = w20Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-      if (ok && !w20Set.has(i)) { w20Set.add(i); w20Hits++; } else if (!ok && w20Set.has(i)) { w20Set.delete(i); w20Hits--; }
-      document.getElementById("sum-w20").textContent = `النتيجة: ${w20Hits} من ${w20Data.length}`;
-    }
-    
+    row.appendChild(g); list.appendChild(row);
+  });
+}
+function calcChk() {
+  const all = document.querySelectorAll(".chk"), n = document.querySelectorAll(".chk:checked").length;
+  const b = document.getElementById("chk-out");
+  b.className = "status-banner " + (n === all.length ? "status-ok" : "status-warn");
+  b.textContent = n === all.length ? "أحسنت! اكتملت خطوات مشروع الوحدة." : `أكملت ${n} من ${all.length}. استكمل العناصر المتبقية.`;
+}
+calcChk();
+makeSort("list-a", "sum-a", [["GanttProject", "g"], ["Pencil Project", "p"], ["MIT App Inventor", "a"], ["Microsoft Excel", "e"]], {"g": "إدارة مهام المشروع", "p": "المخططات والنماذج الأولية", "a": "تطوير تطبيق الهاتف", "e": "الميزانية والتنسيق الشرطي"});
+
   </script>
 </body>
 </html>

@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -104,45 +106,45 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (1): الفجوة الرقمية وإتاحة الوصول</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — نشاط تربوي تفاعلي</p>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — المرجع: كتاب الطالب، ص 214–234</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. عوامل الفجوة الرقمية وحلولها</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. إتاحة الوصول لذوي الاحتياجات</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. العوامل المؤثرة على الفجوة</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. إتاحة الوصول إلى الويب</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: عوامل الفجوة الرقمية وحلولها</h2>
-<p>في الوحدة الثالثة (شمولية التصميم)، صنّف كل عامل أو مبادرة ضمن الفئة الصحيحة:</p>
-<div id="gap-list"></div>
-<p id="gap-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>أولاً: ما العامل المؤثر على الفجوة الرقمية؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 216–217</p>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: مبادئ إتاحة الوصول لذوي الاحتياجات الخاصة (Accessibility)</h2>
-<p>عند تطوير مواقع وتطبيقات الويب، اختر الميزة التقنية التي تحل كل تحدٍّ:</p>
-<div id="acc-list"></div>
-<p id="acc-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>ثانياً: ما المبدأ الذي يسهّل وصول كل مستخدم إلى الموقع؟</h2>
+    <div id="list-b"></div>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 225–227</p>
+    </section>
+
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -219,7 +221,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -244,7 +246,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -252,7 +254,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -271,54 +273,36 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما المقصود بالفجوة الرقمية (Digital Divide)؟", "options": ["التفاوت في الوصول إلى التكنولوجيا واستخدامها", "الاختلاف في سرعة المعالج وسعة الذاكرة", "الانقطاع المؤقت في خدمة الإنترنت بالمدرسة"], "answer": 0},
-  {"q": "أي مما يلي يسهل إمكانية الوصول في مواقع الويب؟", "options": ["نصوص بديلة للصور وتباين ألوان مناسب", "خطوط صغيرة وألوان متقاربة مع الخلفية", "مقاطع صوتية دون نصوص مرافقة لها"], "answer": 0},
-  {"q": "شمولية التصميم (Universal Design) تهدف إلى إنتاج:", "options": ["منتجات يستطيع الجميع استخدامها", "منتجات مخصصة لفئة عمرية واحدة", "منتجات تعمل على نوع جهاز واحد"], "answer": 0},
-  {"q": "أي مما يلي سبب من أسباب الفجوة الرقمية؟", "options": ["ارتفاع تكلفة الأجهزة واشتراكات الإنترنت", "توفير نقاط اتصال مجانية في المجتمع", "إنشاء مراكز للتدريب على المهارات الرقمية"], "answer": 0},
-  {"q": "ما الميزة الأنسب لمستخدم ضعيف السمع يشاهد فيديو تعليمياً؟", "options": ["الترجمة النصية المغلقة", "النص البديل للصور", "تكبير الخط والتباين"], "answer": 0}
+  {"q": "ما الفجوة الرقمية؟", "options": ["التفاوت في الوصول إلى الحواسيب والمعلومات والإنترنت", "الاختلاف في سرعة المعالجات وسعة الذاكرة بين الأجهزة", "الاختلاف بين أنظمة تشغيل الهواتف والحواسيب المكتبية"], "answer": 0},
+  {"q": "أي مما يلي من حلول الفجوة الرقمية في جانب التكلفة؟", "options": ["خفض تكلفة الأجهزة والاتصال بالإنترنت", "رفع التعرفة الجمركية على الأدوات الرقمية", "بناء الشبكات في المناطق الحضرية فقط"], "answer": 0},
+  {"q": "ما المقصود بإمكانية الوصول؟", "options": ["تصميم منتجات يمكن لجميع الأشخاص استخدامها", "تصميم منتجات تعمل على الأجهزة الحديثة فقط", "تصميم منتجات تعمل دون اتصال بالإنترنت"], "answer": 0},
+  {"q": "ما وظيفة تطبيق RogerVoice؟", "options": ["تحويل الصوت إلى نص لمساعدة الصم", "وصف ما حول الشخص باستخدام الكاميرا", "عرض الأماكن المهيأة للكراسي المتحركة"], "answer": 0},
+  {"q": "ما مكونات التفاعل بين الإنسان والحاسوب (HCI)؟", "options": ["المستخدم والحاسوب وحلقة التفاعل", "المعالج والذاكرة ونظام التشغيل", "الألوان والخطوط وأشكال الأزرار"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-const gapData = [
-  { n: "ارتفاع تكلفة الأجهزة واشتراكات الإنترنت في المناطق النائية", t: "cause" },
-  { n: "توفير نقاط اتصال مجانية ومراكز تدريب رقمي مجتمعية", t: "sol" },
-  { n: "نقص المهارات الرقمية ومحو الأمية التكنولوجية لدى كبار السن", t: "cause" },
-  { n: "دعم التطبيقات بالذكاء الاصطناعي والترجمة الفورية لذوي الإعاقة", t: "sol" }
-];
-let gHits = 0; const gSet = new Set();
-gapData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkGap(${i},'cause',this)">سبب للفجوة الرقمية</button>
-    <button class="choice-btn" onclick="chkGap(${i},'sol',this)">حل لتقليص الفجوة</button></div>`;
-  document.getElementById("gap-list").appendChild(d);
-});
-function chkGap(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = gapData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !gSet.has(i)) { gSet.add(i); gHits++; } else if (!ok && gSet.has(i)) { gSet.delete(i); gHits--; }
-  document.getElementById("gap-sum").textContent = `النتيجة: ${gHits} من ${gapData.length}`;
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
 }
-const accData = [
-  { n: "مستخدم مكفوف يتصفح موقعاً إلكترونياً ويحتاج لوصف الصور", t: "alt" },
-  { n: "مستخدم يعاني من ضعف البصر ويحتاج لقراءة النصوص بوضوح", t: "zoom" },
-  { n: "مستخدم ضعيف السمع يشاهد فيديو تعليمياً على المنصة", t: "cap" }
-];
-let acHits = 0; const acSet = new Set();
-accData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkAcc(${i},'alt',this)">النص البديل (Alt Text) وقارئ الشاشة</button>
-    <button class="choice-btn" onclick="chkAcc(${i},'zoom',this)">تباين الألوان وتكبير الخط</button>
-    <button class="choice-btn" onclick="chkAcc(${i},'cap',this)">الترجمة النصية المغلقة (Captions)</button></div>`;
-  document.getElementById("acc-list").appendChild(d);
-});
-function chkAcc(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = accData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !acSet.has(i)) { acSet.add(i); acHits++; } else if (!ok && acSet.has(i)) { acSet.delete(i); acHits--; }
-  document.getElementById("acc-sum").textContent = `النتيجة: ${acHits} من ${accData.length}`;
-}
+makeSort("list-a", "sum-a", [["معظم كبار السن بعيدون عن التكنولوجيا مقارنة بالأجيال الشابة", "g"], ["الحواسيب أقل توفراً لدى الأسر في المناطق الريفية", "l"], ["معرفة القراءة والكتابة تسهّل التعامل مع الحاسوب", "e"], ["للمجتمعات الأكثر ثراءً فرص أفضل في تبني التقنيات الجديدة", "m"], ["تختلف كمية نتائج البحث باختلاف اللغة المستخدمة", "n"]], {"e": "التعليم", "g": "العمر", "l": "الموقع الجغرافي", "m": "المستوى الاقتصادي", "n": "اللغة"});
+makeSort("list-b", "sum-b", [["يجد صعوبة في قراءة نص لونه قريب من لون الخلفية", "c"], ["يعتمد على قارئ الشاشة لمعرفة محتوى الصور", "a"], ["أصم ويريد فهم المعلومات الصوتية", "t"], ["قدراته الحركية محدودة ويصعب عليه استخدام الفأرة", "k"]], {"c": "زيادة تباين الألوان", "a": "نص بديل للصور", "t": "نسخة نصية من الصوت", "k": "التصفح بلوحة المفاتيح"});
 
   </script>
 </body>

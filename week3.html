@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -104,45 +106,46 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (2): تخطيط نطاق ووقت المشروع (الجزء 2)</h1>
-      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — نشاط تربوي تفاعلي</p>
+      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — المرجع: كتاب الطالب، ص 44–59</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. مصفوفة أيزنهاور للأولويات</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. المهام والمعالم الرئيسة</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. طريقة أيزنهاور</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. المعالم والمواعيد</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: مصفوفة أيزنهاور لتحديد أولويات المهام</h2>
-<p>صنّف مهام مشروعك التقني وفق <strong>طريقة أيزنهاور</strong> (عاجل/مهم):</p>
-<div id="eisen-list"></div>
-<p id="eisen-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>أولاً: طريقة أيزنهاور لتحديد أولويات المهام</h2>
+    <p>صنّف مهام مشروع مسابقة الروبوت حسب الأهمية والاستعجال:</p>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 45</p>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: التمييز بين المهمة العادية والمعلم الرئيس (Milestone)</h2>
-<p>في برنامج <strong>GanttProject</strong>، المعلم الرئيس (Milestone) مدته صفر ويمثل نقطة تحول مهمة. صنّف العناصر التالية:</p>
-<div id="mile-list"></div>
-<p id="mile-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>ثانياً: معلم رئيس أم موعد نهائي أم مسار حرج؟</h2>
+    <div id="list-b"></div>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 48–52</p>
+    </section>
+
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -219,7 +222,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -244,7 +247,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -252,7 +255,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -271,56 +274,36 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "في تحليل ABC لتحديد الأولويات، أي فئة تمثل المهام الأكثر أهمية وتأثيراً على نجاح المشروع؟", "options": ["الفئة A", "الفئة B", "الفئة C"], "answer": 0},
-  {"q": "كم تبلغ المدة الزمنية للمعلم الرئيس (Milestone) في مخطط جانت؟", "options": ["صفر", "يوم واحد", "أسبوع كامل"], "answer": 0},
-  {"q": "ما فائدة مخطط الشبكة (Network Diagram)؟", "options": ["توضيح تسلسل المهام والتبعيات بينها", "توضيح تكاليف المهام ورواتب الفريق", "توضيح أسماء الأطراف المعنية وأدوارهم"], "answer": 0},
-  {"q": "تعطّل الخادم قبل عرض المشروع بساعة. كيف يُصنَّف إصلاحه في مصفوفة أيزنهاور؟", "options": ["مهم وعاجل", "مهم وغير عاجل", "عاجل وغير مهم"], "answer": 0},
-  {"q": "أي مما يلي يُعد معلماً رئيساً (Milestone) وليس مهمة تنفيذية؟", "options": ["اعتماد خطة المشروع النهائية", "تصميم وبرمجة واجهات التطبيق", "إدخال بيانات المستخدمين"], "answer": 0}
+  {"q": "في طريقة تحليل ABC، ماذا تضم المجموعة A؟", "options": ["المهام المهمة والعاجلة", "المهام المهمة وغير العاجلة", "المهام غير المهمة وغير العاجلة"], "answer": 0},
+  {"q": "في طريقة أيزنهاور، ماذا يُفعل بالمهام غير المهمة والعاجلة؟", "options": ["يُفوَّض آخرون للقيام بها", "ينفذها مدير المشروع فوراً", "يُحدَّد لها تاريخ إنهاء"], "answer": 0},
+  {"q": "ما المَعلم الرئيس (Milestone)؟", "options": ["نقطة ينتقل عندها المشروع إلى مرحلة أخرى", "آخر تاريخ يمكن فيه إكمال مهام المشروع", "أطول مسار للمهام في مخطط الشبكة"], "answer": 0},
+  {"q": "ما المسار الحرج في مخطط الشبكة؟", "options": ["أطول مسار بين بداية المشروع ونهايته", "أقصر مسار بين بداية المشروع ونهايته", "المسار الأقل تكلفة بين مهام المشروع"], "answer": 0},
+  {"q": "ما الموعد النهائي (Deadline)؟", "options": ["آخر وقت يمكن فيه إكمال المهمة أو المشروع", "أول وقت يمكن فيه البدء بتنفيذ المشروع", "متوسط الوقت اللازم لكل مهمة في المشروع"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-const eisenData = [
-  { n: "إصلاح عطل توقف الخادم قبل عرض المشروع بساعة", t: "do" },
-  { n: "التخطيط الاستراتيجي لتطوير مهارات الفريق للشهر القادم", t: "sched" },
-  { n: "الرد على مكالمات غير متعلقة بالمشروع أثناء البرمجة", t: "elim" },
-  { n: "تنسيق طباعة الملصقات التعريفية (يمكن إسنادها لعضو آخر)", t: "del" }
-];
-let eHits = 0; const eSet = new Set();
-eisenData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkEisen(${i},'do',this)">مهم وعاجل (نفّذ فوراً)</button>
-    <button class="choice-btn" onclick="chkEisen(${i},'sched',this)">مهم وغير عاجل (جدوِل)</button>
-    <button class="choice-btn" onclick="chkEisen(${i},'del',this)">عاجل وغير مهم (فوّض)</button>
-    <button class="choice-btn" onclick="chkEisen(${i},'elim',this)">غير مهم وغير عاجل (احذف)</button></div>`;
-  document.getElementById("eisen-list").appendChild(d);
-});
-function chkEisen(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = eisenData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !eSet.has(i)) { eSet.add(i); eHits++; } else if (!ok && eSet.has(i)) { eSet.delete(i); eHits--; }
-  document.getElementById("eisen-sum").textContent = `النتيجة: ${eHits} من ${eisenData.length}`;
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
 }
-const mileData = [
-  { n: "اعتماد وتوقيع خطة المشروع النهائية (المدة = 0 يوم)", t: "mile" },
-  { n: "تصميم وبرمجة واجهات التطبيق (المدة = 6 أيام)", t: "task" },
-  { n: "إطلاق النسخة التجريبية للجمهور (المدة = 0 يوم)", t: "mile" },
-  { n: "إدخال بيانات المستخدمين واختبار القاعدة (المدة = 4 أيام)", t: "task" }
-];
-let mHits = 0; const mSet = new Set();
-mileData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkMile(${i},'mile',this)">معلم رئيس (Milestone)</button>
-    <button class="choice-btn" onclick="chkMile(${i},'task',this)">مهمة تنفيذية (Task)</button></div>`;
-  document.getElementById("mile-list").appendChild(d);
-});
-function chkMile(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = mileData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !mSet.has(i)) { mSet.add(i); mHits++; } else if (!ok && mSet.has(i)) { mSet.delete(i); mHits--; }
-  document.getElementById("mile-sum").textContent = `النتيجة: ${mHits} من ${mileData.length}`;
-}
+makeSort("list-a", "sum-a", [["برمجة الروبوت", "do"], ["التعرف على إجراءات السلامة", "da"], ["المقاطعات", "de"], ["تسمية الفريق", "ig"], ["الاختبار النهائي", "do"]], {"do": "مهم وعاجل: نفّذ فوراً", "da": "مهم وغير عاجل: حدد تاريخاً", "de": "غير مهم وعاجل: فوّض", "ig": "غير مهم وغير عاجل: تجاهل"});
+makeSort("list-b", "sum-b", [["نقطة تمثل حدثاً رئيساً ينتقل عندها المشروع إلى مرحلة أخرى", "m"], ["آخر وقت يمكن فيه إكمال جميع مهام المشروع", "d"], ["أطول مسار بين بداية المشروع ونهايته في مخطط الشبكة", "c"], ["الاختبار النهائي للروبوت قبل المنافسة الوطنية", "m"], ["يظهر في عمود End date في برنامج GanttProject", "d"]], {"m": "معلم رئيس", "d": "موعد نهائي", "c": "مسار حرج"});
 
   </script>
 </body>

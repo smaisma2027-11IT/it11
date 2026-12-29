@@ -106,47 +106,47 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (3): التحليل - المتطلبات والمخططات</h1>
-      <p class="subtitle">الوحدة الثانية: دورة حياة النظام</p>
+      <p class="subtitle">الوحدة الثانية: دورة حياة النظام — المرجع: كتاب الطالب، ص 153–163</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab(0)">1. المتطلبات الوظيفية وغير الوظيفية</button>
       <button class="tab-btn" onclick="switchTab(1)">2. أشكال مخطط سير العمل</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-    <h2>أولاً: تصنيف متطلبات نظام حجز المختبرات</h2>
-    <p><strong>الوظيفية</strong> تصف ما يفعله النظام، و<strong>غير الوظيفية</strong> تصف جودة أدائه مثل السرعة والأمان:</p>
+    <h2>أولاً: متطلب وظيفي أم غير وظيفي؟</h2>
+    <p><strong>الوظيفية</strong> تصف ما يجب أن يقوم به النظام، و<strong>غير الوظيفية</strong> تصف خصائص جودته ومعايير تشغيله:</p>
     <div id="list-a"></div>
-    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 153–155، 173</p>
     </section>
 
     <section class="section" id="sec-1">
     <h2>ثانياً: الأشكال الأساسية لمخطط سير العمل</h2>
-    <p>اختر وظيفة كل شكل:</p>
+    <p>اختر اسم كل شكل:</p>
     <div id="list-b"></div>
-    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 163</p>
     </section>
 
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -223,7 +223,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -248,7 +248,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -256,7 +256,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -275,11 +275,11 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "أي مما يلي متطلب وظيفي في نظام حجز المختبرات؟", "options": ["إرسال إشعار عند تأكيد الحجز", "فتح الصفحة في أقل من ثانيتين", "عمل النظام على مدار الساعة"], "answer": 0},
-  {"q": "ماذا تصف المتطلبات غير الوظيفية؟", "options": ["جودة النظام مثل السرعة والأمان", "المهام التي ينفذها النظام للمستخدم", "أسماء أعضاء فريق العمل وأدوارهم"], "answer": 0},
+  {"q": "ماذا تحدد المتطلبات الوظيفية؟", "options": ["ما يجب على النظام القيام به", "خصائص جودة النظام ومعاييره", "تكلفة تطوير النظام وصيانته"], "answer": 0},
+  {"q": "أي مما يلي متطلب غير وظيفي؟", "options": ["سهولة صيانة النظام", "إصدار التقارير المختلفة", "أدوار المستخدمين وصلاحياتهم"], "answer": 0},
   {"q": "ما الشكل الذي يمثل اتخاذ القرار في مخطط سير العمل؟", "options": ["المعيّن", "المستطيل", "متوازي الأضلاع"], "answer": 0},
-  {"q": "ماذا يمثل شكل متوازي الأضلاع في مخطط سير العمل؟", "options": ["الإدخال أو الإخراج", "البداية أو النهاية", "تنفيذ عملية"], "answer": 0},
-  {"q": "لماذا تُستخدم المخططات في مرحلة التحليل؟", "options": ["لتوضيح خطوات النظام بصرياً", "لزيادة سرعة تشغيل النظام", "لحماية بيانات المستخدمين"], "answer": 0}
+  {"q": "ماذا يمثل المستطيل في مخطط سير العمل؟", "options": ["عملية أو وظيفة", "بداية أو نهاية", "إدخال أو إخراج"], "answer": 0},
+  {"q": "أي مخطط يشبه المخطط الانسيابي ويُظهر تدفق المهام؟", "options": ["مخطط سير العمل", "مخطط الشجرة البيانية", "المخطط الهيكلي"], "answer": 0}
 ];
     initQuiz(quizData);
 
@@ -303,8 +303,9 @@ function makeSort(listId, sumId, items, cats) {
     row.appendChild(g); list.appendChild(row);
   });
 }
-makeSort("list-a", "sum-a", [["يسمح النظام للمعلم بحجز مختبر في تاريخ محدد", "f"], ["تفتح صفحة الحجز في أقل من ثانيتين", "n"], ["يرسل النظام إشعاراً عند تأكيد الحجز", "f"], ["يعمل النظام على مدار الساعة", "n"], ["تُحفظ بيانات المستخدمين مشفّرة", "n"]], {"f": "وظيفي", "n": "غير وظيفي"});
-makeSort("list-b", "sum-b", [["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><ellipse cx=\"45\" cy=\"22\" rx=\"42\" ry=\"19\"/></svg>", "s"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><polygon points=\"18,4 88,4 72,40 2,40\"/></svg>", "i"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"84\" height=\"36\"/></svg>", "p"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><polygon points=\"45,2 88,22 45,42 2,22\"/></svg>", "d"]], {"p": "عملية", "d": "قرار", "s": "بداية / نهاية", "i": "إدخال / إخراج"});
+makeSort("list-a", "sum-a", [["أدوار المستخدمين وصلاحياتهم على النظام", "f"], ["إصدار التقارير المختلفة وطباعتها", "f"], ["إمكانية استرداد النظام في حالات الطوارئ", "n"], ["إمكانية البحث في محتويات النظام", "f"], ["سهولة صيانة النظام وأمانه", "n"], ["عدد المستخدمين وزمن الاستجابة", "n"]], {"f": "وظيفي", "n": "غير وظيفي"});
+makeSort("list-b", "sum-b", [["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><rect x=\"3\" y=\"6\" width=\"84\" height=\"32\" rx=\"16\"/></svg>", "s"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><polygon points=\"18,4 88,4 72,40 2,40\"/></svg>", "i"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"84\" height=\"36\"/></svg>", "p"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><path d=\"M4 4H86V34Q66 26 45 35T4 36Z\"/></svg>", "m"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><polygon points=\"45,2 88,22 45,42 2,22\"/></svg>", "d"]], {"p": "عملية", "d": "قرار", "s": "بداية / نهاية", "i": "إدخال / إخراج", "m": "مستند"});
+
   </script>
 </body>
 </html>

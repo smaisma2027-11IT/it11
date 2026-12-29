@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 5 | الدرس (5): خوارزميات جدولة العمليات في المعالج</title>
+  <title>الأسبوع 5 | الدرس (5): خوارزميات جدولة العمليات</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -103,59 +105,48 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 5 (1/31 – 2027/2/4) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (5): خوارزميات جدولة العمليات في المعالج</h1>
-      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — نشاط تربوي تفاعلي</p>
+      <h1>الدرس (5): خوارزميات جدولة العمليات</h1>
+      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — المرجع: كتاب الطالب، ص 105–118</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab(0)">1. محاكي خوارزميات الجدولة</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. تطبيقات الجدولة</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. خصائص الخوارزميات</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: محاكي خوارزميات جدولة المعالج (CPU Scheduling)</h2>
-<p>لدينا 4 عمليات وصلت في نفس اللحظة (الزمن = 0). اختر الخوارزمية وشاهد ترتيب التنفيذ ومتوسط زمن الانتظار:</p>
-<table class="sim-table">
-  <thead><tr><th>العملية</th><th>زمن التنفيذ (Burst Time)</th><th>الأولوية (1 = الأعلى)</th></tr></thead>
-  <tbody>
-    <tr><td>P1</td><td>8 مللي ثانية</td><td>3</td></tr>
-    <tr><td>P2</td><td>2 مللي ثانية</td><td>1</td></tr>
-    <tr><td>P3</td><td>4 مللي ثانية</td><td>2</td></tr>
-    <tr><td>P4</td><td>6 مللي ثانية</td><td>4</td></tr>
-  </tbody>
-</table>
-<div style="margin-top:16px;" class="btn-group">
-  <button class="action-btn" onclick="simSched('fcfs')">من يأتي أولاً يُخدم أولاً (FCFS)</button>
-  <button class="action-btn" onclick="simSched('sjf')">الأقصر وقتاً أولاً (SJF)</button>
-  <button class="action-btn" onclick="simSched('prio')">حسب الأولوية (Priority)</button>
-  <button class="action-btn" onclick="simSched('rr')">التخصيص الدوري (Round Robin q=3)</button>
-</div>
-<div id="sched-out" class="status-banner status-ok" style="margin-top:14px;">اختر خوارزمية من الأعلى لمحاكاة الجدولة.</div>
-</section>
+    <h2>أولاً: محاكي خوارزميات جدولة العمليات</h2>
+    <p>اختر الخوارزمية وشاهد ترتيب التنفيذ وزمن انتظار كل عملية:</p>
+    <table class="sim-table"><thead><tr><th>العملية</th><th>مدة التنفيذ</th><th>الأولوية (1 = الأعلى)</th></tr></thead><tbody><tr><td>T1</td><td>20 ثانية</td><td>2</td></tr><tr><td>T2</td><td>6 ثوانٍ</td><td>3</td></tr><tr><td>T3</td><td>10 ثوانٍ</td><td>1</td></tr></tbody></table>
+    <div class="btn-group" style="margin:14px 0;"><button class="action-btn" onclick="simSched('fcfs')">FCFS</button><button class="action-btn" onclick="simSched('sjf')">SJF</button><button class="action-btn" onclick="simSched('prio')">Priority</button><button class="action-btn" onclick="simSched('rr')">Round Robin</button></div>
+    <div id="sched-out" class="status-banner status-ok" role="status">اختر خوارزمية لمحاكاة الجدولة.</div><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 105–108</p>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: اختر الخوارزمية الأنسب لكل نظام</h2>
-<div id="alg-list"></div>
-<p id="alg-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>ثانياً: ما الخوارزمية المقصودة؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 105–108</p>
+    </section>
+
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -165,7 +156,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (5): خوارزميات جدولة العمليات في المعالج</strong> (الأسبوع 5).</p>
+          <p>قد أتمّ نشاط <strong>الدرس (5): خوارزميات جدولة العمليات</strong> (الأسبوع 5).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -232,7 +223,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -257,7 +248,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -265,7 +256,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -284,46 +275,40 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "أي خوارزمية جدولة تمنح كل عملية شريحة زمنية ثابتة (Time Quantum) بالتناوب؟", "options": ["Round Robin", "FCFS", "SJF"], "answer": 0},
-  {"q": "من عيوب خوارزمية FCFS عند وصول عملية طويلة جداً في البداية:", "options": ["تأخر العمليات القصيرة التي تليها", "توقف العملية الطويلة قبل اكتمالها", "تنفيذ العمليات القصيرة قبلها دائماً"], "answer": 0},
-  {"q": "ما هو خيط المعالجة (Thread)؟", "options": ["أصغر وحدة تنفيذ داخل العملية", "أكبر وحدة تخزين داخل الذاكرة", "أسرع وحدة نقل داخل الشبكة"], "answer": 0},
-  {"q": "أزمنة التنفيذ: P1=8 وP2=2 وP3=4 وP4=6، ووصلت معاً. أي عملية تُنفَّذ أولاً وفق SJF؟", "options": ["P2", "P1", "P4"], "answer": 0},
-  {"q": "ما الخوارزمية الأنسب لنظام طوارئ يعطي الأسبقية للعمليات الحرجة؟", "options": ["حسب الأولوية (Priority)", "التخصيص الدوري (Round Robin)", "من يأتي أولاً (FCFS)"], "answer": 0}
+  {"q": "أي خوارزمية تخصص المعالج للعملية التي تطلبه أولاً؟", "options": ["FCFS", "SJF", "Round Robin"], "answer": 0},
+  {"q": "في أي خوارزمية يُستخدم الكم (Quantum)؟", "options": ["التخصيص الدوري (Round Robin)", "العملية الأقصر أولاً (SJF)", "الجدولة حسب الأولوية (Priority)"], "answer": 0},
+  {"q": "مدة التنفيذ: T1=20 وT2=6 وT3=10 ثوانٍ. كم زمن انتظار T3 وفق خوارزمية SJF؟", "options": ["6 ثوانٍ", "10 ثوانٍ", "26 ثانية"], "answer": 0},
+  {"q": "ما مشكلة خوارزمية الجدولة بحسب الأولوية؟", "options": ["انتظار العمليات الأقل أولوية فترات طويلة", "كثرة انتقال المعالج بين العمليات (تحويل السياق)", "تنفيذ العملية الأطول وقتاً أولاً دائماً"], "answer": 0},
+  {"q": "ما هدف جدولة العمليات في المعالج المركزي؟", "options": ["الاستفادة المثلى من المعالج وتقليل الانتظار", "زيادة عدد العمليات الموجودة قيد الانتظار", "الحفاظ على خمول المعالج أطول مدة ممكنة"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-function simSched(type) {
-  const out = document.getElementById("sched-out");
-  if (type === "fcfs") {
-    out.innerHTML = "<strong>ترتيب FCFS:</strong> P1 (0→8) ← P2 (8→10) ← P3 (10→14) ← P4 (14→20)<br/>متوسط زمن الانتظار = (0 + 8 + 10 + 14) / 4 = <strong>8 مللي ثانية</strong>.";
-  } else if (type === "sjf") {
-    out.innerHTML = "<strong>ترتيب SJF (الأقصر أولاً):</strong> P2 (0→2) ← P3 (2→6) ← P4 (6→12) ← P1 (12→20)<br/>متوسط زمن الانتظار = (0 + 2 + 6 + 12) / 4 = <strong>5 مللي ثانية (الأقل انتظاراً!)</strong>.";
-  } else if (type === "prio") {
-    out.innerHTML = "<strong>ترتيب الأولوية:</strong> P2 (0→2) ← P3 (2→6) ← P1 (6→14) ← P4 (14→20)<br/>متوسط زمن الانتظار = (6 + 0 + 2 + 14) / 4 = <strong>5.5 مللي ثانية</strong>. تُنفذ المهام الحرجة ذات الأولوية الأعلى أولاً.";
-  } else {
-    out.innerHTML = "<strong>ترتيب Round Robin (شريحة زمنية 3ms):</strong> P1(3) ← P2(2) ← P3(3) ← P4(3) ← P1(3) ← P3(1) ← P4(3) ← P1(2)<br/>متوسط زمن الانتظار = (12 + 3 + 11 + 12) / 4 = <strong>9.5 مللي ثانية</strong>. تضمن العدالة وتمنع احتكار المعالج.";
-  }
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
 }
-const algData = [
-  { n: "أنظمة المشاركة الزمنية التفاعلية لضمان استجابة عادلة لجميع البرامج", t: "rr" },
-  { n: "نظام طوارئ يعطي الأسبقية المطلقة لعمليات النظام الحرجة", t: "prio" },
-  { n: "تقليل متوسط زمن الانتظار إلى أدنى حد ممكن عندما تكون أزمنة المهام معروفة", t: "sjf" }
-];
-let aHits = 0; const aSet = new Set();
-algData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkAlg(${i},'rr',this)">Round Robin</button>
-    <button class="choice-btn" onclick="chkAlg(${i},'prio',this)">Priority</button>
-    <button class="choice-btn" onclick="chkAlg(${i},'sjf',this)">SJF</button></div>`;
-  document.getElementById("alg-list").appendChild(d);
-});
-function chkAlg(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = algData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !aSet.has(i)) { aSet.add(i); aHits++; } else if (!ok && aSet.has(i)) { aSet.delete(i); aHits--; }
-  document.getElementById("alg-sum").textContent = `النتيجة: ${aHits} من ${algData.length}`;
+const sched = {"fcfs": ["FCFS (أول من يدخل هو أول من يُخدم)", "T1 (0–20) → T2 (20–26) → T3 (26–36)", {"T1": 0, "T2": 20, "T3": 26}, "أولوية العملية ليس لها قيمة، وقد تنتظر عمليات أكثر أهمية."], "sjf": ["SJF (العملية الأقصر أولاً)", "T2 (0–6) → T3 (6–16) → T1 (16–36)", {"T1": 16, "T2": 0, "T3": 6}, "لا تُراعى أولويات العمليات في هذه الخوارزمية."], "prio": ["الجدولة بحسب الأولوية", "T3 (0–10) → T1 (10–30) → T2 (30–36)", {"T1": 10, "T2": 30, "T3": 0}, "قد تنتظر العمليات ذات الأولوية المنخفضة فترات طويلة."], "rr": ["التخصيص الدوري (Round Robin)، الكم = 5", "T1 (0–5) → T2 (5–10) → T3 (10–15) → T1 (15–20) → T2 (20–21) → T3 (21–26) → T1 (26–36)", {"T1": 16, "T2": 15, "T3": 16}, "كثرة انتقال المعالج بين العمليات (تحويل السياق)."]};
+function simSched(k) {
+  const [t, order, w, note] = sched[k];
+  document.getElementById("sched-out").innerHTML = `<strong>${t}</strong><br/>الترتيب: <span dir="ltr" style="unicode-bidi:isolate;">${order}</span><br/>زمن الانتظار: T1 = ${w.T1}، T2 = ${w.T2}، T3 = ${w.T3} ثانية<br/>العيب: ${note}`;
 }
+makeSort("list-a", "sum-a", [["أول عملية تصل هي أول عملية يتم تنفيذها", "f"], ["تبدأ بالعملية التي تتطلب أقل وقت للتنفيذ", "s"], ["تُخصَّص لكل عملية مدة ثابتة تسمى الكم", "r"], ["تُنفَّذ العمليات الأكثر أهمية أولاً", "p"], ["مشكلتها كثرة تحويل السياق", "r"], ["مشكلتها الحجب غير المحدد أو الحظر", "p"]], {"f": "FCFS", "s": "SJF", "p": "Priority", "r": "Round Robin"});
 
   </script>
 </body>

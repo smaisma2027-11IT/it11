@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 17 | الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</title>
+  <title>الأسبوع 17 | الدرس (5): تصميم واجهة التطبيق في MIT App Inventor</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -105,52 +105,47 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 17 (2027/4/29-25) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — بناء الشاشات وأدوات التخطيط</p>
+      <h1>الدرس (5): تصميم واجهة التطبيق في MIT App Inventor</h1>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — المرجع: كتاب الطالب، ص 212–213، 280–307</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab(0)">1. استكشاف بيئة App Inventor</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. تصنيف المكونات المرئية وغير المرئية</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. من أي قسم نضيف العنصر؟</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-      <h2>أولاً: محاكي بيئة Designer في MIT App Inventor</h2>
-    <p>اختر جزءاً من واجهة المصمم (Designer) للتعرف على وظيفته:</p>
-    <div class="btn-group" style="margin-bottom:14px;">
-      <button class="choice-btn" onclick="infoW17('pal')">1. لوحة المكونات (Palette)</button>
-      <button class="choice-btn" onclick="infoW17('view')">2. العارض (Viewer)</button>
-      <button class="choice-btn" onclick="infoW17('comp')">3. قائمة المكونات (Components)</button>
-      <button class="choice-btn" onclick="infoW17('prop')">4. الخصائص (Properties)</button>
-    </div>
-    <div id="w17-box" class="status-banner status-ok">لوحة المكونات (Palette): تحتوي على جميع الأدوات مثل Button و Label و HorizontalArrangement لسحبها إلى الشاشة.</div>
+    <h2>أولاً: أقسام وضع التصميم (Designer)</h2>
+    <p>اختر قسماً للتعرف على وظيفته:</p>
+    <div class="btn-group" style="margin-bottom:14px;"><button class="choice-btn" onclick="info('ui')">1. واجهة المستخدم (User Interface)</button><button class="choice-btn" onclick="info('view')">2. شاشة العرض (Viewer)</button><button class="choice-btn" onclick="info('comp')">3. المكونات (Components)</button><button class="choice-btn" onclick="info('prop')">4. الخصائص (Properties)</button></div>
+    <div id="info-box" class="status-banner status-ok" role="status"></div><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 213، 286</p>
     </section>
 
     <section class="section" id="sec-1">
-      <h2>ثانياً: تمييز المكونات المرئية وغير المرئية في App Inventor</h2>
-    <div id="list-w17"></div>
-    <p id="sum-w17" style="font-weight:700; color:var(--primary-dark);"></p>
+    <h2>ثانياً: من أي قسم نضيف أو نغيّر؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 282–306</p>
     </section>
 
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -160,7 +155,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</strong> (الأسبوع 17).</p>
+          <p>قد أتمّ نشاط <strong>الدرس (5): تصميم واجهة التطبيق في MIT App Inventor</strong> (الأسبوع 17).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -227,7 +222,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -252,7 +247,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -260,7 +255,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -279,42 +274,39 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما الأداة المستخدمة لترتيب أزرار التكبير (+) والتصغير (-) بجانب بعضها أفقياً؟", "options": ["HorizontalArrangement", "VerticalArrangement", "TextToSpeech"], "answer": 0},
-  {"q": "لماذا يُنصح بإعادة تسمية الأزرار برمجياً مثل (btnZoomIn) بدلاً من (Button1)؟", "options": ["لتسهيل التعرف عليها في اللبنات البرمجية", "لتغيير لونها تلقائياً على شاشة التطبيق", "لتقليل حجم ملف التطبيق عند التصدير"], "answer": 0},
-  {"q": "أين نضبط لون خلفية الشاشة وحجم الخط؟", "options": ["لوحة الخصائص (Properties)", "لوحة المكونات (Palette)", "قائمة المكونات (Components)"], "answer": 0},
-  {"q": "أي مما يلي مكون غير مرئي (Non-Visible) في App Inventor؟", "options": ["TextToSpeech", "Button", "Label"], "answer": 0},
-  {"q": "من أين نسحب المكونات الجديدة لإضافتها إلى الشاشة؟", "options": ["لوحة المكونات (Palette)", "لوحة الخصائص (Properties)", "قائمة المكونات (Components)"], "answer": 0}
+  {"q": "ما الأداة التي ترتب العناصر أفقياً على الشاشة؟", "options": ["HorizontalArrangement", "VerticalArrangement", "TextToSpeech"], "answer": 0},
+  {"q": "من أي قسم نغير لون خلفية الشاشة؟", "options": ["الخصائص (Properties)", "المكونات (Components)", "شاشة العرض (Viewer)"], "answer": 0},
+  {"q": "ما وظيفة الخاصية Scrollable؟", "options": ["إتاحة التمرير على الشاشة", "تكبير النصوص على الشاشة", "قراءة النصوص على الشاشة"], "answer": 0},
+  {"q": "لماذا نعيد تسمية زر الألوان إلى Color؟", "options": ["ليسهل تمييزه أثناء البرمجة", "ليتغير لونه عند الضغط عليه", "ليظهر اسمه أعلى الشاشة"], "answer": 0},
+  {"q": "ماذا يحدث عند ضبط العرض (Width) على Fill parent؟", "options": ["يملأ العنصر المساحة المتاحة", "يُحدَّد الحجم بوحدة البكسل", "يُحدَّد الحجم بواسطة النظام"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-    const w17Texts = {
-      pal: "لوحة المكونات (Palette): تحتوي على جميع الأدوات مثل Button و Label و HorizontalArrangement لسحبها إلى الشاشة.",
-      view: "العارض (Viewer): يمثل شاشة الهاتف الذكي الافتراضية التي تُرتب عليها العناصر وتعاين شكلها.",
-      comp: "قائمة المكونات (Components): تعرض شجرة العناصر المضافة للشاشة وتتيح إعادة تسميتها (Rename) أو حذفها.",
-      prop: "لوحة الخصائص (Properties): تتيح تعديل حجم الخط، لون الخلفية، الصورة، ومحاذاة النص لكل مكون محدد."
-    };
-    function infoW17(k) { document.getElementById("w17-box").textContent = w17Texts[k]; }
-    const w17Data = [
-      { n: "زر الأمر (Button) وعنوان النص (Label)", t: "vis" },
-      { n: "مكون تحويل النص إلى كلام (TextToSpeech)", t: "invis" },
-      { n: "أداة الترتيب الأفقي (HorizontalArrangement)", t: "vis" },
-      { n: "مكوّن الوسائط الصوتية (Sound / Player)", t: "invis" }
-    ];
-    let w17Hits = 0; const w17Set = new Set();
-    w17Data.forEach((it, i) => {
-      const d = document.createElement("div"); d.className = "item-row";
-      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-        <button class="choice-btn" onclick="chkW17(${i},'vis',this)">مكون مرئي (Visible)</button>
-        <button class="choice-btn" onclick="chkW17(${i},'invis',this)">مكون غير مرئي (Non-Visible)</button></div>`;
-      document.getElementById("list-w17").appendChild(d);
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
     });
-    function chkW17(i, c, btn) {
-      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-      const ok = w17Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-      if (ok && !w17Set.has(i)) { w17Set.add(i); w17Hits++; } else if (!ok && w17Set.has(i)) { w17Set.delete(i); w17Hits--; }
-      document.getElementById("sum-w17").textContent = `النتيجة: ${w17Hits} من ${w17Data.length}`;
-    }
-    
+    row.appendChild(g); list.appendChild(row);
+  });
+}
+const infoText = {"ui": "واجهة المستخدم (User Interface): لوحة أدوات نضيف منها عناصر مثل Button و Label إلى الشاشة.", "view": "شاشة العرض (Viewer): مساحة العمل لإضافة الأدوات ومعاينة ظهورها في التطبيق.", "comp": "المكونات (Components): تعرض جميع العناصر المستخدمة في المشروع، ومنها نعيد التسمية (Rename).", "prop": "الخصائص (Properties): تُستخدم لتغيير خصائص العناصر المضافة، مثل لون الخلفية وحجم الخط."};
+function info(k) { document.getElementById("info-box").textContent = infoText[k]; }
+info("ui");
+makeSort("list-a", "sum-a", [["الزر (Button)", "u"], ["HorizontalArrangement", "l"], ["TextToSpeech", "m"], ["نص الشاشة (Label)", "u"], ["لون الخلفية (BackgroundColor)", "p"]], {"u": "User Interface", "l": "Layout", "m": "Media", "p": "Properties"});
+
   </script>
 </body>
 </html>

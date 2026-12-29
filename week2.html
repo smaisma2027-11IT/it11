@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -104,45 +106,46 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (2): تخطيط نطاق ووقت المشروع (الجزء 1)</h1>
-      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — نشاط تربوي تفاعلي</p>
+      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — المرجع: كتاب الطالب، ص 24–43</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. تقسيم نطاق مشروع الروبوت</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. اختيار خطط المشروع</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. تقسيم مشروع الروبوت</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. خطط المشروع</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: تقسيم نطاق مشروع فريق الروبوت (WBS)</h2>
-<p>في <strong>مشروع فريق الروبوت المدرسي</strong>، صنّف الأنشطة التالية إلى المرحلة المناسبة من هيكل تجزئة العمل:</p>
-<div id="wbs-list"></div>
-<p id="wbs-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>أولاً: تقسيم مشروع مسابقة الروبوت إلى مهام أصغر</h2>
+    <p>إلى أي مهمة رئيسة تنتمي كل مهمة فرعية؟</p>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 26</p>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: اختيار خطة المشروع المناسبة لكل موقف</h2>
-<p>يحتاج مدير المشروع لعدة خطط مساندة (الموارد، المالية، التواصل، القبول، المشتريات). اختر الخطة الأنسب لكل حالة:</p>
-<div id="plans-list"></div>
-<p id="plans-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>ثانياً: ما الخطة المناسبة؟</h2>
+    <div id="list-b"></div>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 27–34</p>
+    </section>
+
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -219,7 +222,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -244,7 +247,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -252,7 +255,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -271,58 +274,36 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما الهدف من تقسيم نطاق المشروع إلى مهام فرعية (Subtasks) في برنامج GanttProject؟", "options": ["تسهيل التتبع وتوزيع المسؤوليات بدقة", "زيادة مدة المشروع وعدد أعضاء الفريق", "الاستغناء عن دور مدير المشروع في المتابعة"], "answer": 0},
-  {"q": "أي خطة توضح كيفية تعامل مدير المشروع مع الموردين الخارجيين؟", "options": ["خطة المشتريات", "خطة التواصل", "خطة القبول"], "answer": 0},
-  {"q": "من أهم سمات مدير المشروع الناجح:", "options": ["القيادة والتواصل الفعال وحل المشكلات", "العمل الفردي واتخاذ القرارات منفرداً", "التركيز على البرمجة وترك المتابعة للفريق"], "answer": 0},
-  {"q": "في مشروع الروبوت، إلى أي مرحلة تنتمي مهمة «تركيب الحساسات والمحركات»؟", "options": ["التركيب المادي", "البرمجة", "التخطيط"], "answer": 0},
-  {"q": "ما الخطة التي تحدد معايير فحص المنتج النهائي ومطابقته للمواصفات؟", "options": ["خطة القبول", "الخطة المالية", "خطة التواصل"], "answer": 0}
+  {"q": "ماذا يتم في مرحلة تحديد نطاق المشروع؟", "options": ["تحديد المهام الأساسية لتنفيذ المشروع", "تحديد رواتب جميع أعضاء فريق المشروع", "تحديد الموردين الذين يشترون المنتج"], "answer": 0},
+  {"q": "أي خطة تساعد على شراء المنتجات والخدمات من الموردين الخارجيين؟", "options": ["خطة المشتريات", "خطة التواصل", "خطة القبول"], "answer": 0},
+  {"q": "ما الاسم الآخر لخطة القبول؟", "options": ["خطة الجودة", "خطة الموارد", "خطة المخاطر"], "answer": 0},
+  {"q": "ما أصغر وحدة زمنية لمدة المهمة في برنامج GanttProject؟", "options": ["يوم واحد", "ساعة واحدة", "أسبوع واحد"], "answer": 0},
+  {"q": "إلى أي مهمة رئيسة تنتمي «بناء النموذج الأولي» في مشروع مسابقة الروبوت؟", "options": ["تركيب الروبوت", "برمجة الروبوت", "الاستعداد للمسابقة"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-const wbsItems = [
-  { n: "تركيب الحساسات اللونية والمحركات على هيكل الروبوت", t: "hw" },
-  { n: "كتابة خوارزمية تتبع الخط بلغة MicroPython", t: "sw" },
-  { n: "اختبار سرعة الروبوت على المضمار وضبط الأخطاء", t: "test" },
-  { n: "تحديد قوانين المسابقة وأبعاد الحلبة المطلوبة", t: "plan" }
-];
-let wbsHits = 0; const wbsSet = new Set();
-wbsItems.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkWbs(${i},'plan',this)">التخطيط</button>
-    <button class="choice-btn" onclick="chkWbs(${i},'hw',this)">التركيب المادي</button>
-    <button class="choice-btn" onclick="chkWbs(${i},'sw',this)">البرمجة</button>
-    <button class="choice-btn" onclick="chkWbs(${i},'test',this)">الاختبار</button></div>`;
-  document.getElementById("wbs-list").appendChild(d);
-});
-function chkWbs(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = wbsItems[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !wbsSet.has(i)) { wbsSet.add(i); wbsHits++; } else if (!ok && wbsSet.has(i)) { wbsSet.delete(i); wbsHits--; }
-  document.getElementById("wbs-sum").textContent = `أنجزت: ${wbsHits} من ${wbsItems.length}`;
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
 }
-const planItems = [
-  { n: "تحديد مواعيد الاجتماعات الأسبوعية وآلية إرسال التقارير للإدارة", t: "comm" },
-  { n: "تحديد معايير فحص المنتج النهائي للتأكد من مطابقته للمواصفات", t: "acc" },
-  { n: "شراء قطع إلكترونية إضافية والتعاقد مع الموردين", t: "proc" },
-  { n: "تقدير رواتب الفريق وتكاليف المعدات والبرمجيات", t: "fin" }
-];
-let pHits = 0; const pSet = new Set();
-planItems.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkPlan(${i},'comm',this)">خطة التواصل</button>
-    <button class="choice-btn" onclick="chkPlan(${i},'acc',this)">خطة القبول</button>
-    <button class="choice-btn" onclick="chkPlan(${i},'proc',this)">خطة المشتريات</button>
-    <button class="choice-btn" onclick="chkPlan(${i},'fin',this)">الخطة المالية</button></div>`;
-  document.getElementById("plans-list").appendChild(d);
-});
-function chkPlan(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = planItems[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !pSet.has(i)) { pSet.add(i); pHits++; } else if (!ok && pSet.has(i)) { pSet.delete(i); pHits--; }
-  document.getElementById("plans-sum").textContent = `أنجزت: ${pHits} من ${planItems.length}`;
-}
+makeSort("list-a", "sum-a", [["اختيار أعضاء الفريق", "p"], ["شراء حقيبة أدوات الروبوت", "s"], ["بناء النموذج الأولي", "b"], ["كتابة المقطع البرمجي", "c"], ["دراسة لوحة المنافسة", "s"], ["توزيع الأدوار والمسؤوليات", "p"]], {"p": "التخطيط للمشاركة", "s": "الاستعداد للمسابقة", "b": "تركيب الروبوت", "c": "برمجة الروبوت"});
+makeSort("list-b", "sum-b", [["تحديد الأدوات والمعدات والأجهزة التي يحتاجها المشروع", "r"], ["وضع ميزانية المشروع والتحكم في نفقاته", "f"], ["تحديد المعايير التي تجعل المنتج مقبولاً من العملاء", "a"], ["إبقاء أصحاب المصلحة على اطلاع دائم بمجريات المشروع", "c"], ["شراء المنتجات والخدمات من الموردين الخارجيين", "p"]], {"r": "الموارد", "f": "المالية", "a": "القبول", "c": "التواصل", "p": "المشتريات"});
 
   </script>
 </body>

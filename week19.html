@@ -106,52 +106,45 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>تقييم المشاريع ومراجعة مفاهيم شمولية التصميم</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — الاختبارات العملية ومراجعة المفاهيم</p>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — المرجع: كتاب الطالب، ص 210–279</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. بطاقة تقييم المشروع</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. مطابقة مفاهيم الوحدة</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. قائمة وظائف الوصول</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. مفاهيم الوحدة الثالثة</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-      <h2>أولاً: محاكي بطاقة تقييم مشروع شمولية التصميم (Rubric)</h2>
-    <p>قيّم مشروع تطبيقك قبل التسليم النهائي بتحديد مدى تحقق كل معيار:</p>
-    <div class="box-panel">
-      <div class="item-row"><span><strong>1. تباين الألوان ووضوح الخطوط لذوي ضعف البصر</strong></span><input type="checkbox" id="c1" checked onchange="calcW10()" /></div>
-      <div class="item-row"><span><strong>2. سهولة التنقل (UX) وقلة الخطوات للوصول للهدف</strong></span><input type="checkbox" id="c2" checked onchange="calcW10()" /></div>
-      <div class="item-row"><span><strong>3. دعم البدائل النصية والصوتية للوسائط</strong></span><input type="checkbox" id="c3" onchange="calcW10()" /></div>
-      <div class="item-row"><span><strong>4. توافق الواجهة مع شاشات الهواتف الذكية</strong></span><input type="checkbox" id="c4" onchange="calcW10()" /></div>
-      <div id="w10-banner" class="status-banner status-warn">نسبة الجاهزية: 50% — مستوى جيد، استكمل المعايير المتبقية للوصول للكمال.</div>
-    </div>
+    <h2>أولاً: هل يدعم تطبيقك إمكانية الوصول؟</h2>
+    <p>حدّد الوظائف التي أضفتها إلى تطبيقك:</p>
+    <div class="box-panel"><label class="item-row"><span><strong>1. زرا Zoom In و Zoom Out لضبط حجم النص</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><label class="item-row"><span><strong>2. زر Color للتبديل بين الألوان والأبيض والأسود</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><label class="item-row"><span><strong>3. أزرار الأعلام لتغيير لغة التطبيق</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><label class="item-row"><span><strong>4. زر السماعة للاستماع إلى النص</strong></span><input type="checkbox" class="chk" onchange="calcChk()" /></label><div id="chk-out" class="status-banner status-warn" role="status"></div></div><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 271–274</p>
     </section>
 
     <section class="section" id="sec-1">
-      <h2>ثانياً: مراجعة سريعة لمفاهيم الوحدة الثالثة</h2>
-    <p>اربط كل سيناريو بالمفهوم العلمي الصحيح (الفجوة الرقمية / UX / UI):</p>
-    <div id="list-w10"></div>
-    <p id="sum-w10" style="font-weight:700; color:var(--primary-dark);"></p>
+    <h2>ثانياً: ما المفهوم المقصود؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 214–254</p>
     </section>
 
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -228,7 +221,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -253,7 +246,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -261,7 +254,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -280,43 +273,43 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما الهدف الرئيس من مرحلة التحسين والتطوير بعد بناء المشروع؟", "options": ["اكتشاف الأخطاء وتحسين تجربة المستخدم", "تغيير فكرة المشروع وإعادة التخطيط له", "حذف الميزات الإضافية وتقليل الشاشات"], "answer": 0},
-  {"q": "أي مما يلي يقلل من الفجوة الرقمية في المجتمع؟", "options": ["تطبيقات خفيفة تدعم اللغات المحلية", "تطبيقات تتطلب أحدث الهواتف وأغلاها", "تطبيقات تحتاج إلى إنترنت سريع دائماً"], "answer": 0},
-  {"q": "يُعنى تصميم واجهة المستخدم (UI) بـ:", "options": ["الأزرار والألوان والخطوط وتنسيق الشاشة", "سرعة المعالج وسعة الذاكرة في الجهاز", "عقود الموردين وميزانية المشروع التقنية"], "answer": 0},
-  {"q": "«مدى رضا المستخدم وسهولة إنجازه للمهام داخل التطبيق» يشير إلى:", "options": ["تجربة المستخدم (UX)", "واجهة المستخدم (UI)", "الفجوة الرقمية"], "answer": 0},
-  {"q": "أي معيار في بطاقة تقييم المشروع يدعم المستخدم المكفوف؟", "options": ["البدائل النصية والصوتية للوسائط", "توافق الواجهة مع حجم الشاشة", "تناسق ألوان الأزرار والخلفية"], "answer": 0}
+  {"q": "أي مما يلي من العوامل المؤثرة على الفجوة الرقمية؟", "options": ["التعليم والعمر واللغة", "حجم الشاشة ودقتها", "نوع المتصفح وإصداره"], "answer": 0},
+  {"q": "ما فائدة كتابة نص بديل للصور؟", "options": ["يتيح لقارئ الشاشة وصف الصورة", "يزيد من دقة الصورة ووضوحها", "يقلل من حجم الصورة في الموقع"], "answer": 0},
+  {"q": "بماذا تهتم واجهة المستخدم (UI)؟", "options": ["التخطيط الرسومي للتطبيق", "انطباعات المستخدم عن المنتج", "موثوقية مصادر المحتوى"], "answer": 0},
+  {"q": "متى يُنشأ النموذج الأولي منخفض الدقة عادة؟", "options": ["في المراحل الأولية للتصميم", "في المراحل المتوسطة للتطوير", "بعد نشر المنتج النهائي"], "answer": 0},
+  {"q": "أي تطبيق يستخدم الكاميرا لوصف ما يحدث حول الشخص؟", "options": ["Envision AI", "RogerVoice", "Access Now"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-    function calcW10() {
-      const n = ['c1','c2','c3','c4'].filter(id => document.getElementById(id).checked).length;
-      const pct = n * 25;
-      const b = document.getElementById("w10-banner");
-      if (pct === 100) { b.className = "status-banner status-ok"; b.textContent = "نسبة الجاهزية: 100% — مشروعك يحقق معايير شمولية التصميم بامتياز!"; }
-      else if (pct >= 50) { b.className = "status-banner status-warn"; b.textContent = `نسبة الجاهزية: ${pct}% — مستوى جيد، استكمل المعايير المتبقية للوصول للكمال.`; }
-      else { b.className = "status-banner status-bad"; b.textContent = `نسبة الجاهزية: ${pct}% — يحتاج المشروع إلى تحسينات جوهرية في إمكانية الوصول.`; }
-    }
-    const w10Data = [
-      { n: "تفاوت القدرة على الوصول للتقنية والإنترنت بين المناطق والفئات", t: "gap" },
-      { n: "مدى رضا المستخدم وسهولة إنجازه للمهام داخل التطبيق", t: "ux" },
-      { n: "شكل الأزرار والأيقونات وتناسق الألوان على الشاشة", t: "ui" }
-    ];
-    let w10Hits = 0; const w10Set = new Set();
-    w10Data.forEach((it, i) => {
-      const d = document.createElement("div"); d.className = "item-row";
-      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-        <button class="choice-btn" onclick="chkW10(${i},'gap',this)">الفجوة الرقمية</button>
-        <button class="choice-btn" onclick="chkW10(${i},'ux',this)">تجربة المستخدم UX</button>
-        <button class="choice-btn" onclick="chkW10(${i},'ui',this)">واجهة المستخدم UI</button></div>`;
-      document.getElementById("list-w10").appendChild(d);
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
     });
-    function chkW10(i, c, btn) {
-      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-      const ok = w10Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-      if (ok && !w10Set.has(i)) { w10Set.add(i); w10Hits++; } else if (!ok && w10Set.has(i)) { w10Set.delete(i); w10Hits--; }
-      document.getElementById("sum-w10").textContent = `النتيجة: ${w10Hits} من ${w10Data.length}`;
-    }
-    
+    row.appendChild(g); list.appendChild(row);
+  });
+}
+function calcChk() {
+  const all = document.querySelectorAll(".chk"), n = document.querySelectorAll(".chk:checked").length;
+  const b = document.getElementById("chk-out");
+  b.className = "status-banner " + (n === all.length ? "status-ok" : "status-warn");
+  b.textContent = n === all.length ? "أحسنت! تطبيقك يدعم وظائف إمكانية الوصول الأربع." : `أكملت ${n} من ${all.length}. استكمل العناصر المتبقية.`;
+}
+calcChk();
+makeSort("list-a", "sum-a", [["التفاوت في الوصول إلى الحواسيب والمعلومات والإنترنت", "g"], ["تصميم المنتجات ليتمكن جميع الأشخاص من استخدامها", "a"], ["انطباعات الشخص ومواقفه بشأن استخدام منتج", "x"], ["نقطة التفاعل والتواصل بين الإنسان والحاسوب", "i"], ["نموذج يحاكي المنتج الذي نرغب بإنشائه", "p"]], {"g": "الفجوة الرقمية", "a": "إمكانية الوصول", "x": "تجربة المستخدم", "i": "واجهة المستخدم", "p": "النموذج الأولي"});
+
   </script>
 </body>
 </html>

@@ -106,46 +106,46 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>تدريبات الوحدة الثانية: دورة حياة النظام</h1>
-      <p class="subtitle">دراسة حالة: نظام مكتبة المدرسة</p>
+      <p class="subtitle">الوحدة الثانية: دورة حياة النظام — المرجع: كتاب الطالب، ص 133–139، 156–159، 174</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. دراسة حالة: ترتيب المراحل</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. صحيح أم خطأ</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. صحيح أم خطأ</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. ترتيب مراحل تطوير التطبيق</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-    <h2>أولاً: رتّب مراحل تطوير نظام مكتبة المدرسة</h2>
-    <p>اختر رقم الترتيب الصحيح لكل عمل (من 1 إلى 5):</p>
+    <h2>أولاً: حدّد العبارات الصحيحة والخاطئة</h2>
     <div id="list-a"></div>
-    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 137، 174</p>
     </section>
 
     <section class="section" id="sec-1">
-    <h2>ثانياً: حدّد العبارات الصحيحة والخاطئة</h2>
+    <h2>ثانياً: رتّب مراحل تطوير تطبيق المعالم السياحية</h2>
+    <p>اختر رقم الترتيب الصحيح لكل عمل (من 1 إلى 5):</p>
     <div id="list-b"></div>
-    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 133</p>
     </section>
 
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -222,7 +222,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -247,7 +247,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -255,7 +255,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -274,11 +274,11 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "في نظام مكتبة المدرسة، ما الخطوة الأولى في العمل؟", "options": ["جمع احتياجات أمين المكتبة والطلبة", "برمجة شاشة استعارة الكتب واختبارها", "تركيب النظام وتدريب أمين المكتبة عليه"], "answer": 0},
-  {"q": "«يبحث النظام عن الكتاب بالعنوان أو المؤلف» مثال على:", "options": ["متطلب وظيفي", "متطلب غير وظيفي", "عمل من أعمال الصيانة"], "answer": 0},
-  {"q": "ما فائدة توثيق النظام؟", "options": ["تسهيل استخدامه وصيانته لاحقاً", "الاستغناء عن اختباره قبل التشغيل", "زيادة سرعة تنفيذه للعمليات"], "answer": 0},
-  {"q": "ما الهدف من مرحلة التقييم؟", "options": ["قياس مدى تحقيق النظام لأهدافه", "كتابة الكود البرمجي للنظام", "رسم شاشات النظام لأول مرة"], "answer": 0},
-  {"q": "ما الشكل الذي يبدأ به مخطط سير العمل وينتهي؟", "options": ["البيضاوي", "المعيّن", "متوازي الأضلاع"], "answer": 0}
+  {"q": "أي مما يلي من أدوات جمع المتطلبات؟", "options": ["المقابلات والملاحظة", "التنفيذ والصيانة", "التوثيق والتقييم"], "answer": 0},
+  {"q": "أي طريقة تستغرق عادة وقتاً أقل من بقية طرق جمع البيانات؟", "options": ["الاستبانات", "المقابلات", "الملاحظة"], "answer": 0},
+  {"q": "مَن يحوّل المتطلبات إلى مقاطع برمجية في مرحلة التطوير؟", "options": ["المبرمجون", "محللو النظم", "أصحاب المصلحة"], "answer": 0},
+  {"q": "أي مما يلي من تحديات استخدام المقابلات؟", "options": ["مكلفة وتتطلب الكثير من الوقت", "لا يمكن فيها توضيح الأسئلة", "لا يمكن فيها تعديل الأسئلة"], "answer": 0},
+  {"q": "أي مخطط يمثل طرق تفاعل المستخدم مع النظام؟", "options": ["مخطط حالة الاستخدام", "مخطط الشجرة البيانية", "المخطط الهيكلي"], "answer": 0}
 ];
     initQuiz(quizData);
 
@@ -302,8 +302,9 @@ function makeSort(listId, sumId, items, cats) {
     row.appendChild(g); list.appendChild(row);
   });
 }
-makeSort("list-a", "sum-a", [["تركيب النظام في المكتبة وتدريب أمينها", "4"], ["جمع احتياجات أمين المكتبة والطلبة", "1"], ["إصلاح الأعطال وإضافة تحسينات", "5"], ["رسم شاشات البحث والاستعارة", "2"], ["برمجة شاشة الاستعارة واختبارها", "3"]], {"1": "1", "2": "2", "3": "3", "4": "4", "5": "5"});
-makeSort("list-b", "sum-b", [["المتطلبات الوظيفية تصف ما يفعله النظام", "t"], ["يُستخدم الشكل البيضاوي لاتخاذ القرار في المخطط", "f"], ["التوثيق يساعد على صيانة النظام لاحقاً", "t"], ["تبدأ البرمجة قبل تحليل احتياجات المستخدمين", "f"], ["سرعة الاستجابة متطلب غير وظيفي", "t"]], {"t": "صحيحة", "f": "خاطئة"});
+makeSort("list-a", "sum-a", [["تنحصر عملية تطوير البرمجيات في الصيانة", "f"], ["من إجراءات التوثيق كتابة تعليقات وصفية للمقاطع البرمجية", "t"], ["تُستخدم الاستبانات فقط كأداة لجمع متطلبات النظام في مرحلة التحليل", "f"], ["يقوم محلل النظم بكتابة المقاطع البرمجية للنظام", "f"], ["تُعد الاستبانات والمقابلات والملاحظات طرقاً لجمع البيانات", "t"], ["قد يعمل الشخص المراد ملاحظته بطريقة مختلفة عن طبيعته", "t"]], {"t": "صحيحة", "f": "خاطئة"});
+makeSort("list-b", "sum-b", [["نشر التطبيق وتدريب المستخدمين", "4"], ["تحديد احتياجات المستخدمين من كبار السن", "1"], ["استقبال التغذية الراجعة وصيانة التطبيق", "5"], ["تصميم التطبيق للعمل على نظام Android", "2"], ["إنشاء التطبيق باستخدام App Inventor", "3"]], {"1": "1", "2": "2", "3": "3", "4": "4", "5": "5"});
+
   </script>
 </body>
 </html>

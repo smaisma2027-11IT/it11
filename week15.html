@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -104,23 +106,23 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (2): سهولة الاستخدام والتفاعل (UI / UX)</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — نشاط تربوي تفاعلي</p>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — المرجع: كتاب الطالب، ص 234–241</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab(0)">1. التمييز بين UI و UX</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. مختبر قابلية الاستخدام</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. اعتبارات الواجهة الجيدة</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: التمييز بين واجهة المستخدم (UI) وتجربة المستخدم (UX)</h2>
-<p>في التفاعل بين الإنسان والحاسوب (HCI)، صنّف كل عنصر إلى <strong>UI (واجهة المستخدم)</strong> أو <strong>UX (تجربة المستخدم)</strong>:</p>
-<div id="uiux-list"></div>
-<p id="uiux-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>أولاً: واجهة المستخدم (UI) أم تجربة المستخدم (UX)؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 235–239</p>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: مختبر اختبار قابلية الاستخدام (Usability Lab)</h2>
+    <h2>ثانياً: جرّب واجهة جيدة وواجهة سيئة</h2>
 <p>جرّب تبديل إعدادات التصميم أدناه ولاحظ أثرها على سهولة التفاعل:</p>
 <div class="box-panel" id="ux-demo" style="transition:0.3s; padding:20px;">
   <h3 id="demo-title">نموذج شاشة تسجيل الدخول</h3>
@@ -128,28 +130,32 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
   <button class="action-btn" id="demo-btn">تسجيل الدخول</button>
 </div>
 <div class="btn-group" style="margin-top:14px;">
-  <button class="choice-btn" onclick="setUxMode('good')">تطبيق معايير UX الجيدة (تباين واضح وخط مريح)</button>
-  <button class="choice-btn" onclick="setUxMode('bad')">تطبيق تصميم سيء (تباين ضعيف وخط صغير)</button>
+  <button class="choice-btn" onclick="setUxMode('good')">واجهة جيدة (تباين واضح وخط مناسب)</button>
+  <button class="choice-btn" onclick="setUxMode('bad')">واجهة سيئة (تباين ضعيف وخط صغير)</button>
 </div>
-</section>
+    <h2 style="margin-top:22px;">ما العامل المؤثر في تجربة المستخدم؟</h2>
+    <div id="list-b"></div>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 236، 238</p>
+    </section>
+
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -226,7 +232,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -251,7 +257,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -259,7 +265,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -278,33 +284,33 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما الفرق الجوهري بين UI و UX؟", "options": ["UI للشكل البصري وUX لرحلة المستخدم", "UI لسرعة الجهاز وUX لشكل الأيقونات", "UI لأجزاء الجهاز وUX لشبكات الاتصال"], "answer": 0},
-  {"q": "علم التفاعل بين الإنسان والحاسوب (HCI) يهدف إلى:", "options": ["تصميم تقنيات سهلة وفعالة للإنسان", "تصنيع معالجات أسرع للحواسيب", "استبدال الإنسان بالأنظمة الآلية"], "answer": 0},
-  {"q": "نجاح التطبيق رقمياً يتطلب:", "options": ["واجهة جذابة مع تجربة استخدام سلسة", "واجهة جميلة مع تنقل بطيء ومعقد", "تجربة جيدة مع ألوان متعبة للعين"], "answer": 0},
-  {"q": "اختيار لوحة الألوان وشكل الأزرار في التطبيق ينتمي إلى:", "options": ["واجهة المستخدم (UI)", "تجربة المستخدم (UX)", "اختبار قابلية الاستخدام"], "answer": 0},
-  {"q": "ما أثر التباين الضعيف والخط الصغير في شاشة تسجيل الدخول؟", "options": ["صعوبة القراءة والتفاعل مع الشاشة", "زيادة سرعة إنجاز المستخدم للمهمة", "تحسين رضا المستخدم عن التطبيق"], "answer": 0}
+  {"q": "ما واجهة المستخدم (UI)؟", "options": ["نقطة التفاعل بين الإنسان والحاسوب", "انطباعات الشخص عن استخدام المنتج", "نظام إدارة الملفات داخل الجهاز"], "answer": 0},
+  {"q": "على ماذا تركز تجربة المستخدم (UX)؟", "options": ["سهولة التفاعل مع الواجهة أو صعوبته", "أشكال الأزرار وأنواع الخطوط والألوان", "سرعة المعالج وسعة وحدة التخزين"], "answer": 0},
+  {"q": "ما معنى أن يكون النظام موثوقاً (Credible)؟", "options": ["يستقي محتواه من مصادر معتمدة", "يجذب المستخدم بتصميم فريد", "يسهل العثور على محتوياته"], "answer": 0},
+  {"q": "ما الذي يجب أن تراعيه الواجهة الجيدة؟", "options": ["حجم الخط وسطوع الألوان وتباينها", "إبعاد عناصر التحكم عن كائناتها", "إخفاء رسائل الاستجابة عن المستخدم"], "answer": 0},
+  {"q": "ما فائدة الإعدادات الافتراضية مثل النماذج المعبأة مسبقاً؟", "options": ["تقليل العبء على المستخدم", "زيادة عدد الحقول المطلوبة", "منع المستخدم من التعديل"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-const uiuxData = [
-  { n: "اختيار لوحة الألوان والأيقونات وشكل الأزرار في التطبيق", t: "ui" },
-  { n: "مدى سهولة وسرعة وصول المستخدم لهدفه دون ارتباك أو ملل", t: "ux" },
-  { n: "تنسيق الخطوط والمسافات البصرية في الشاشة الرئيسة", t: "ui" },
-  { n: "دراسة رحلة المستخدم ورضاه العام بعد استخدام التطبيق", t: "ux" }
-];
-let uHits = 0; const uSet = new Set();
-uiuxData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkUiUx(${i},'ui',this)">واجهة المستخدم (UI)</button>
-    <button class="choice-btn" onclick="chkUiUx(${i},'ux',this)">تجربة المستخدم (UX)</button></div>`;
-  document.getElementById("uiux-list").appendChild(d);
-});
-function chkUiUx(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = uiuxData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !uSet.has(i)) { uSet.add(i); uHits++; } else if (!ok && uSet.has(i)) { uSet.delete(i); uHits--; }
-  document.getElementById("uiux-sum").textContent = `النتيجة: ${uHits} من ${uiuxData.length}`;
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
 }
 function setUxMode(mode) {
   const box = document.getElementById("ux-demo");
@@ -318,6 +324,8 @@ function setUxMode(mode) {
     desc.style.fontSize = "16px"; btn.style.padding = "12px 24px"; btn.style.fontSize = "16px";
   }
 }
+makeSort("list-a", "sum-a", [["اختيار أنظمة الألوان وأشكال الأزرار", "i"], ["انطباعات الشخص بشأن استخدام منتج أو نظام", "x"], ["التخطيط الرسومي للتطبيق أو الموقع", "i"], ["مدى سهولة أو صعوبة التفاعل مع عناصر الواجهة", "x"], ["أشرطة التمرير وحقول إدخال النص", "i"]], {"i": "واجهة المستخدم (UI)", "x": "تجربة المستخدم (UX)"});
+makeSort("list-b", "sum-b", [["تفي باحتياجات المستخدمين", "u"], ["يشمل التصميم المستخدمين من ذوي الاحتياجات الخاصة", "a"], ["يستقي النظام محتواه من مصادر معتمدة", "c"], ["يمكن استخدامها بيسر", "e"]], {"u": "مفيدة", "e": "سهلة الاستخدام", "a": "قابلية الوصول", "c": "موثوقة"});
 
   </script>
 </body>

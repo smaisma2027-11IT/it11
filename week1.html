@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -104,18 +106,18 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (1): مقدمة إلى إدارة المشاريع</h1>
-      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — نشاط تربوي تفاعلي</p>
+      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — المرجع: كتاب الطالب، ص 10–23</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab(0)">1. محاكي مثلث إدارة المشاريع</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. تصنيف الأطراف المعنية</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. واجبات مدير المشروع وسماته</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: محاكي التوازن في مثلث إدارة المشاريع</h2>
-<p>تخيل أن فريقك يطوّر <strong>تطبيقاً لتنظيم الأنشطة المدرسية</strong>. حرّك المؤشرات وراقب أثر ذلك على الجودة:</p>
+    <h2>أولاً: محاكي التوازن في مثلث إدارة المشاريع</h2>
+<p>تخيل أن فريقك يطوّر <strong>بوابة للدفع الإلكتروني</strong>. حرّك المؤشرات وراقب أثر ذلك على الجودة:</p>
 <div class="grid-2">
   <div>
     <div class="box-panel" style="margin-bottom:12px;">
@@ -137,36 +139,38 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
       <text x="120" y="18" text-anchor="middle" font-weight="bold" fill="#0369a1" font-size="13">النطاق (Scope)</text>
       <text x="35" y="186" text-anchor="middle" font-weight="bold" fill="#0369a1" font-size="13">الزمن (Time)</text>
       <text x="205" y="186" text-anchor="middle" font-weight="bold" fill="#0369a1" font-size="13">التكلفة (Cost)</text>
-      <text id="quality-score" x="120" y="135" text-anchor="middle" font-weight="bold" fill="#16a34a" font-size="15">جودة 100% متوازنة</text>
+      <text id="quality-score" x="120" y="135" text-anchor="middle" font-weight="bold" fill="#16a34a" font-size="15">جودة متوازنة</text>
     </svg>
     <div id="triangle-feedback" class="status-banner status-ok">المثلث متوازن! الموارد والزمن مناسبان لحجم الميزات المطلوبة.</div>
   </div>
-</div>
-</section>
+</div><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 11–14</p>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: تصنيف الأطراف المعنية (Stakeholders)</h2>
-<p>في مشروع <strong>"تطوير نظام حجز مختبرات الحاسوب"</strong>، صنّف كل طرف إلى داخلي أو خارجي:</p>
-<div id="list-w1"></div>
-<p id="sum-w1" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>ثانياً: واجب أم سمة؟</h2>
+    <p>صنّف كل عبارة إلى <strong>واجب</strong> من واجبات مدير المشروع أو <strong>سمة</strong> من سماته:</p>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 16</p>
+    </section>
+
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -243,7 +247,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -268,7 +272,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -276,7 +280,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -295,14 +299,34 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "طلب العميل إضافة ميزات جديدة قبل التسليم بيومين دون زيادة الميزانية. ما الأثر المتوقع؟", "options": ["انخفاض جودة المشروع بسبب ضغط العمل", "انخفاض تكلفة المشروع بسبب سرعة العمل", "بقاء الجودة كما هي لأن الميزانية ثابتة"], "answer": 0},
-  {"q": "ما الذي يميز المشروع عن العمل الروتيني اليومي؟", "options": ["له بداية ونهاية محددتان وناتج فريد", "له مهام متكررة وناتج ثابت كل يوم", "له فريق دائم ولا يرتبط بموعد نهائي"], "answer": 0},
-  {"q": "مَن هم الأطراف المعنية (Stakeholders)؟", "options": ["كل من يؤثر في المشروع أو يتأثر به", "كل من يبرمج المشروع أو يختبره فقط", "كل من يموّل المشروع أو يشتريه فقط"], "answer": 0},
-  {"q": "أي مما يلي طرف خارجي في مشروع نظام حجز مختبرات الحاسوب؟", "options": ["شركة الاستضافة السحابية المزودة للخوادم", "فريق الطلبة المبرمجين ومدير المشروع", "إدارة المدرسة ومنسق تكنولوجيا المعلومات"], "answer": 0},
-  {"q": "زاد نطاق المشروع وبقيت التكلفة ثابتة. ما الإجراء الأنسب للحفاظ على الجودة؟", "options": ["تمديد الزمن المتاح للمشروع", "تقليص الزمن المتاح للمشروع", "إضافة ميزات أخرى للمشروع"], "answer": 0}
+  {"q": "ما المقصود بالمشروع؟", "options": ["سلسلة أنشطة تُنجز ضمن زمن وميزانية محددين", "سلسلة أنشطة متكررة ليس لها موعد نهاية", "سلسلة أنشطة تُنجز دون تحديد ميزانية لها"], "answer": 0},
+  {"q": "ما محددات مثلث إدارة المشاريع؟", "options": ["النطاق والزمن والتكلفة", "النطاق والقيمة والقدرة", "النطاق والكفاءة والزمن"], "answer": 0},
+  {"q": "مَن هم الأطراف المعنية (Stakeholders)؟", "options": ["المهتمون بالمشروع والمتأثرون بمخرجاته", "أعضاء فريق تنفيذ المشروع دون غيرهم", "الموردون الخارجيون للمشروع دون غيرهم"], "answer": 0},
+  {"q": "أي مما يلي من واجبات مدير المشروع؟", "options": ["وضع خطة المشروع وقيادة الفريق", "تمويل المشروع وشراء منتجه", "إلغاء التقارير المقدمة للإدارة"], "answer": 0},
+  {"q": "ماذا يحدث إذا زاد نطاق العمل المطلوب إنجازه؟", "options": ["يزيد الزمن أو التكلفة أو كلاهما", "ينقص الزمن وتبقى التكلفة ثابتة", "تنقص التكلفة ويبقى الزمن ثابتاً"], "answer": 0}
 ];
     initQuiz(quizData);
-    
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
+}
 function updateTriangle() {
   const s = +document.getElementById("scope").value;
   const t = +document.getElementById("time").value;
@@ -322,29 +346,10 @@ function updateTriangle() {
     sc.textContent = "تحت الضغط"; sc.setAttribute("fill", "#d97706"); poly.setAttribute("fill", "#fde68a");
   } else {
     fb.className = "status-banner status-ok"; fb.textContent = "المثلث متوازن! الموارد والزمن مناسبان لحجم الميزات المطلوبة.";
-    sc.textContent = "جودة 100% متوازنة"; sc.setAttribute("fill", "#16a34a"); poly.setAttribute("fill", "#bae6fd");
+    sc.textContent = "جودة متوازنة"; sc.setAttribute("fill", "#16a34a"); poly.setAttribute("fill", "#bae6fd");
   }
 }
-const stData = [
-  { n: "مدير المشروع وفريق الطلبة المبرمجين", t: "in" },
-  { n: "شركة الاستضافة السحابية المزودة للخوادم", t: "out" },
-  { n: "إدارة المدرسة ومنسق تكنولوجيا المعلومات", t: "in" },
-  { n: "أولياء الأمور المستخدمون للبوابة", t: "out" }
-];
-let stHits = 0; const stSet = new Set();
-stData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkSt(${i},'in',this)">طرف داخلي</button>
-    <button class="choice-btn" onclick="chkSt(${i},'out',this)">طرف خارجي</button></div>`;
-  document.getElementById("list-w1").appendChild(d);
-});
-function chkSt(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = stData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !stSet.has(i)) { stSet.add(i); stHits++; } else if (!ok && stSet.has(i)) { stSet.delete(i); stHits--; }
-  document.getElementById("sum-w1").textContent = `النتيجة: ${stHits} من ${stData.length}`;
-}
+makeSort("list-a", "sum-a", [["وضع خطة المشروع", "d"], ["يمتلك مهارات القيادة", "t"], ["توظيف فريق عمل المشروع", "d"], ["يتفاوض بفعالية", "t"], ["تقديم التقارير المحدثة بانتظام للإدارة العليا", "d"], ["صانع قرار جيد", "t"]], {"d": "واجب", "t": "سمة"});
 
   </script>
 </body>

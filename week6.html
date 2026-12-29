@@ -106,49 +106,49 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (1): دورة حياة النظام</h1>
-      <p class="subtitle">الوحدة الثانية: دورة حياة النظام</p>
+      <p class="subtitle">الوحدة الثانية: دورة حياة النظام — المرجع: كتاب الطالب، ص 124–141</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab(0)">1. محاكي مراحل دورة الحياة</button>
       <button class="tab-btn" onclick="switchTab(1)">2. تصنيف الأعمال والحوسبة</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-    <h2>أولاً: محاكي مراحل دورة حياة النظام</h2>
-    <p>اضغط على كل مرحلة لترى ما يحدث فيها، مع مثال من <strong>نظام حجز مختبرات الحاسوب</strong>:</p>
+    <h2>أولاً: مراحل دورة حياة النظام</h2>
+    <p>اضغط على كل مرحلة لترى ما يحدث فيها، مع مثال من <strong>تطبيق المعالم السياحية في قطر</strong>:</p>
     <div class="btn-group" id="phases"></div>
-    <div class="status-banner status-ok" id="phase-info" role="status"></div>
+    <div class="status-banner status-ok" id="phase-info" role="status"></div><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 126–136</p>
     </section>
 
     <section class="section" id="sec-1">
     <h2>ثانياً: إلى أي مرحلة ينتمي كل عمل؟</h2>
     <div id="list-a"></div>
-    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p>
-    <h2 style="margin-top:22px;">هل تذكر؟ الحوسبة السحابية أم الحوسبة داخل المؤسسة</h2>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 139</p>
+    <h2 style="margin-top:22px;">هل تذكر؟ السحابة أم الحوسبة داخل المؤسسة</h2>
     <div id="list-b"></div>
-    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 124، 193</p>
     </section>
 
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -225,7 +225,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -250,7 +250,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -258,7 +258,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -277,11 +277,11 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما المرحلة التي تُجمع فيها احتياجات المستخدمين من النظام؟", "options": ["التحليل", "التصميم", "التنفيذ"], "answer": 0},
-  {"q": "في أي مرحلة يُكتب الكود البرمجي وتُكتشف أخطاؤه؟", "options": ["التطوير والاختبار", "التحليل", "التوثيق"], "answer": 0},
-  {"q": "ما الذي يحدث في مرحلة التنفيذ؟", "options": ["تركيب النظام وتدريب المستخدمين عليه", "رسم واجهات النظام وقاعدة البيانات", "جمع متطلبات المستخدمين وتحليلها"], "answer": 0},
-  {"q": "ما الهدف من مرحلة الصيانة؟", "options": ["إصلاح الأعطال وتحديث النظام بعد تشغيله", "اختيار فكرة النظام قبل بدء العمل عليه", "رسم مخططات النظام قبل البدء ببرمجته"], "answer": 0},
-  {"q": "ما الذي يميز الحوسبة السحابية؟", "options": ["استخدام الموارد عبر الإنترنت عند الطلب", "شراء الخوادم وتشغيلها داخل المؤسسة", "تخزين الملفات على جهاز واحد فقط"], "answer": 0}
+  {"q": "ما المرحلة التي يتم فيها استخدام أدوات جمع البيانات؟", "options": ["التحليل", "التصميم", "الصيانة"], "answer": 0},
+  {"q": "ما المرحلة التي تُستخدم فيها إحدى لغات البرمجة لإعداد النظام؟", "options": ["التطوير", "التقييم", "التصميم"], "answer": 0},
+  {"q": "ما المرحلة التي يتم فيها إعداد دليل المستخدم للنظام؟", "options": ["التوثيق", "التحليل", "الاختبار"], "answer": 0},
+  {"q": "ماذا يتم في مرحلة الصيانة؟", "options": ["استقبال التغذية الراجعة وحصر مشاكل النظام", "تحديد احتياجات المستخدمين قبل بناء النظام", "تصميم التطبيق وتحديد حجم شاشته وألوانه"], "answer": 0},
+  {"q": "ما الحوسبة السحابية؟", "options": ["تقديم خدمة عبر الإنترنت باستخدام الأجهزة والبرامج", "تثبيت الخوادم وأنظمة التشغيل داخل المؤسسة", "تخزين البيانات على القرص الصلب المحلي"], "answer": 0}
 ];
     initQuiz(quizData);
 
@@ -305,9 +305,9 @@ function makeSort(listId, sumId, items, cats) {
     row.appendChild(g); list.appendChild(row);
   });
 }
-const phases = [["التحليل", "جمع احتياجات المستخدمين وتحديد متطلبات النظام.", "مقابلة المعلمين لمعرفة كيف يحجزون مختبر الحاسوب حالياً."], ["التصميم", "تحديد شكل النظام: الشاشات وقاعدة البيانات وطريقة العمل.", "رسم شاشة الحجز وجدول المواعيد."], ["التطوير والاختبار", "كتابة الكود البرمجي وفحصه لاكتشاف الأخطاء وإصلاحها.", "برمجة شاشة الحجز ثم تجربة حجزين في الوقت نفسه."], ["التنفيذ", "تركيب النظام في بيئة العمل وتدريب المستخدمين عليه.", "تشغيل النظام في المدرسة وتدريب المعلمين."], ["الصيانة", "إصلاح الأعطال وتحديث النظام بعد تشغيله.", "إضافة مختبر جديد إلى قائمة الحجز."], ["التوثيق", "كتابة أدلة النظام وتفاصيله، ويستمر مع جميع المراحل.", "إعداد دليل استخدام مصوّر للمعلمين."], ["التقييم", "قياس مدى تحقيق النظام لأهدافه ورضا المستخدمين عنه.", "استبانة للمعلمين بعد شهر من الاستخدام."]];
+const phases = [["1. التحليل", "تحديد المشكلة ثم تحديد متطلبات حلها واحتياجات المستخدمين.", "تحديد احتياجات كبار السن وذوي الاحتياجات الخاصة."], ["2. التصميم", "بناء هيكلية النظام وتحديد واجهاته وأنواع البيانات فيه.", "تصميم التطبيق للعمل على نظام Android مع القليل من الألوان."], ["3. التطوير والاختبار", "تحويل المتطلبات والمواصفات إلى مقاطع برمجية واختبارها.", "إنشاء التطبيق باستخدام App Inventor واختباره."], ["4. التنفيذ", "تجهيز النظام للنشر والتنصيب وتدريب المستخدمين عليه.", "نشر التطبيق وتدريب المستخدمين على كيفية الاستخدام."], ["5. الصيانة", "معالجة أخطاء النظام وإدخال التحسينات عليه.", "استقبال التغذية الراجعة وحصر مشاكل النظام وصيانته."], ["التوثيق", "مهمة مستمرة وليست مرحلة منفصلة: وصف تفاصيل النظام كتابياً.", "إعداد دليل للمستخدمين."], ["التقييم", "مهمة مستمرة وليست مرحلة منفصلة: تقييم كل مرحلة وكفاءة النظام.", "الاستعانة بتصنيف Google Play وملاحظات المستخدمين."]];
 phases.forEach((p, i) => {
-  const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = `${i + 1}. ${p[0]}`;
+  const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = p[0];
   b.onclick = () => showPhase(i);
   document.getElementById("phases").appendChild(b);
 });
@@ -316,8 +316,9 @@ function showPhase(i) {
   document.getElementById("phase-info").innerHTML = `<strong>${phases[i][0]}:</strong> ${phases[i][1]}<br/>مثال: ${phases[i][2]}`;
 }
 showPhase(0);
-makeSort("list-a", "sum-a", [["مقابلة المعلمين لمعرفة احتياجاتهم من نظام الحجز", "an"], ["رسم شاشات النظام وتحديد شكل قاعدة البيانات", "de"], ["كتابة الكود البرمجي وفحصه لاكتشاف الأخطاء", "dv"], ["تركيب النظام في المدرسة وتدريب المستخدمين", "im"], ["إصلاح عطل ظهر بعد أشهر من الاستخدام", "ma"]], {"an": "التحليل", "de": "التصميم", "dv": "التطوير والاختبار", "im": "التنفيذ", "ma": "الصيانة"});
-makeSort("list-b", "sum-b", [["استئجار مساحة تخزين عبر الإنترنت والدفع حسب الاستخدام", "cl"], ["شراء خوادم وتشغيلها في غرفة داخل المدرسة", "on"], ["زيادة الموارد بسرعة دون شراء أجهزة جديدة", "cl"], ["تحمّل المؤسسة مسؤولية صيانة الأجهزة بالكامل", "on"]], {"cl": "سحابية", "on": "داخل المؤسسة"});
+makeSort("list-a", "sum-a", [["تحديد المشكلة التي تحتاج إلى حل", "an"], ["تحديد البيانات التي ينبغي للنظام معالجتها وآلية تدفقها", "de"], ["تحويل المتطلبات والمواصفات إلى مقاطع برمجية وتجربتها", "dv"], ["نشر النظام وتنصيبه في الموقع المستهدف", "im"], ["تحسين وظائف النظام بناءً على التغذية الراجعة من المستخدمين", "ma"]], {"an": "التحليل", "de": "التصميم", "dv": "التطوير والاختبار", "im": "التنفيذ", "ma": "الصيانة"});
+makeSort("list-b", "sum-b", [["خدمات يقدمها مزود الخدمة للمؤسسات عبر الإنترنت", "c"], ["تتحمل المؤسسة مسؤولية الاستضافة والصيانة", "o"], ["تتطلب وقتاً أقل للتنفيذ ودخول الخدمة", "c"], ["تتمتع المؤسسة بدرجة كبيرة من التخصيص", "o"]], {"c": "السحابة", "o": "داخل المؤسسة"});
+
   </script>
 </body>
 </html>

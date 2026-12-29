@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -104,61 +106,62 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
       <h1>الدرس (3): إدارة الموارد والتكاليف</h1>
-      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — نشاط تربوي تفاعلي</p>
+      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — المرجع: كتاب الطالب، ص 60–87</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab(0)">1. حاسبة ميزانية المشروع</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. تقييم العمل عن بُعد</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. العمل عن بُعد</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: حاسبة ميزانية المشروع وأنواع التكاليف</h2>
+    <h2>أولاً: حاسبة ميزانية المشروع وأنواع التكاليف</h2>
 <p>أدخل التكاليف التقديرية لمشروعك لمحاكاة الميزانية الكلية وتأثير المخاطر غير المتوقعة (<strong>نظرية البجعة السوداء</strong>):</p>
 <div class="grid-2">
   <div class="box-panel">
-    <label><strong>تكاليف ثابتة</strong> (شراء أجهزة وبرمجيات - ر.ق):</label><br/>
+    <label><strong>تكاليف ثابتة</strong> (رواتب العمال والإيجارات - ر.ق):</label><br/>
     <input type="number" id="c-fixed" value="4000" style="width:100%; margin:6px 0 12px;" oninput="calcBudget()" />
-    <label><strong>تكاليف متغيرة</strong> (أجور ساعات العمل والاستهلاك - ر.ق):</label><br/>
+    <label><strong>تكاليف متغيرة</strong> (الكهرباء والمياه والمواد المستخدمة - ر.ق):</label><br/>
     <input type="number" id="c-var" value="3000" style="width:100%; margin:6px 0 12px;" oninput="calcBudget()" />
-    <label><strong>نسبة احتياطي الطوارئ (%)</strong> لمواجهة المخاطر:</label><br/>
+    <label><strong>نسبة المبالغ الاحتياطية (%)</strong> لمواجهة المخاطر:</label><br/>
     <input type="range" id="c-res" min="0" max="40" value="15" style="width:100%;" oninput="calcBudget()" />
     <span id="c-res-lbl" style="font-weight:700; color:var(--primary-dark);">15%</span>
   </div>
   <div class="box-panel" style="background:#f0f9ff;">
     <h3>ملخص الميزانية التقديرية</h3>
     <p>التكاليف الأساسية: <strong id="b-base">7,000 ر.ق</strong></p>
-    <p>احتياطي المخاطر: <strong id="b-res">1,050 ر.ق</strong></p>
+    <p>المبالغ الاحتياطية: <strong id="b-res">1,050 ر.ق</strong></p>
     <p style="font-size:1.15rem; color:var(--primary-dark);">الميزانية الإجمالية: <strong id="b-tot">8,050 ر.ق</strong></p>
-    <div id="b-msg" class="status-banner status-ok">نسبة الاحتياطي جيدة وتساعد في امتصاص الصدمات المالية المفاجئة.</div>
+    <div id="b-msg" class="status-banner status-ok">المبالغ الاحتياطية تساعد على احتواء المخاطر والتكاليف الطارئة.</div>
   </div>
-</div>
-</section>
+</div><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 13، 63، 96</p>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: تقييم العمل عن بُعد (Remote Work)</h2>
-<p>صنّف العبارات التالية إلى (إيجابية للعمل عن بُعد) أو (تحدٍّ يواجه الشركات والموظفين):</p>
-<div id="rem-list"></div>
-<p id="rem-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>ثانياً: العمل عن بُعد: إيجابية أم تحدٍّ؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 81</p>
+    </section>
+
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -235,7 +238,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -260,7 +263,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -268,7 +271,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -287,14 +290,34 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ماذا يُقصد بنظرية البجعة السوداء (Black Swan) في إدارة تكاليف المشاريع؟", "options": ["أحداث نادرة وغير متوقعة ذات أثر كبير", "تكاليف ثابتة ومتوقعة تتكرر كل شهر", "أرباح إضافية تتحقق بعد انتهاء المشروع"], "answer": 0},
-  {"q": "أي مما يلي يُعد من الموارد البشرية في المشروع؟", "options": ["المبرمجون ومحللو النظم", "أجهزة الحاسوب والطابعات", "رخص البرامج والخوادم"], "answer": 0},
-  {"q": "ميزة التنسيق الشرطي في جداول الميزانية تساعد في:", "options": ["تمييز التجاوزات المالية بصرياً", "حذف التجاوزات المالية تلقائياً", "حساب رواتب الموظفين تلقائياً"], "answer": 0},
-  {"q": "التكاليف الأساسية 10,000 ر.ق ونسبة احتياطي الطوارئ 15%. كم تبلغ الميزانية الإجمالية؟", "options": ["11,500 ر.ق", "10,150 ر.ق", "15,000 ر.ق"], "answer": 0},
-  {"q": "أي مما يلي تحدٍّ من تحديات العمل عن بُعد؟", "options": ["حماية بيانات الشركة وأمن المعلومات", "توفير نفقات المكاتب والتنقل اليومي", "استقطاب الكفاءات من أي مكان في العالم"], "answer": 0}
+  {"q": "ما المقصود بالبجعة السوداء (Black Swan)؟", "options": ["حدث لا يمكن التنبؤ به وعواقبه وخيمة", "تكلفة ثابتة تتكرر كل شهر في المشروع", "خطة لتقليل عدد أعضاء فريق المشروع"], "answer": 0},
+  {"q": "أي مما يلي من التكاليف الثابتة؟", "options": ["رواتب العمال والإيجارات", "تكاليف الكهرباء والمياه", "المواد المستخدمة في الإنتاج"], "answer": 0},
+  {"q": "أي مما يلي من الموارد القابلة للتخزين؟", "options": ["الأدوات والآلات", "التراخيص", "سمعة الشركة"], "answer": 0},
+  {"q": "ما فائدة التنسيق الشرطي في ورقة الميزانية؟", "options": ["تغيير مظهر الخلايا وفق شروط محددة", "حذف الخلايا التي تتجاوز الميزانية", "منع إدخال الأرقام السالبة في الخلايا"], "answer": 0},
+  {"q": "أي مما يلي من تحديات العمل عن بُعد للشركات؟", "options": ["صعوبة إدارة العاملين ومراقبة أدائهم", "الحاجة إلى توفير مقر لكل موظف", "زيادة الغياب بسبب مرض الموظفين"], "answer": 0}
 ];
     initQuiz(quizData);
-    
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
+}
 function calcBudget() {
   const f = +document.getElementById("c-fixed").value || 0;
   const v = +document.getElementById("c-var").value || 0;
@@ -306,29 +329,10 @@ function calcBudget() {
   document.getElementById("b-res").textContent = resVal.toLocaleString() + " ر.ق";
   document.getElementById("b-tot").textContent = (base + resVal).toLocaleString() + " ر.ق";
   const msg = document.getElementById("b-msg");
-  if (r < 10) { msg.className = "status-banner status-bad"; msg.textContent = "تحذير: احتياطي منخفض جداً! أي حدث مفاجئ (البجعة السوداء) قد يوقف المشروع."; }
-  else { msg.className = "status-banner status-ok"; msg.textContent = "نسبة الاحتياطي جيدة وتساعد في امتصاص الصدمات المالية المفاجئة."; }
+  if (r === 0) { msg.className = "status-banner status-bad"; msg.textContent = "لا توجد مبالغ احتياطية: قد يسبب حدث غير متوقع (البجعة السوداء) خسائر فادحة."; }
+  else { msg.className = "status-banner status-ok"; msg.textContent = "المبالغ الاحتياطية تساعد على احتواء المخاطر والتكاليف الطارئة."; }
 }
-const remData = [
-  { n: "توفير نفقات المكاتب والتنقل ومرونة ساعات العمل", t: "pro" },
-  { n: "صعوبة التواصل المباشر والشعور بالعزلة المهنية أحياناً", t: "con" },
-  { n: "إمكانية استقطاب كفاءات ومواهب تقنية من أي مكان في العالم", t: "pro" },
-  { n: "تحديات أمن المعلومات وحماية بيانات الشركة عن بُعد", t: "con" }
-];
-let rHits = 0; const rSet = new Set();
-remData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkRem(${i},'pro',this)">إيجابية</button>
-    <button class="choice-btn" onclick="chkRem(${i},'con',this)">تحدٍّ</button></div>`;
-  document.getElementById("rem-list").appendChild(d);
-});
-function chkRem(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = remData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !rSet.has(i)) { rSet.add(i); rHits++; } else if (!ok && rSet.has(i)) { rSet.delete(i); rHits--; }
-  document.getElementById("rem-sum").textContent = `النتيجة: ${rHits} من ${remData.length}`;
-}
+makeSort("list-a", "sum-a", [["تقليل التكلفة المالية لعدم الحاجة إلى مقر للموظف", "p"], ["صعوبة إدارة العاملين عن بُعد ومراقبة أدائهم", "c"], ["توفير الوقت الذي يُقضى يومياً في الذهاب إلى العمل", "p"], ["مخاطر أمنية متعلقة بالمعلومات", "c"], ["الشعور بالعزلة وفقدان التفاعل الاجتماعي مع الزملاء", "c"]], {"p": "إيجابية", "c": "تحدٍّ"});
 
   </script>
 </body>

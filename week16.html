@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 16 | الدرس (4): إنشاء النموذج الأولي (Prototype)</title>
+  <title>الأسبوع 16 | الدرس (4): إنشاء النموذج الأولي (Pencil Project)</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -105,60 +105,59 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 16 (2027/4/22-18) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (4): إنشاء النموذج الأولي (Prototype)</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — النمذجة الأولية باستخدام Pencil Project</p>
+      <h1>الدرس (4): إنشاء النموذج الأولي (Pencil Project)</h1>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — المرجع: كتاب الطالب، ص 254–270</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. مصمم الشاشة الأولية التفاعلي</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. تمييز فئات النماذج الأولية</button>
-      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. محاكي بناء الشاشة</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. فئات النماذج الأولية</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. نشاط ختامي</button>
     </div>
 
     <section class="section active" id="sec-0">
-      <h2>أولاً: محاكي بناء الشاشة الأولى في Pencil Project</h2>
-    <p>جرّب إضافة العناصر الأساسية لشاشة التطبيق وشاهد كيف يتكوّن النموذج الأولي (Wireframe):</p>
+    <h2>أولاً: محاكي بناء شاشة تطبيق المتاحف في Pencil Project</h2>
+    <p>جرّب إضافة عناصر الشاشة وشاهد كيف يتكوّن النموذج الأولي:</p>
     <div class="grid-2">
       <div class="box-panel">
-        <div class="item-row"><span>1. إضافة الترويسة (Header Title)</span><button class="choice-btn" onclick="toggleP('p-head')">إدراج / إخفاء</button></div>
-        <div class="item-row"><span>2. إدراج صورة توضيحية (Image Box)</span><button class="choice-btn" onclick="toggleP('p-img')">إدراج / إخفاء</button></div>
-        <div class="item-row"><span>3. إضافة نص تعريفي (Text Shape)</span><button class="choice-btn" onclick="toggleP('p-txt')">إدراج / إخفاء</button></div>
-        <div class="item-row"><span>4. إضافة زر الانتقال للشاشة الثانية</span><button class="choice-btn" onclick="toggleP('p-btn')">إدراج / إخفاء</button></div>
+        <div class="item-row"><span>1. إضافة الترويسة (Screen Header)</span><button class="choice-btn" onclick="toggleP('p-head')">إدراج / إخفاء</button></div>
+        <div class="item-row"><span>2. إدراج صورة (Bitmap Image)</span><button class="choice-btn" onclick="toggleP('p-img')">إدراج / إخفاء</button></div>
+        <div class="item-row"><span>3. إضافة شكل النص (Text)</span><button class="choice-btn" onclick="toggleP('p-txt')">إدراج / إخفاء</button></div>
+        <div class="item-row"><span>4. إضافة زر (Focused Button)</span><button class="choice-btn" onclick="toggleP('p-btn')">إدراج / إخفاء</button></div>
       </div>
       <div class="phone-frame" style="text-align:center;">
-        <div id="p-head" style="background:#0284c7; color:#fff; padding:8px; border-radius:8px; font-weight:700; margin-bottom:10px;">تطبيق المرشد الذكي</div>
-        <div id="p-img" style="background:#e2e8f0; height:80px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#475569; margin-bottom:10px;">[ صورة شعار التطبيق ]</div>
-        <p id="p-txt" style="font-size:0.88rem; color:#334155;">مرحباً بك في التطبيق المصمم لدعم جميع المستخدمين بسهولة ووضوح.</p>
-        <button id="p-btn" class="action-btn" style="width:100%; font-size:0.88rem;">ابدأ الاستخدام ←</button>
+        <div id="p-head" style="background:#0284c7; color:#fff; padding:8px; border-radius:8px; font-weight:700; margin-bottom:10px;">اختر المتحف الذي تريد زيارته</div>
+        <div id="p-img" style="background:#e2e8f0; height:80px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#475569; margin-bottom:10px;">[ صورة المتحف ]</div>
+        <p id="p-txt" style="font-size:0.88rem; color:#334155;">معلومات رئيسة عن متحف قطر الوطني.</p>
+        <button id="p-btn" class="action-btn" style="width:100%; font-size:0.88rem;">الموقع وساعات العمل ←</button>
       </div>
-    </div>
+    </div><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 260–268</p>
     </section>
 
     <section class="section" id="sec-1">
-      <h2>ثانياً: تمييز فئات النماذج الأولية (Prototypes)</h2>
-    <p>صنّف كل وصف إلى الفئة المناسبة للنموذج الأولي:</p>
-    <div id="list-w15"></div>
-    <p id="sum-w15" style="font-weight:700; color:var(--primary-dark);"></p>
+    <h2>ثانياً: ما فئة النموذج الأولي؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p><p style="color:var(--muted); font-size:0.85rem; margin:14px 0 0;">المرجع: كتاب الطالب، ص 256–257، 276</p>
     </section>
 
     <section class="section" id="sec-2">
-      <h2>ثالثاً: الاختبار النهائي</h2>
+      <h2>ثالثاً: نشاط ختامي</h2>
       <div id="exam-intro">
         <div class="box-panel" style="margin-bottom:16px;">
           <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
           <ul style="margin:0; padding-inline-start:20px;">
-            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
-            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
-            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+            <li>لا تظهر الإجابات الصحيحة أثناء النشاط ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل الإرسال.</li>
+            <li>تُقفل التدريبات من البدء حتى إرسال الإجابات.</li>
           </ul>
         </div>
         <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
-        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+        <button class="action-btn" onclick="startExam()">ابدأ النشاط</button>
       </div>
       <div id="exam-body" style="display:none;">
         <div id="quiz-container"></div>
         <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
-        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+        <button class="action-btn" onclick="submitExam()">إرسال الإجابات</button>
       </div>
       <div class="certificate" id="cert-box">
         <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
@@ -168,7 +167,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (4): إنشاء النموذج الأولي (Prototype)</strong> (الأسبوع 16).</p>
+          <p>قد أتمّ نشاط <strong>الدرس (4): إنشاء النموذج الأولي (Pencil Project)</strong> (الأسبوع 16).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -235,7 +234,7 @@ function startExam() {
       btn.textContent = item.options[oIdx];
       btn.setAttribute("aria-pressed", "false");
       btn.onclick = () => {
-        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل الإرسال
         quizPicks[qIdx] = oIdx;
         opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("picked");
@@ -260,7 +259,7 @@ function showProgress() {
 function submitExam() {
   const left = quizPicks.filter((p) => p === null).length;
   if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
-  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  if (!confirm("هل تريد إرسال إجاباتك؟ لا يمكن تغييرها بعد الإرسال.")) return;
   quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
   document.getElementById("quiz-container").innerHTML = "";
   document.getElementById("exam-body").style.display = "none";
@@ -268,7 +267,7 @@ function submitExam() {
   const d = new Date();
   const total = quizItems.length;
   document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
-  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-score").textContent = `النتيجة: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
   document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
   document.getElementById("cert-box").style.display = "block";
   document.getElementById("cert-box").scrollIntoView();
@@ -287,38 +286,40 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما الفائدة الرئيسة من إنشاء نموذج أولي (Prototype) قبل البرمجة الفعلية؟", "options": ["اكتشاف عيوب التصميم بتكلفة منخفضة", "نشر التطبيق مباشرة على متجر التطبيقات", "الاستغناء عن اختبار التطبيق بعد برمجته"], "answer": 0},
-  {"q": "أي برنامج يُستخدم في المنهج لإنشاء النماذج الأولية للهواتف الذكية؟", "options": ["Pencil Project", "GanttProject", "MS Windows"], "answer": 0},
-  {"q": "ما المقصود بسيناريو التطبيق (Application Scenario)؟", "options": ["تسلسل الشاشات التي يمر بها المستخدم", "قائمة الألوان التي يختارها المصمم", "خطة الميزانية التي يضعها الفريق"], "answer": 0},
-  {"q": "رسم تخطيطي بسيط بالأبيض والأسود يوضح توزيع العناصر هو نموذج:", "options": ["منخفض الدقة (Low-Fidelity)", "عالي الدقة (High-Fidelity)", "نهائي جاهز للنشر (Release)"], "answer": 0},
-  {"q": "ما العنصر الذي ينقل المستخدم من الشاشة الأولى إلى الثانية في النموذج الأولي؟", "options": ["الزر (Button)", "الترويسة (Header)", "شكل النص (Text)"], "answer": 0}
+  {"q": "ما النموذج الأولي (Prototype)؟", "options": ["نموذج يحاكي المنتج الذي نرغب بإنشائه", "نسخة نهائية من المنتج جاهزة للنشر", "قائمة بأسماء مستخدمي المنتج وأدوارهم"], "answer": 0},
+  {"q": "ما فئة النموذج الأولي الذي ننشئه باستخدام Pencil Project في الدرس؟", "options": ["متوسط الدقة", "منخفض الدقة", "عالي الدقة"], "answer": 0},
+  {"q": "ما أهمية إجراء التغييرات المبكرة على النموذج الأولي؟", "options": ["توفير الوقت والتكلفة", "زيادة عدد شاشات التطبيق", "الاستغناء عن رأي العميل"], "answer": 0},
+  {"q": "ماذا تعرض الشاشة الثالثة من تطبيق المتاحف؟", "options": ["الموقع وساعات عمل المتحف", "صور المتاحف للاختيار بينها", "وصفاً بسيطاً عن المتحف"], "answer": 0},
+  {"q": "ما الشكل الذي نضيفه أسفل شريط الحالة في شاشة الهاتف؟", "options": ["ترويسة الشاشة (Screen Header)", "الزر (Focused Button)", "شكل الهاتف (Phone)"], "answer": 0}
 ];
     initQuiz(quizData);
-    
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
+}
     function toggleP(id) {
       const el = document.getElementById(id);
       el.style.display = (el.style.display === 'none') ? 'block' : 'none';
     }
-    const w15Data = [
-      { n: "رسم تخطيطي بسيط بالأبيض والأسود يركز على توزيع العناصر دون ألوان", t: "low" },
-      { n: "نموذج تفاعلي قريب جداً من الشكل النهائي للتطبيق بأزراره وصوره", t: "high" },
-      { n: "نماذج ورقية سريعة تُرسم باليد لتوليد الأفكار الأولية", t: "low" }
-    ];
-    let w15Hits = 0; const w15Set = new Set();
-    w15Data.forEach((it, i) => {
-      const d = document.createElement("div"); d.className = "item-row";
-      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-        <button class="choice-btn" onclick="chkW15(${i},'low',this)">منخفض الدقة (Low-Fidelity)</button>
-        <button class="choice-btn" onclick="chkW15(${i},'high',this)">عالي الدقة (High-Fidelity)</button></div>`;
-      document.getElementById("list-w15").appendChild(d);
-    });
-    function chkW15(i, c, btn) {
-      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-      const ok = w15Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-      if (ok && !w15Set.has(i)) { w15Set.add(i); w15Hits++; } else if (!ok && w15Set.has(i)) { w15Set.delete(i); w15Hits--; }
-      document.getElementById("sum-w15").textContent = `النتيجة: ${w15Hits} من ${w15Data.length}`;
-    }
-    
+makeSort("list-a", "sum-a", [["يُنشأ عادة باستخدام الورق في المراحل الأولية للتصميم", "l"], ["يُستخدم في المراحل المتوسطة لتطوير المنتج", "m"], ["أقرب نموذج إلى شكل المنتج النهائي الفعلي", "h"], ["يمكن إجراء التغييرات عليه بسهولة وسرعة", "l"], ["قد يكون مكلفاً ومستهلكاً للوقت", "h"]], {"l": "منخفض الدقة", "m": "متوسط الدقة", "h": "عالي الدقة"});
+
   </script>
 </body>
 </html>
