@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 8 | الدرس (2): سهولة الاستخدام والتفاعل (UI / UX)</title>
+  <title>الأسبوع 8 | الدرس (3): التحليل - تصميم مخطط سير العمل في Pencil Project</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -103,35 +105,33 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 8 (2027/2/25-21) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (2): سهولة الاستخدام والتفاعل (UI / UX)</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — نشاط تربوي تفاعلي</p>
+      <h1>الدرس (3): التحليل - تصميم مخطط سير العمل في Pencil Project</h1>
+      <p class="subtitle">الوحدة الثانية: دورة حياة النظام</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. التمييز بين UI و UX</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. مختبر قابلية الاستخدام</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. محاكي بناء المخطط</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. خطوات العمل في Pencil</button>
       <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: التمييز بين واجهة المستخدم (UI) وتجربة المستخدم (UX)</h2>
-<p>في التفاعل بين الإنسان والحاسوب (HCI)، صنّف كل عنصر إلى <strong>UI (واجهة المستخدم)</strong> أو <strong>UX (تجربة المستخدم)</strong>:</p>
-<div id="uiux-list"></div>
-<p id="uiux-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>أولاً: ابنِ مخطط حجز المختبر</h2>
+    <p>اضغط على الأشكال <strong>بالترتيب الصحيح</strong> لبناء مخطط سير العمل:</p>
+    <div class="grid-2">
+      <div class="box-panel" id="flow-pal"></div>
+      <div class="box-panel" id="flow-out" style="text-align:center; min-height:240px;"></div>
+    </div>
+    <div class="status-banner status-warn" id="flow-msg" role="status">ابدأ باختيار الشكل الأول.</div>
+    <button class="choice-btn" style="margin-top:10px;" onclick="resetFlow()">البدء من جديد</button>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: مختبر اختبار قابلية الاستخدام (Usability Lab)</h2>
-<p>جرّب تبديل إعدادات التصميم أدناه ولاحظ أثرها على سهولة التفاعل:</p>
-<div class="box-panel" id="ux-demo" style="transition:0.3s; padding:20px;">
-  <h3 id="demo-title">نموذج شاشة تسجيل الدخول</h3>
-  <p id="demo-desc">هذا النص يوضح كيف يؤثر التباين وحجم الخط وتنظيم الأزرار على راحة المستخدم.</p>
-  <button class="action-btn" id="demo-btn">تسجيل الدخول</button>
-</div>
-<div class="btn-group" style="margin-top:14px;">
-  <button class="choice-btn" onclick="setUxMode('good')">تطبيق معايير UX الجيدة (تباين واضح وخط مريح)</button>
-  <button class="choice-btn" onclick="setUxMode('bad')">تطبيق تصميم سيء (تباين ضعيف وخط صغير)</button>
-</div>
-</section>
+    <h2>ثانياً: ما نوع كل خطوة في برنامج Pencil Project؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p>
+    </section>
+
     <section class="section" id="sec-2">
       <h2>ثالثاً: الاختبار النهائي</h2>
       <div id="exam-intro">
@@ -159,7 +159,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (2): سهولة الاستخدام والتفاعل (UI / UX)</strong> (الأسبوع 8).</p>
+          <p>قد أتمّ نشاط <strong>الدرس (3): التحليل - تصميم مخطط سير العمل في Pencil Project</strong> (الأسبوع 8).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -278,47 +278,61 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما الفرق الجوهري بين UI و UX؟", "options": ["UI للشكل البصري وUX لرحلة المستخدم", "UI لسرعة الجهاز وUX لشكل الأيقونات", "UI لأجزاء الجهاز وUX لشبكات الاتصال"], "answer": 0},
-  {"q": "علم التفاعل بين الإنسان والحاسوب (HCI) يهدف إلى:", "options": ["تصميم تقنيات سهلة وفعالة للإنسان", "تصنيع معالجات أسرع للحواسيب", "استبدال الإنسان بالأنظمة الآلية"], "answer": 0},
-  {"q": "نجاح التطبيق رقمياً يتطلب:", "options": ["واجهة جذابة مع تجربة استخدام سلسة", "واجهة جميلة مع تنقل بطيء ومعقد", "تجربة جيدة مع ألوان متعبة للعين"], "answer": 0},
-  {"q": "اختيار لوحة الألوان وشكل الأزرار في التطبيق ينتمي إلى:", "options": ["واجهة المستخدم (UI)", "تجربة المستخدم (UX)", "اختبار قابلية الاستخدام"], "answer": 0},
-  {"q": "ما أثر التباين الضعيف والخط الصغير في شاشة تسجيل الدخول؟", "options": ["صعوبة القراءة والتفاعل مع الشاشة", "زيادة سرعة إنجاز المستخدم للمهمة", "تحسين رضا المستخدم عن التطبيق"], "answer": 0}
+  {"q": "ما البرنامج المستخدم لتصميم مخطط سير العمل في هذا الدرس؟", "options": ["Pencil Project", "GanttProject", "MIT App Inventor"], "answer": 0},
+  {"q": "كيف نوضح تسلسل الخطوات بين شكلين في المخطط؟", "options": ["بتوصيلهما برابط", "بتلوينهما باللون نفسه", "بكتابة النص نفسه فيهما"], "answer": 0},
+  {"q": "ما فائدة تصدير المخطط؟", "options": ["مشاركته مع من لا يملك البرنامج", "تصحيح أخطاء المخطط تلقائياً", "حذف الروابط الزائدة من المخطط"], "answer": 0},
+  {"q": "في مخطط حجز المختبر، ما الخطوة التي تلي إدخال التاريخ؟", "options": ["التحقق من توفر المختبر", "تأكيد الحجز مباشرة", "إنهاء المخطط"], "answer": 0},
+  {"q": "ما الشكل المناسب لخطوة «هل المختبر متاح؟»", "options": ["المعيّن", "البيضاوي", "المستطيل"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-const uiuxData = [
-  { n: "اختيار لوحة الألوان والأيقونات وشكل الأزرار في التطبيق", t: "ui" },
-  { n: "مدى سهولة وسرعة وصول المستخدم لهدفه دون ارتباك أو ملل", t: "ux" },
-  { n: "تنسيق الخطوط والمسافات البصرية في الشاشة الرئيسة", t: "ui" },
-  { n: "دراسة رحلة المستخدم ورضاه العام بعد استخدام التطبيق", t: "ux" }
-];
-let uHits = 0; const uSet = new Set();
-uiuxData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkUiUx(${i},'ui',this)">واجهة المستخدم (UI)</button>
-    <button class="choice-btn" onclick="chkUiUx(${i},'ux',this)">تجربة المستخدم (UX)</button></div>`;
-  document.getElementById("uiux-list").appendChild(d);
-});
-function chkUiUx(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = uiuxData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !uSet.has(i)) { uSet.add(i); uHits++; } else if (!ok && uSet.has(i)) { uSet.delete(i); uHits--; }
-  document.getElementById("uiux-sum").textContent = `النتيجة: ${uHits} من ${uiuxData.length}`;
-}
-function setUxMode(mode) {
-  const box = document.getElementById("ux-demo");
-  const desc = document.getElementById("demo-desc");
-  const btn = document.getElementById("demo-btn");
-  if (mode === "bad") {
-    box.style.background = "#e2e8f0"; box.style.color = "#94a3b8";
-    desc.style.fontSize = "11px"; btn.style.padding = "3px 6px"; btn.style.fontSize = "10px";
-  } else {
-    box.style.background = "#f0f9ff"; box.style.color = "#0f172a";
-    desc.style.fontSize = "16px"; btn.style.padding = "12px 24px"; btn.style.fontSize = "16px";
-  }
-}
 
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
+}
+const flow = [["oval", "البداية"], ["para", "إدخال تاريخ الحجز"], ["dia", "هل المختبر متاح؟"], ["rect", "تأكيد الحجز"], ["oval", "النهاية"]];
+const shapes = {"oval": "<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><ellipse cx=\"45\" cy=\"22\" rx=\"42\" ry=\"19\"/></svg>", "para": "<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><polygon points=\"18,4 88,4 72,40 2,40\"/></svg>", "rect": "<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"84\" height=\"36\"/></svg>", "dia": "<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><polygon points=\"45,2 88,22 45,42 2,22\"/></svg>"};
+let flowPos = 0;
+function resetFlow() {
+  flowPos = 0;
+  const pal = document.getElementById("flow-pal"); pal.innerHTML = "";
+  document.getElementById("flow-out").innerHTML = "";
+  const m = document.getElementById("flow-msg"); m.className = "status-banner status-warn"; m.textContent = "ابدأ باختيار الشكل الأول.";
+  [3, 4, 1, 0, 2].forEach((i) => {
+    const b = document.createElement("button"); b.className = "choice-btn";
+    b.style.cssText = "display:flex; align-items:center; gap:10px; width:100%; margin-bottom:8px;";
+    b.innerHTML = shapes[flow[i][0]] + `<span>${flow[i][1]}</span>`;
+    b.onclick = () => pickFlow(i, b);
+    pal.appendChild(b);
+  });
+}
+function pickFlow(i, b) {
+  const m = document.getElementById("flow-msg");
+  if (i !== flowPos) { m.className = "status-banner status-bad"; m.textContent = "ليست هذه الخطوة التالية. فكّر في تسلسل العمل وحاول مرة أخرى."; return; }
+  b.disabled = true; b.style.opacity = ".4";
+  document.getElementById("flow-out").insertAdjacentHTML("beforeend", (flowPos ? '<div style="color:#0284c7; line-height:1;">↓</div>' : "") + `<div>${shapes[flow[i][0]]}<br/><strong>${flow[i][1]}</strong></div>`);
+  flowPos++;
+  m.className = "status-banner status-ok";
+  m.textContent = flowPos === flow.length ? "أحسنت! اكتمل المخطط بالترتيب الصحيح." : `صحيح. أضفت ${flowPos} من ${flow.length} أشكال.`;
+}
+resetFlow();
+makeSort("list-a", "sum-a", [["فتح مستند جديد لبدء المخطط", "n"], ["سحب شكل القرار من مجموعة الأشكال إلى الصفحة", "s"], ["كتابة نص داخل شكل العملية", "s"], ["رسم خط يصل بين شكل العملية وشكل القرار", "l"], ["تحويل المخطط إلى صورة لمشاركته", "e"]], {"n": "إنشاء المخطط", "s": "إضافة شكل أو نص", "l": "توصيل الأشكال", "e": "حفظ وتصدير"});
   </script>
 </body>
 </html>

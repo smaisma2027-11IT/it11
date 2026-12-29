@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 7 | الدرس (1): الفجوة الرقمية وإتاحة الوصول</title>
+  <title>الأسبوع 7 | الدرس (3): التحليل - المتطلبات والمخططات</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -103,28 +105,30 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 7 (2027/2/18-14) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (1): الفجوة الرقمية وإتاحة الوصول</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — نشاط تربوي تفاعلي</p>
+      <h1>الدرس (3): التحليل - المتطلبات والمخططات</h1>
+      <p class="subtitle">الوحدة الثانية: دورة حياة النظام</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. عوامل الفجوة الرقمية وحلولها</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. إتاحة الوصول لذوي الاحتياجات</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. المتطلبات الوظيفية وغير الوظيفية</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. أشكال مخطط سير العمل</button>
       <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: عوامل الفجوة الرقمية وحلولها</h2>
-<p>في الوحدة الثالثة (شمولية التصميم)، صنّف كل عامل أو مبادرة ضمن الفئة الصحيحة:</p>
-<div id="gap-list"></div>
-<p id="gap-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>أولاً: تصنيف متطلبات نظام حجز المختبرات</h2>
+    <p><strong>الوظيفية</strong> تصف ما يفعله النظام، و<strong>غير الوظيفية</strong> تصف جودة أدائه مثل السرعة والأمان:</p>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: مبادئ إتاحة الوصول لذوي الاحتياجات الخاصة (Accessibility)</h2>
-<p>عند تطوير مواقع وتطبيقات الويب، اختر الميزة التقنية التي تحل كل تحدٍّ:</p>
-<div id="acc-list"></div>
-<p id="acc-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>ثانياً: الأشكال الأساسية لمخطط سير العمل</h2>
+    <p>اختر وظيفة كل شكل:</p>
+    <div id="list-b"></div>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p>
+    </section>
+
     <section class="section" id="sec-2">
       <h2>ثالثاً: الاختبار النهائي</h2>
       <div id="exam-intro">
@@ -152,7 +156,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (1): الفجوة الرقمية وإتاحة الوصول</strong> (الأسبوع 7).</p>
+          <p>قد أتمّ نشاط <strong>الدرس (3): التحليل - المتطلبات والمخططات</strong> (الأسبوع 7).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -271,55 +275,36 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما المقصود بالفجوة الرقمية (Digital Divide)؟", "options": ["التفاوت في الوصول إلى التكنولوجيا واستخدامها", "الاختلاف في سرعة المعالج وسعة الذاكرة", "الانقطاع المؤقت في خدمة الإنترنت بالمدرسة"], "answer": 0},
-  {"q": "أي مما يلي يسهل إمكانية الوصول في مواقع الويب؟", "options": ["نصوص بديلة للصور وتباين ألوان مناسب", "خطوط صغيرة وألوان متقاربة مع الخلفية", "مقاطع صوتية دون نصوص مرافقة لها"], "answer": 0},
-  {"q": "شمولية التصميم (Universal Design) تهدف إلى إنتاج:", "options": ["منتجات يستطيع الجميع استخدامها", "منتجات مخصصة لفئة عمرية واحدة", "منتجات تعمل على نوع جهاز واحد"], "answer": 0},
-  {"q": "أي مما يلي سبب من أسباب الفجوة الرقمية؟", "options": ["ارتفاع تكلفة الأجهزة واشتراكات الإنترنت", "توفير نقاط اتصال مجانية في المجتمع", "إنشاء مراكز للتدريب على المهارات الرقمية"], "answer": 0},
-  {"q": "ما الميزة الأنسب لمستخدم ضعيف السمع يشاهد فيديو تعليمياً؟", "options": ["الترجمة النصية المغلقة", "النص البديل للصور", "تكبير الخط والتباين"], "answer": 0}
+  {"q": "أي مما يلي متطلب وظيفي في نظام حجز المختبرات؟", "options": ["إرسال إشعار عند تأكيد الحجز", "فتح الصفحة في أقل من ثانيتين", "عمل النظام على مدار الساعة"], "answer": 0},
+  {"q": "ماذا تصف المتطلبات غير الوظيفية؟", "options": ["جودة النظام مثل السرعة والأمان", "المهام التي ينفذها النظام للمستخدم", "أسماء أعضاء فريق العمل وأدوارهم"], "answer": 0},
+  {"q": "ما الشكل الذي يمثل اتخاذ القرار في مخطط سير العمل؟", "options": ["المعيّن", "المستطيل", "متوازي الأضلاع"], "answer": 0},
+  {"q": "ماذا يمثل شكل متوازي الأضلاع في مخطط سير العمل؟", "options": ["الإدخال أو الإخراج", "البداية أو النهاية", "تنفيذ عملية"], "answer": 0},
+  {"q": "لماذا تُستخدم المخططات في مرحلة التحليل؟", "options": ["لتوضيح خطوات النظام بصرياً", "لزيادة سرعة تشغيل النظام", "لحماية بيانات المستخدمين"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-const gapData = [
-  { n: "ارتفاع تكلفة الأجهزة واشتراكات الإنترنت في المناطق النائية", t: "cause" },
-  { n: "توفير نقاط اتصال مجانية ومراكز تدريب رقمي مجتمعية", t: "sol" },
-  { n: "نقص المهارات الرقمية ومحو الأمية التكنولوجية لدى كبار السن", t: "cause" },
-  { n: "دعم التطبيقات بالذكاء الاصطناعي والترجمة الفورية لذوي الإعاقة", t: "sol" }
-];
-let gHits = 0; const gSet = new Set();
-gapData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkGap(${i},'cause',this)">سبب للفجوة الرقمية</button>
-    <button class="choice-btn" onclick="chkGap(${i},'sol',this)">حل لتقليص الفجوة</button></div>`;
-  document.getElementById("gap-list").appendChild(d);
-});
-function chkGap(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = gapData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !gSet.has(i)) { gSet.add(i); gHits++; } else if (!ok && gSet.has(i)) { gSet.delete(i); gHits--; }
-  document.getElementById("gap-sum").textContent = `النتيجة: ${gHits} من ${gapData.length}`;
-}
-const accData = [
-  { n: "مستخدم مكفوف يتصفح موقعاً إلكترونياً ويحتاج لوصف الصور", t: "alt" },
-  { n: "مستخدم يعاني من ضعف البصر ويحتاج لقراءة النصوص بوضوح", t: "zoom" },
-  { n: "مستخدم ضعيف السمع يشاهد فيديو تعليمياً على المنصة", t: "cap" }
-];
-let acHits = 0; const acSet = new Set();
-accData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkAcc(${i},'alt',this)">النص البديل (Alt Text) وقارئ الشاشة</button>
-    <button class="choice-btn" onclick="chkAcc(${i},'zoom',this)">تباين الألوان وتكبير الخط</button>
-    <button class="choice-btn" onclick="chkAcc(${i},'cap',this)">الترجمة النصية المغلقة (Captions)</button></div>`;
-  document.getElementById("acc-list").appendChild(d);
-});
-function chkAcc(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = accData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !acSet.has(i)) { acSet.add(i); acHits++; } else if (!ok && acSet.has(i)) { acSet.delete(i); acHits--; }
-  document.getElementById("acc-sum").textContent = `النتيجة: ${acHits} من ${accData.length}`;
-}
 
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
+}
+makeSort("list-a", "sum-a", [["يسمح النظام للمعلم بحجز مختبر في تاريخ محدد", "f"], ["تفتح صفحة الحجز في أقل من ثانيتين", "n"], ["يرسل النظام إشعاراً عند تأكيد الحجز", "f"], ["يعمل النظام على مدار الساعة", "n"], ["تُحفظ بيانات المستخدمين مشفّرة", "n"]], {"f": "وظيفي", "n": "غير وظيفي"});
+makeSort("list-b", "sum-b", [["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><ellipse cx=\"45\" cy=\"22\" rx=\"42\" ry=\"19\"/></svg>", "s"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><polygon points=\"18,4 88,4 72,40 2,40\"/></svg>", "i"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"84\" height=\"36\"/></svg>", "p"], ["<svg width=\"90\" height=\"44\" viewBox=\"0 0 90 44\" role=\"img\" aria-label=\"شكل\" style=\"vertical-align:middle;\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"><polygon points=\"45,2 88,22 45,42 2,22\"/></svg>", "d"]], {"p": "عملية", "d": "قرار", "s": "بداية / نهاية", "i": "إدخال / إخراج"});
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 17 | الدرس (5): البرمجة باللبنات (التنقل والتكبير والتصغير)</title>
+  <title>الأسبوع 17 | الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -105,37 +105,32 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 17 (2027/4/29-25) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (5): البرمجة باللبنات (التنقل والتكبير والتصغير)</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — إنشاء الكود البرمجي في MIT App Inventor</p>
+      <h1>الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</h1>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — بناء الشاشات وأدوات التخطيط</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. محاكي لبنات التكبير والتصغير</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. مطابقة الحدث والنتيجة</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. استكشاف بيئة App Inventor</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. تصنيف المكونات المرئية وغير المرئية</button>
       <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
     </div>
 
     <section class="section active" id="sec-0">
-      <h2>أولاً: محاكي اللبنات البرمجية (Blocks) للتكبير والتصغير</h2>
-    <p>اضغط على الأزرار البرمجية لمحاكاة تنفيذ اللبنات في App Inventor:</p>
-    <div class="grid-2">
-      <div class="box-panel">
-        <div class="block-code">when <strong>btnZoomIn.Click</strong> do:<br>&nbsp;&nbsp;set <strong>lblContent.FontSize</strong> to (lblContent.FontSize + 2)</div>
-        <button class="action-btn" onclick="simBlock(2)" style="margin-bottom:12px;">تنفيذ لبنة التكبير (+2)</button>
-        <div class="block-code">when <strong>btnZoomOut.Click</strong> do:<br>&nbsp;&nbsp;set <strong>lblContent.FontSize</strong> to (lblContent.FontSize - 2)</div>
-        <button class="choice-btn" onclick="simBlock(-2)">تنفيذ لبنة التصغير (-2)</button>
-      </div>
-      <div class="box-panel" style="text-align:center;">
-        <p style="color:var(--muted); margin-top:0;">معاينة النص (lblContent):</p>
-        <p id="w18-txt" style="font-size:16px; font-weight:700; color:var(--primary-dark);">حجم الخط الحالي: 16px</p>
-      </div>
+      <h2>أولاً: محاكي بيئة Designer في MIT App Inventor</h2>
+    <p>اختر جزءاً من واجهة المصمم (Designer) للتعرف على وظيفته:</p>
+    <div class="btn-group" style="margin-bottom:14px;">
+      <button class="choice-btn" onclick="infoW17('pal')">1. لوحة المكونات (Palette)</button>
+      <button class="choice-btn" onclick="infoW17('view')">2. العارض (Viewer)</button>
+      <button class="choice-btn" onclick="infoW17('comp')">3. قائمة المكونات (Components)</button>
+      <button class="choice-btn" onclick="infoW17('prop')">4. الخصائص (Properties)</button>
     </div>
+    <div id="w17-box" class="status-banner status-ok">لوحة المكونات (Palette): تحتوي على جميع الأدوات مثل Button و Label و HorizontalArrangement لسحبها إلى الشاشة.</div>
     </section>
 
     <section class="section" id="sec-1">
-      <h2>ثانياً: ربط اللبنة البرمجية بوظيفتها الصحيحة</h2>
-    <div id="list-w18"></div>
-    <p id="sum-w18" style="font-weight:700; color:var(--primary-dark);"></p>
+      <h2>ثانياً: تمييز المكونات المرئية وغير المرئية في App Inventor</h2>
+    <div id="list-w17"></div>
+    <p id="sum-w17" style="font-weight:700; color:var(--primary-dark);"></p>
     </section>
 
     <section class="section" id="sec-2">
@@ -165,7 +160,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (5): البرمجة باللبنات (التنقل والتكبير والتصغير)</strong> (الأسبوع 17).</p>
+          <p>قد أتمّ نشاط <strong>الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</strong> (الأسبوع 17).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -284,40 +279,40 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما اللبنة البرمجية المستخدمة للانتقال من Screen1 إلى Screen2؟", "options": ["open another screen", "close application", "set BackgroundColor"], "answer": 0},
-  {"q": "كيف نزيد حجم خط النص بمقدار 2 عند النقر على زر التكبير؟", "options": ["جمع 2 مع قيمة FontSize الحالية", "تعيين قيمة FontSize إلى 2 مباشرة", "طرح 2 من قيمة FontSize الحالية"], "answer": 0},
-  {"q": "أين نكتب الأكواد واللبنات البرمجية في MIT App Inventor؟", "options": ["في نافذة Blocks", "في نافذة Designer", "في لوحة Properties"], "answer": 0},
-  {"q": "ما وظيفة اللبنة when ButtonNext.Click do؟", "options": ["تنفيذ أوامر عند النقر على الزر", "تغيير حجم خط النص على الزر", "إخفاء الزر بعد فتح الشاشة"], "answer": 0},
-  {"q": "حجم الخط الحالي 16، ونُقر زر التكبير (+2) ثلاث مرات. كم يصبح الحجم؟", "options": ["22", "18", "20"], "answer": 0}
+  {"q": "ما الأداة المستخدمة لترتيب أزرار التكبير (+) والتصغير (-) بجانب بعضها أفقياً؟", "options": ["HorizontalArrangement", "VerticalArrangement", "TextToSpeech"], "answer": 0},
+  {"q": "لماذا يُنصح بإعادة تسمية الأزرار برمجياً مثل (btnZoomIn) بدلاً من (Button1)؟", "options": ["لتسهيل التعرف عليها في اللبنات البرمجية", "لتغيير لونها تلقائياً على شاشة التطبيق", "لتقليل حجم ملف التطبيق عند التصدير"], "answer": 0},
+  {"q": "أين نضبط لون خلفية الشاشة وحجم الخط؟", "options": ["لوحة الخصائص (Properties)", "لوحة المكونات (Palette)", "قائمة المكونات (Components)"], "answer": 0},
+  {"q": "أي مما يلي مكون غير مرئي (Non-Visible) في App Inventor؟", "options": ["TextToSpeech", "Button", "Label"], "answer": 0},
+  {"q": "من أين نسحب المكونات الجديدة لإضافتها إلى الشاشة؟", "options": ["لوحة المكونات (Palette)", "لوحة الخصائص (Properties)", "قائمة المكونات (Components)"], "answer": 0}
 ];
     initQuiz(quizData);
     
-    let sz18 = 16;
-    function simBlock(d) {
-      sz18 = Math.min(28, Math.max(12, sz18 + d));
-      const el = document.getElementById("w18-txt");
-      el.style.fontSize = sz18 + "px";
-      el.textContent = `حجم الخط الحالي: ${sz18}px`;
-    }
-    const w18Data = [
-      { n: "open another screen (screenName: 'Screen2')", t: "nav" },
-      { n: "set Label1.FontSize to (Label1.FontSize + 2)", t: "zoom" },
-      { n: "when ButtonNext.Click do ...", t: "event" }
+    const w17Texts = {
+      pal: "لوحة المكونات (Palette): تحتوي على جميع الأدوات مثل Button و Label و HorizontalArrangement لسحبها إلى الشاشة.",
+      view: "العارض (Viewer): يمثل شاشة الهاتف الذكي الافتراضية التي تُرتب عليها العناصر وتعاين شكلها.",
+      comp: "قائمة المكونات (Components): تعرض شجرة العناصر المضافة للشاشة وتتيح إعادة تسميتها (Rename) أو حذفها.",
+      prop: "لوحة الخصائص (Properties): تتيح تعديل حجم الخط، لون الخلفية، الصورة، ومحاذاة النص لكل مكون محدد."
+    };
+    function infoW17(k) { document.getElementById("w17-box").textContent = w17Texts[k]; }
+    const w17Data = [
+      { n: "زر الأمر (Button) وعنوان النص (Label)", t: "vis" },
+      { n: "مكون تحويل النص إلى كلام (TextToSpeech)", t: "invis" },
+      { n: "أداة الترتيب الأفقي (HorizontalArrangement)", t: "vis" },
+      { n: "مكوّن الوسائط الصوتية (Sound / Player)", t: "invis" }
     ];
-    let w18Hits = 0; const w18Set = new Set();
-    w18Data.forEach((it, i) => {
+    let w17Hits = 0; const w17Set = new Set();
+    w17Data.forEach((it, i) => {
       const d = document.createElement("div"); d.className = "item-row";
-      d.innerHTML = `<span><strong>${i+1}.</strong> <code dir="ltr">${it.n}</code></span><div class="btn-group">
-        <button class="choice-btn" onclick="chkW18(${i},'nav',this)">التنقل بين الشاشات</button>
-        <button class="choice-btn" onclick="chkW18(${i},'zoom',this)">تعديل حجم الخط</button>
-        <button class="choice-btn" onclick="chkW18(${i},'event',this)">معالج حدث النقر</button></div>`;
-      document.getElementById("list-w18").appendChild(d);
+      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
+        <button class="choice-btn" onclick="chkW17(${i},'vis',this)">مكون مرئي (Visible)</button>
+        <button class="choice-btn" onclick="chkW17(${i},'invis',this)">مكون غير مرئي (Non-Visible)</button></div>`;
+      document.getElementById("list-w17").appendChild(d);
     });
-    function chkW18(i, c, btn) {
+    function chkW17(i, c, btn) {
       btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-      const ok = w18Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-      if (ok && !w18Set.has(i)) { w18Set.add(i); w18Hits++; } else if (!ok && w18Set.has(i)) { w18Set.delete(i); w18Hits--; }
-      document.getElementById("sum-w18").textContent = `النتيجة: ${w18Hits} من ${w18Data.length}`;
+      const ok = w17Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
+      if (ok && !w17Set.has(i)) { w17Set.add(i); w17Hits++; } else if (!ok && w17Set.has(i)) { w17Set.delete(i); w17Hits--; }
+      document.getElementById("sum-w17").textContent = `النتيجة: ${w17Hits} من ${w17Data.length}`;
     }
     
   </script>

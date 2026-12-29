@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 6 | الدرس (5): خوارزميات جدولة العمليات في المعالج</title>
+  <title>الأسبوع 6 | الدرس (1): دورة حياة النظام</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -58,6 +58,8 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -103,41 +105,32 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 6 (2027/2/11-7) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (5): خوارزميات جدولة العمليات في المعالج</h1>
-      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — نشاط تربوي تفاعلي</p>
+      <h1>الدرس (1): دورة حياة النظام</h1>
+      <p class="subtitle">الوحدة الثانية: دورة حياة النظام</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. محاكي خوارزميات الجدولة</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. تطبيقات الجدولة</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. محاكي مراحل دورة الحياة</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. تصنيف الأعمال والحوسبة</button>
       <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
     </div>
 
     <section class="section active" id="sec-0">
-<h2>أولاً: محاكي خوارزميات جدولة المعالج (CPU Scheduling)</h2>
-<p>لدينا 4 عمليات وصلت في نفس اللحظة (الزمن = 0). اختر الخوارزمية وشاهد ترتيب التنفيذ ومتوسط زمن الانتظار:</p>
-<table class="sim-table">
-  <thead><tr><th>العملية</th><th>زمن التنفيذ (Burst Time)</th><th>الأولوية (1 = الأعلى)</th></tr></thead>
-  <tbody>
-    <tr><td>P1</td><td>8 مللي ثانية</td><td>3</td></tr>
-    <tr><td>P2</td><td>2 مللي ثانية</td><td>1</td></tr>
-    <tr><td>P3</td><td>4 مللي ثانية</td><td>2</td></tr>
-    <tr><td>P4</td><td>6 مللي ثانية</td><td>4</td></tr>
-  </tbody>
-</table>
-<div style="margin-top:16px;" class="btn-group">
-  <button class="action-btn" onclick="simSched('fcfs')">من يأتي أولاً يُخدم أولاً (FCFS)</button>
-  <button class="action-btn" onclick="simSched('sjf')">الأقصر وقتاً أولاً (SJF)</button>
-  <button class="action-btn" onclick="simSched('prio')">حسب الأولوية (Priority)</button>
-  <button class="action-btn" onclick="simSched('rr')">التخصيص الدوري (Round Robin q=3)</button>
-</div>
-<div id="sched-out" class="status-banner status-ok" style="margin-top:14px;">اختر خوارزمية من الأعلى لمحاكاة الجدولة.</div>
-</section>
+    <h2>أولاً: محاكي مراحل دورة حياة النظام</h2>
+    <p>اضغط على كل مرحلة لترى ما يحدث فيها، مع مثال من <strong>نظام حجز مختبرات الحاسوب</strong>:</p>
+    <div class="btn-group" id="phases"></div>
+    <div class="status-banner status-ok" id="phase-info" role="status"></div>
+    </section>
+
     <section class="section" id="sec-1">
-<h2>ثانياً: اختر الخوارزمية الأنسب لكل نظام</h2>
-<div id="alg-list"></div>
-<p id="alg-sum" style="font-weight:700; color:var(--primary-dark);"></p>
-</section>
+    <h2>ثانياً: إلى أي مرحلة ينتمي كل عمل؟</h2>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p>
+    <h2 style="margin-top:22px;">هل تذكر؟ الحوسبة السحابية أم الحوسبة داخل المؤسسة</h2>
+    <div id="list-b"></div>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p>
+    </section>
+
     <section class="section" id="sec-2">
       <h2>ثالثاً: الاختبار النهائي</h2>
       <div id="exam-intro">
@@ -165,7 +158,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (5): خوارزميات جدولة العمليات في المعالج</strong> (الأسبوع 6).</p>
+          <p>قد أتمّ نشاط <strong>الدرس (1): دورة حياة النظام</strong> (الأسبوع 6).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -284,47 +277,47 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "أي خوارزمية جدولة تمنح كل عملية شريحة زمنية ثابتة (Time Quantum) بالتناوب؟", "options": ["Round Robin", "FCFS", "SJF"], "answer": 0},
-  {"q": "من عيوب خوارزمية FCFS عند وصول عملية طويلة جداً في البداية:", "options": ["تأخر العمليات القصيرة التي تليها", "توقف العملية الطويلة قبل اكتمالها", "تنفيذ العمليات القصيرة قبلها دائماً"], "answer": 0},
-  {"q": "ما هو خيط المعالجة (Thread)؟", "options": ["أصغر وحدة تنفيذ داخل العملية", "أكبر وحدة تخزين داخل الذاكرة", "أسرع وحدة نقل داخل الشبكة"], "answer": 0},
-  {"q": "أزمنة التنفيذ: P1=8 وP2=2 وP3=4 وP4=6، ووصلت معاً. أي عملية تُنفَّذ أولاً وفق SJF؟", "options": ["P2", "P1", "P4"], "answer": 0},
-  {"q": "ما الخوارزمية الأنسب لنظام طوارئ يعطي الأسبقية للعمليات الحرجة؟", "options": ["حسب الأولوية (Priority)", "التخصيص الدوري (Round Robin)", "من يأتي أولاً (FCFS)"], "answer": 0}
+  {"q": "ما المرحلة التي تُجمع فيها احتياجات المستخدمين من النظام؟", "options": ["التحليل", "التصميم", "التنفيذ"], "answer": 0},
+  {"q": "في أي مرحلة يُكتب الكود البرمجي وتُكتشف أخطاؤه؟", "options": ["التطوير والاختبار", "التحليل", "التوثيق"], "answer": 0},
+  {"q": "ما الذي يحدث في مرحلة التنفيذ؟", "options": ["تركيب النظام وتدريب المستخدمين عليه", "رسم واجهات النظام وقاعدة البيانات", "جمع متطلبات المستخدمين وتحليلها"], "answer": 0},
+  {"q": "ما الهدف من مرحلة الصيانة؟", "options": ["إصلاح الأعطال وتحديث النظام بعد تشغيله", "اختيار فكرة النظام قبل بدء العمل عليه", "رسم مخططات النظام قبل البدء ببرمجته"], "answer": 0},
+  {"q": "ما الذي يميز الحوسبة السحابية؟", "options": ["استخدام الموارد عبر الإنترنت عند الطلب", "شراء الخوادم وتشغيلها داخل المؤسسة", "تخزين الملفات على جهاز واحد فقط"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-function simSched(type) {
-  const out = document.getElementById("sched-out");
-  if (type === "fcfs") {
-    out.innerHTML = "<strong>ترتيب FCFS:</strong> P1 (0→8) ← P2 (8→10) ← P3 (10→14) ← P4 (14→20)<br/>متوسط زمن الانتظار = (0 + 8 + 10 + 14) / 4 = <strong>8 مللي ثانية</strong>.";
-  } else if (type === "sjf") {
-    out.innerHTML = "<strong>ترتيب SJF (الأقصر أولاً):</strong> P2 (0→2) ← P3 (2→6) ← P4 (6→12) ← P1 (12→20)<br/>متوسط زمن الانتظار = (0 + 2 + 6 + 12) / 4 = <strong>5 مللي ثانية (الأقل انتظاراً!)</strong>.";
-  } else if (type === "prio") {
-    out.innerHTML = "<strong>ترتيب الأولوية:</strong> P2 (0→2) ← P3 (2→6) ← P1 (6→14) ← P4 (14→20)<br/>متوسط زمن الانتظار = (6 + 0 + 2 + 14) / 4 = <strong>5.5 مللي ثانية</strong>. تُنفذ المهام الحرجة ذات الأولوية الأعلى أولاً.";
-  } else {
-    out.innerHTML = "<strong>ترتيب Round Robin (شريحة زمنية 3ms):</strong> P1(3) ← P2(2) ← P3(3) ← P4(3) ← P1(3) ← P3(1) ← P4(3) ← P1(2)<br/>متوسط زمن الانتظار = (12 + 3 + 11 + 12) / 4 = <strong>9.5 مللي ثانية</strong>. تضمن العدالة وتمنع احتكار المعالج.";
-  }
-}
-const algData = [
-  { n: "أنظمة المشاركة الزمنية التفاعلية لضمان استجابة عادلة لجميع البرامج", t: "rr" },
-  { n: "نظام طوارئ يعطي الأسبقية المطلقة لعمليات النظام الحرجة", t: "prio" },
-  { n: "تقليل متوسط زمن الانتظار إلى أدنى حد ممكن عندما تكون أزمنة المهام معروفة", t: "sjf" }
-];
-let aHits = 0; const aSet = new Set();
-algData.forEach((it, i) => {
-  const d = document.createElement("div"); d.className = "item-row";
-  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-    <button class="choice-btn" onclick="chkAlg(${i},'rr',this)">Round Robin</button>
-    <button class="choice-btn" onclick="chkAlg(${i},'prio',this)">Priority</button>
-    <button class="choice-btn" onclick="chkAlg(${i},'sjf',this)">SJF</button></div>`;
-  document.getElementById("alg-list").appendChild(d);
-});
-function chkAlg(i, c, btn) {
-  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-  const ok = algData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-  if (ok && !aSet.has(i)) { aSet.add(i); aHits++; } else if (!ok && aSet.has(i)) { aSet.delete(i); aHits--; }
-  document.getElementById("alg-sum").textContent = `النتيجة: ${aHits} من ${algData.length}`;
-}
 
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
+    });
+    row.appendChild(g); list.appendChild(row);
+  });
+}
+const phases = [["التحليل", "جمع احتياجات المستخدمين وتحديد متطلبات النظام.", "مقابلة المعلمين لمعرفة كيف يحجزون مختبر الحاسوب حالياً."], ["التصميم", "تحديد شكل النظام: الشاشات وقاعدة البيانات وطريقة العمل.", "رسم شاشة الحجز وجدول المواعيد."], ["التطوير والاختبار", "كتابة الكود البرمجي وفحصه لاكتشاف الأخطاء وإصلاحها.", "برمجة شاشة الحجز ثم تجربة حجزين في الوقت نفسه."], ["التنفيذ", "تركيب النظام في بيئة العمل وتدريب المستخدمين عليه.", "تشغيل النظام في المدرسة وتدريب المعلمين."], ["الصيانة", "إصلاح الأعطال وتحديث النظام بعد تشغيله.", "إضافة مختبر جديد إلى قائمة الحجز."], ["التوثيق", "كتابة أدلة النظام وتفاصيله، ويستمر مع جميع المراحل.", "إعداد دليل استخدام مصوّر للمعلمين."], ["التقييم", "قياس مدى تحقيق النظام لأهدافه ورضا المستخدمين عنه.", "استبانة للمعلمين بعد شهر من الاستخدام."]];
+phases.forEach((p, i) => {
+  const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = `${i + 1}. ${p[0]}`;
+  b.onclick = () => showPhase(i);
+  document.getElementById("phases").appendChild(b);
+});
+function showPhase(i) {
+  document.querySelectorAll("#phases .choice-btn").forEach((b, k) => { b.style.background = k === i ? "#0284c7" : ""; b.style.color = k === i ? "#fff" : ""; });
+  document.getElementById("phase-info").innerHTML = `<strong>${phases[i][0]}:</strong> ${phases[i][1]}<br/>مثال: ${phases[i][2]}`;
+}
+showPhase(0);
+makeSort("list-a", "sum-a", [["مقابلة المعلمين لمعرفة احتياجاتهم من نظام الحجز", "an"], ["رسم شاشات النظام وتحديد شكل قاعدة البيانات", "de"], ["كتابة الكود البرمجي وفحصه لاكتشاف الأخطاء", "dv"], ["تركيب النظام في المدرسة وتدريب المستخدمين", "im"], ["إصلاح عطل ظهر بعد أشهر من الاستخدام", "ma"]], {"an": "التحليل", "de": "التصميم", "dv": "التطوير والاختبار", "im": "التنفيذ", "ma": "الصيانة"});
+makeSort("list-b", "sum-b", [["استئجار مساحة تخزين عبر الإنترنت والدفع حسب الاستخدام", "cl"], ["شراء خوادم وتشغيلها في غرفة داخل المدرسة", "on"], ["زيادة الموارد بسرعة دون شراء أجهزة جديدة", "cl"], ["تحمّل المؤسسة مسؤولية صيانة الأجهزة بالكامل", "on"]], {"cl": "سحابية", "on": "داخل المؤسسة"});
   </script>
 </body>
 </html>

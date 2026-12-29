@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 14 | الدرس (4): إنشاء النموذج الأولي (Prototype)</title>
+  <title>الأسبوع 14 | الدرس (1): الفجوة الرقمية وإتاحة الوصول</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -58,8 +58,6 @@ input[type="range"], input[type="number"], select { padding: 8px; border-radius:
 table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
 table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
-.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
-.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
 .quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
 .tab-btn:disabled { opacity: .45; cursor: not-allowed; }
 .certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -105,42 +103,28 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 14 (2027/4/8-4) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (4): إنشاء النموذج الأولي (Prototype)</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — النمذجة الأولية باستخدام Pencil Project</p>
+      <h1>الدرس (1): الفجوة الرقمية وإتاحة الوصول</h1>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — نشاط تربوي تفاعلي</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. مصمم الشاشة الأولية التفاعلي</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. تمييز فئات النماذج الأولية</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. عوامل الفجوة الرقمية وحلولها</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. إتاحة الوصول لذوي الاحتياجات</button>
       <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
     </div>
 
     <section class="section active" id="sec-0">
-      <h2>أولاً: محاكي بناء الشاشة الأولى في Pencil Project</h2>
-    <p>جرّب إضافة العناصر الأساسية لشاشة التطبيق وشاهد كيف يتكوّن النموذج الأولي (Wireframe):</p>
-    <div class="grid-2">
-      <div class="box-panel">
-        <div class="item-row"><span>1. إضافة الترويسة (Header Title)</span><button class="choice-btn" onclick="toggleP('p-head')">إدراج / إخفاء</button></div>
-        <div class="item-row"><span>2. إدراج صورة توضيحية (Image Box)</span><button class="choice-btn" onclick="toggleP('p-img')">إدراج / إخفاء</button></div>
-        <div class="item-row"><span>3. إضافة نص تعريفي (Text Shape)</span><button class="choice-btn" onclick="toggleP('p-txt')">إدراج / إخفاء</button></div>
-        <div class="item-row"><span>4. إضافة زر الانتقال للشاشة الثانية</span><button class="choice-btn" onclick="toggleP('p-btn')">إدراج / إخفاء</button></div>
-      </div>
-      <div class="phone-frame" style="text-align:center;">
-        <div id="p-head" style="background:#0284c7; color:#fff; padding:8px; border-radius:8px; font-weight:700; margin-bottom:10px;">تطبيق المرشد الذكي</div>
-        <div id="p-img" style="background:#e2e8f0; height:80px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#475569; margin-bottom:10px;">[ صورة شعار التطبيق ]</div>
-        <p id="p-txt" style="font-size:0.88rem; color:#334155;">مرحباً بك في التطبيق المصمم لدعم جميع المستخدمين بسهولة ووضوح.</p>
-        <button id="p-btn" class="action-btn" style="width:100%; font-size:0.88rem;">ابدأ الاستخدام ←</button>
-      </div>
-    </div>
-    </section>
-
+<h2>أولاً: عوامل الفجوة الرقمية وحلولها</h2>
+<p>في الوحدة الثالثة (شمولية التصميم)، صنّف كل عامل أو مبادرة ضمن الفئة الصحيحة:</p>
+<div id="gap-list"></div>
+<p id="gap-sum" style="font-weight:700; color:var(--primary-dark);"></p>
+</section>
     <section class="section" id="sec-1">
-      <h2>ثانياً: تمييز فئات النماذج الأولية (Prototypes)</h2>
-    <p>صنّف كل وصف إلى الفئة المناسبة للنموذج الأولي:</p>
-    <div id="list-w15"></div>
-    <p id="sum-w15" style="font-weight:700; color:var(--primary-dark);"></p>
-    </section>
-
+<h2>ثانياً: مبادئ إتاحة الوصول لذوي الاحتياجات الخاصة (Accessibility)</h2>
+<p>عند تطوير مواقع وتطبيقات الويب، اختر الميزة التقنية التي تحل كل تحدٍّ:</p>
+<div id="acc-list"></div>
+<p id="acc-sum" style="font-weight:700; color:var(--primary-dark);"></p>
+</section>
     <section class="section" id="sec-2">
       <h2>ثالثاً: الاختبار النهائي</h2>
       <div id="exam-intro">
@@ -168,7 +152,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (4): إنشاء النموذج الأولي (Prototype)</strong> (الأسبوع 14).</p>
+          <p>قد أتمّ نشاط <strong>الدرس (1): الفجوة الرقمية وإتاحة الوصول</strong> (الأسبوع 14).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -287,38 +271,55 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما الفائدة الرئيسة من إنشاء نموذج أولي (Prototype) قبل البرمجة الفعلية؟", "options": ["اكتشاف عيوب التصميم بتكلفة منخفضة", "نشر التطبيق مباشرة على متجر التطبيقات", "الاستغناء عن اختبار التطبيق بعد برمجته"], "answer": 0},
-  {"q": "أي برنامج يُستخدم في المنهج لإنشاء النماذج الأولية للهواتف الذكية؟", "options": ["Pencil Project", "GanttProject", "MS Windows"], "answer": 0},
-  {"q": "ما المقصود بسيناريو التطبيق (Application Scenario)؟", "options": ["تسلسل الشاشات التي يمر بها المستخدم", "قائمة الألوان التي يختارها المصمم", "خطة الميزانية التي يضعها الفريق"], "answer": 0},
-  {"q": "رسم تخطيطي بسيط بالأبيض والأسود يوضح توزيع العناصر هو نموذج:", "options": ["منخفض الدقة (Low-Fidelity)", "عالي الدقة (High-Fidelity)", "نهائي جاهز للنشر (Release)"], "answer": 0},
-  {"q": "ما العنصر الذي ينقل المستخدم من الشاشة الأولى إلى الثانية في النموذج الأولي؟", "options": ["الزر (Button)", "الترويسة (Header)", "شكل النص (Text)"], "answer": 0}
+  {"q": "ما المقصود بالفجوة الرقمية (Digital Divide)؟", "options": ["التفاوت في الوصول إلى التكنولوجيا واستخدامها", "الاختلاف في سرعة المعالج وسعة الذاكرة", "الانقطاع المؤقت في خدمة الإنترنت بالمدرسة"], "answer": 0},
+  {"q": "أي مما يلي يسهل إمكانية الوصول في مواقع الويب؟", "options": ["نصوص بديلة للصور وتباين ألوان مناسب", "خطوط صغيرة وألوان متقاربة مع الخلفية", "مقاطع صوتية دون نصوص مرافقة لها"], "answer": 0},
+  {"q": "شمولية التصميم (Universal Design) تهدف إلى إنتاج:", "options": ["منتجات يستطيع الجميع استخدامها", "منتجات مخصصة لفئة عمرية واحدة", "منتجات تعمل على نوع جهاز واحد"], "answer": 0},
+  {"q": "أي مما يلي سبب من أسباب الفجوة الرقمية؟", "options": ["ارتفاع تكلفة الأجهزة واشتراكات الإنترنت", "توفير نقاط اتصال مجانية في المجتمع", "إنشاء مراكز للتدريب على المهارات الرقمية"], "answer": 0},
+  {"q": "ما الميزة الأنسب لمستخدم ضعيف السمع يشاهد فيديو تعليمياً؟", "options": ["الترجمة النصية المغلقة", "النص البديل للصور", "تكبير الخط والتباين"], "answer": 0}
 ];
     initQuiz(quizData);
     
-    function toggleP(id) {
-      const el = document.getElementById(id);
-      el.style.display = (el.style.display === 'none') ? 'block' : 'none';
-    }
-    const w15Data = [
-      { n: "رسم تخطيطي بسيط بالأبيض والأسود يركز على توزيع العناصر دون ألوان", t: "low" },
-      { n: "نموذج تفاعلي قريب جداً من الشكل النهائي للتطبيق بأزراره وصوره", t: "high" },
-      { n: "نماذج ورقية سريعة تُرسم باليد لتوليد الأفكار الأولية", t: "low" }
-    ];
-    let w15Hits = 0; const w15Set = new Set();
-    w15Data.forEach((it, i) => {
-      const d = document.createElement("div"); d.className = "item-row";
-      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-        <button class="choice-btn" onclick="chkW15(${i},'low',this)">منخفض الدقة (Low-Fidelity)</button>
-        <button class="choice-btn" onclick="chkW15(${i},'high',this)">عالي الدقة (High-Fidelity)</button></div>`;
-      document.getElementById("list-w15").appendChild(d);
-    });
-    function chkW15(i, c, btn) {
-      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-      const ok = w15Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-      if (ok && !w15Set.has(i)) { w15Set.add(i); w15Hits++; } else if (!ok && w15Set.has(i)) { w15Set.delete(i); w15Hits--; }
-      document.getElementById("sum-w15").textContent = `النتيجة: ${w15Hits} من ${w15Data.length}`;
-    }
-    
+const gapData = [
+  { n: "ارتفاع تكلفة الأجهزة واشتراكات الإنترنت في المناطق النائية", t: "cause" },
+  { n: "توفير نقاط اتصال مجانية ومراكز تدريب رقمي مجتمعية", t: "sol" },
+  { n: "نقص المهارات الرقمية ومحو الأمية التكنولوجية لدى كبار السن", t: "cause" },
+  { n: "دعم التطبيقات بالذكاء الاصطناعي والترجمة الفورية لذوي الإعاقة", t: "sol" }
+];
+let gHits = 0; const gSet = new Set();
+gapData.forEach((it, i) => {
+  const d = document.createElement("div"); d.className = "item-row";
+  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
+    <button class="choice-btn" onclick="chkGap(${i},'cause',this)">سبب للفجوة الرقمية</button>
+    <button class="choice-btn" onclick="chkGap(${i},'sol',this)">حل لتقليص الفجوة</button></div>`;
+  document.getElementById("gap-list").appendChild(d);
+});
+function chkGap(i, c, btn) {
+  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
+  const ok = gapData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
+  if (ok && !gSet.has(i)) { gSet.add(i); gHits++; } else if (!ok && gSet.has(i)) { gSet.delete(i); gHits--; }
+  document.getElementById("gap-sum").textContent = `النتيجة: ${gHits} من ${gapData.length}`;
+}
+const accData = [
+  { n: "مستخدم مكفوف يتصفح موقعاً إلكترونياً ويحتاج لوصف الصور", t: "alt" },
+  { n: "مستخدم يعاني من ضعف البصر ويحتاج لقراءة النصوص بوضوح", t: "zoom" },
+  { n: "مستخدم ضعيف السمع يشاهد فيديو تعليمياً على المنصة", t: "cap" }
+];
+let acHits = 0; const acSet = new Set();
+accData.forEach((it, i) => {
+  const d = document.createElement("div"); d.className = "item-row";
+  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
+    <button class="choice-btn" onclick="chkAcc(${i},'alt',this)">النص البديل (Alt Text) وقارئ الشاشة</button>
+    <button class="choice-btn" onclick="chkAcc(${i},'zoom',this)">تباين الألوان وتكبير الخط</button>
+    <button class="choice-btn" onclick="chkAcc(${i},'cap',this)">الترجمة النصية المغلقة (Captions)</button></div>`;
+  document.getElementById("acc-list").appendChild(d);
+});
+function chkAcc(i, c, btn) {
+  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
+  const ok = accData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
+  if (ok && !acSet.has(i)) { acSet.add(i); acHits++; } else if (!ok && acSet.has(i)) { acSet.delete(i); acHits--; }
+  document.getElementById("acc-sum").textContent = `النتيجة: ${acHits} من ${accData.length}`;
+}
+
   </script>
 </body>
 </html>

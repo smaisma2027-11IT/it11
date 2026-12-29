@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوعان 19 و21 | تقييم المشاريع النهائية والمراجعة الشاملة للفصل الثاني</title>
+  <title>الأسبوع 19 | تقييم المشاريع ومراجعة مفاهيم شمولية التصميم</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -102,35 +102,36 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
   <div class="container">
     <header>
       <div class="top-nav">
-        <span class="badge">الأسبوعان 19 و21 (5/9 – 2027/5/27) | الصف الحادي عشر - المسار التكنولوجي</span>
+        <span class="badge">الأسبوع 19 (2027/5/13-9) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>تقييم المشاريع النهائية والمراجعة الشاملة للفصل الثاني</h1>
-      <p class="subtitle">استكمال المشاريع + مراجعة شاملة لاختبارات نهاية الفصل الدراسي الثاني</p>
+      <h1>تقييم المشاريع ومراجعة مفاهيم شمولية التصميم</h1>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — الاختبارات العملية ومراجعة المفاهيم</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. قائمة التحقق النهائية للمشروع</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. المراجعة الشاملة للمنهج</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. بطاقة تقييم المشروع</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. مطابقة مفاهيم الوحدة</button>
       <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
     </div>
 
     <section class="section active" id="sec-0">
-      <h2>أولاً: بطاقة التسليم النهائي لمشروع التطبيق الذكي</h2>
-    <p>تأكد من استيفاء جميع متطلبات المشروع العملي قبل المناقشة والتقييم النهائي:</p>
+      <h2>أولاً: محاكي بطاقة تقييم مشروع شمولية التصميم (Rubric)</h2>
+    <p>قيّم مشروع تطبيقك قبل التسليم النهائي بتحديد مدى تحقق كل معيار:</p>
     <div class="box-panel">
-      <div class="item-row"><span><strong>1. تعدد الشاشات وعمل أزرار التنقل بسلاسة</strong></span><input type="checkbox" id="f1" checked onchange="calcW20()" /></div>
-      <div class="item-row"><span><strong>2. تفعيل وظائف التكبير والتصغير وتغيير الألوان</strong></span><input type="checkbox" id="f2" checked onchange="calcW20()" /></div>
-      <div class="item-row"><span><strong>3. تفعيل ميزة تحويل النص إلى كلام (Text-to-Speech)</strong></span><input type="checkbox" id="f3" checked onchange="calcW20()" /></div>
-      <div class="item-row"><span><strong>4. تصدير ملف APK وتجربته بنجاح على الهاتف</strong></span><input type="checkbox" id="f4" onchange="calcW20()" /></div>
-      <div id="w20-banner" class="status-banner status-warn">جاهزية التسليم: 75% — تبقّى تصدير ملف APK وتجربته النهائية.</div>
+      <div class="item-row"><span><strong>1. تباين الألوان ووضوح الخطوط لذوي ضعف البصر</strong></span><input type="checkbox" id="c1" checked onchange="calcW10()" /></div>
+      <div class="item-row"><span><strong>2. سهولة التنقل (UX) وقلة الخطوات للوصول للهدف</strong></span><input type="checkbox" id="c2" checked onchange="calcW10()" /></div>
+      <div class="item-row"><span><strong>3. دعم البدائل النصية والصوتية للوسائط</strong></span><input type="checkbox" id="c3" onchange="calcW10()" /></div>
+      <div class="item-row"><span><strong>4. توافق الواجهة مع شاشات الهواتف الذكية</strong></span><input type="checkbox" id="c4" onchange="calcW10()" /></div>
+      <div id="w10-banner" class="status-banner status-warn">نسبة الجاهزية: 50% — مستوى جيد، استكمل المعايير المتبقية للوصول للكمال.</div>
     </div>
     </section>
 
     <section class="section" id="sec-1">
-      <h2>ثانياً: تصنيف الأدوات البرمجية المستخدمة طوال الفصل الدراسي</h2>
-    <div id="list-w20"></div>
-    <p id="sum-w20" style="font-weight:700; color:var(--primary-dark);"></p>
+      <h2>ثانياً: مراجعة سريعة لمفاهيم الوحدة الثالثة</h2>
+    <p>اربط كل سيناريو بالمفهوم العلمي الصحيح (الفجوة الرقمية / UX / UI):</p>
+    <div id="list-w10"></div>
+    <p id="sum-w10" style="font-weight:700; color:var(--primary-dark);"></p>
     </section>
 
     <section class="section" id="sec-2">
@@ -160,7 +161,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>تقييم المشاريع النهائية والمراجعة الشاملة للفصل الثاني</strong> (الأسبوعان 19 و21).</p>
+          <p>قد أتمّ نشاط <strong>تقييم المشاريع ومراجعة مفاهيم شمولية التصميم</strong> (الأسبوع 19).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -273,46 +274,47 @@ function printCertificate() {
   // عنوان الصفحة يصبح الاسم المقترح لملف PDF
   const old = document.title;
   const name = document.getElementById("cert-student-name").textContent.replace(/[\\/:*?"<>|]/g, " ").trim();
-  document.title = `الأسبوعان 19 و21 - ${name}`;
+  document.title = `الأسبوع 19 - ${name}`;
   window.addEventListener("afterprint", () => { document.title = old; }, { once: true });
   window.print();
 }
 
     const quizData = [
-  {"q": "أي برنامج يُستخدم لإدارة المهام والجدول الزمني وتعيين الموارد في الوحدة الأولى؟", "options": ["GanttProject", "Pencil Project", "MIT App Inventor"], "answer": 0},
-  {"q": "أي أداة تُستخدم لبناء تطبيقات الهواتف الذكية باللبنات البرمجية في الوحدة الثالثة؟", "options": ["MIT App Inventor", "GanttProject", "Pencil Project"], "answer": 0},
-  {"q": "ما الهدف الأسمى لوحدة شمولية التصميم؟", "options": ["استفادة جميع الفئات من التكنولوجيا", "زيادة عدد الشاشات في كل تطبيق", "تخصيص التطبيقات للمستخدم الخبير"], "answer": 0},
-  {"q": "أي أداة استُخدمت لتصميم النماذج الأولية قبل البرمجة؟", "options": ["Pencil Project", "GanttProject", "MIT App Inventor"], "answer": 0},
-  {"q": "أي مما يلي من متطلبات التسليم النهائي لمشروع التطبيق؟", "options": ["تصدير ملف APK وتجربته على الهاتف", "رسم مخطط الشبكة للمهام والتبعيات", "إعداد خطة المشتريات مع الموردين"], "answer": 0}
+  {"q": "ما الهدف الرئيس من مرحلة التحسين والتطوير بعد بناء المشروع؟", "options": ["اكتشاف الأخطاء وتحسين تجربة المستخدم", "تغيير فكرة المشروع وإعادة التخطيط له", "حذف الميزات الإضافية وتقليل الشاشات"], "answer": 0},
+  {"q": "أي مما يلي يقلل من الفجوة الرقمية في المجتمع؟", "options": ["تطبيقات خفيفة تدعم اللغات المحلية", "تطبيقات تتطلب أحدث الهواتف وأغلاها", "تطبيقات تحتاج إلى إنترنت سريع دائماً"], "answer": 0},
+  {"q": "يُعنى تصميم واجهة المستخدم (UI) بـ:", "options": ["الأزرار والألوان والخطوط وتنسيق الشاشة", "سرعة المعالج وسعة الذاكرة في الجهاز", "عقود الموردين وميزانية المشروع التقنية"], "answer": 0},
+  {"q": "«مدى رضا المستخدم وسهولة إنجازه للمهام داخل التطبيق» يشير إلى:", "options": ["تجربة المستخدم (UX)", "واجهة المستخدم (UI)", "الفجوة الرقمية"], "answer": 0},
+  {"q": "أي معيار في بطاقة تقييم المشروع يدعم المستخدم المكفوف؟", "options": ["البدائل النصية والصوتية للوسائط", "توافق الواجهة مع حجم الشاشة", "تناسق ألوان الأزرار والخلفية"], "answer": 0}
 ];
     initQuiz(quizData);
     
-    function calcW20() {
-      const n = ['f1','f2','f3','f4'].filter(id => document.getElementById(id).checked).length;
+    function calcW10() {
+      const n = ['c1','c2','c3','c4'].filter(id => document.getElementById(id).checked).length;
       const pct = n * 25;
-      const b = document.getElementById("w20-banner");
-      if (pct === 100) { b.className = "status-banner status-ok"; b.textContent = "جاهزية التسليم: 100% — مشروعك مكتمل وجاهز للمناقشة والتقييم النهائي!"; }
-      else { b.className = "status-banner status-warn"; b.textContent = `جاهزية التسليم: ${pct}% — يرجى استكمال المتطلبات المتبقية قبل التقييم.`; }
+      const b = document.getElementById("w10-banner");
+      if (pct === 100) { b.className = "status-banner status-ok"; b.textContent = "نسبة الجاهزية: 100% — مشروعك يحقق معايير شمولية التصميم بامتياز!"; }
+      else if (pct >= 50) { b.className = "status-banner status-warn"; b.textContent = `نسبة الجاهزية: ${pct}% — مستوى جيد، استكمل المعايير المتبقية للوصول للكمال.`; }
+      else { b.className = "status-banner status-bad"; b.textContent = `نسبة الجاهزية: ${pct}% — يحتاج المشروع إلى تحسينات جوهرية في إمكانية الوصول.`; }
     }
-    const w20Data = [
-      { n: "GanttProject", t: "pm" },
-      { n: "Pencil Project", t: "proto" },
-      { n: "MIT App Inventor", t: "app" }
+    const w10Data = [
+      { n: "تفاوت القدرة على الوصول للتقنية والإنترنت بين المناطق والفئات", t: "gap" },
+      { n: "مدى رضا المستخدم وسهولة إنجازه للمهام داخل التطبيق", t: "ux" },
+      { n: "شكل الأزرار والأيقونات وتناسق الألوان على الشاشة", t: "ui" }
     ];
-    let w20Hits = 0; const w20Set = new Set();
-    w20Data.forEach((it, i) => {
+    let w10Hits = 0; const w10Set = new Set();
+    w10Data.forEach((it, i) => {
       const d = document.createElement("div"); d.className = "item-row";
       d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-        <button class="choice-btn" onclick="chkW20(${i},'pm',this)">إدارة المشاريع والجدولة</button>
-        <button class="choice-btn" onclick="chkW20(${i},'proto',this)">تصميم النماذج الأولية</button>
-        <button class="choice-btn" onclick="chkW20(${i},'app',this)">برمجة تطبيقات الهواتف</button></div>`;
-      document.getElementById("list-w20").appendChild(d);
+        <button class="choice-btn" onclick="chkW10(${i},'gap',this)">الفجوة الرقمية</button>
+        <button class="choice-btn" onclick="chkW10(${i},'ux',this)">تجربة المستخدم UX</button>
+        <button class="choice-btn" onclick="chkW10(${i},'ui',this)">واجهة المستخدم UI</button></div>`;
+      document.getElementById("list-w10").appendChild(d);
     });
-    function chkW20(i, c, btn) {
+    function chkW10(i, c, btn) {
       btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-      const ok = w20Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-      if (ok && !w20Set.has(i)) { w20Set.add(i); w20Hits++; } else if (!ok && w20Set.has(i)) { w20Set.delete(i); w20Hits--; }
-      document.getElementById("sum-w20").textContent = `النتيجة: ${w20Hits} من ${w20Data.length}`;
+      const ok = w10Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
+      if (ok && !w10Set.has(i)) { w10Set.add(i); w10Hits++; } else if (!ok && w10Set.has(i)) { w10Set.delete(i); w10Hits--; }
+      document.getElementById("sum-w10").textContent = `النتيجة: ${w10Hits} من ${w10Data.length}`;
     }
     
   </script>

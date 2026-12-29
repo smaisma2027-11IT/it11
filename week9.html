@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأسبوع 9 | الدرس (3): الحاسوب المكتبي والهاتف الذكي</title>
+  <title>الأسبوع 9 | تدريبات الوحدة الثانية: دورة حياة النظام</title>
   <style>
 :root {
   --bg: #f0f7ff;
@@ -105,38 +105,27 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
         <span class="badge">الأسبوع 9 (2/28 – 2027/3/4) | الصف الحادي عشر - المسار التكنولوجي</span>
         <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
       </div>
-      <h1>الدرس (3): الحاسوب المكتبي والهاتف الذكي</h1>
-      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — مقارنة الأنظمة والعتاد</p>
+      <h1>تدريبات الوحدة الثانية: دورة حياة النظام</h1>
+      <p class="subtitle">دراسة حالة: نظام مكتبة المدرسة</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(0)">1. مختبر المقارنة التقنية</button>
-      <button class="tab-btn" onclick="switchTab(1)">2. أنظمة الملفات والواجهات</button>
+      <button class="tab-btn active" onclick="switchTab(0)">1. دراسة حالة: ترتيب المراحل</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. صحيح أم خطأ</button>
       <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
     </div>
 
     <section class="section active" id="sec-0">
-      <h2>أولاً: مختبر المقارنة بين الحاسوب المكتبي والهاتف الذكي</h2>
-    <p>اختر سيناريو الاستخدام أو المكون التقني لتكتشف أيهما الأنسب ولماذا:</p>
-    <div class="box-panel" style="margin-bottom:14px;">
-      <label><strong>اختر معيار المقارنة:</strong></label>
-      <select id="w9-sel" onchange="showW9Comp()" style="margin-right:10px;">
-        <option value="cpu">المعالج الصغير (CPU) واستهلاك الطاقة</option>
-        <option value="storage">السعة التخزينية وتعدد المهام</option>
-        <option value="os">واجهة المستخدم (Windows vs Android)</option>
-      </select>
-    </div>
-    <div id="w9-result" class="grid-2">
-      <div class="box-panel"><h3>الحاسوب المكتبي (Desktop)</h3><p id="w9-pc">يعتمد غالباً على معمارية x86، بأداء عالٍ وتبريد نشط، ومصمم لمعالجة البيانات الضخمة والبرمجة المتقدمة.</p></div>
-      <div class="box-panel"><h3>الهاتف الذكي (Smartphone)</h3><p id="w9-mob">يعتمد على معمارية ARM الموفرة للطاقة، ويعمل بالبطارية مع التركيز على سرعة الاستجابة والاتصال الدائم.</p></div>
-    </div>
+    <h2>أولاً: رتّب مراحل تطوير نظام مكتبة المدرسة</h2>
+    <p>اختر رقم الترتيب الصحيح لكل عمل (من 1 إلى 5):</p>
+    <div id="list-a"></div>
+    <p id="sum-a" style="font-weight:700; color:var(--primary-dark);"></p>
     </section>
 
     <section class="section" id="sec-1">
-      <h2>ثانياً: التمييز بين نظام ملفات MS Windows و Google Android OS</h2>
-    <p>صنّف الخصائص التالية إلى نظام التشغيل المناسب:</p>
-    <div id="list-w9"></div>
-    <p id="sum-w9" style="font-weight:700; color:var(--primary-dark);"></p>
+    <h2>ثانياً: حدّد العبارات الصحيحة والخاطئة</h2>
+    <div id="list-b"></div>
+    <p id="sum-b" style="font-weight:700; color:var(--primary-dark);"></p>
     </section>
 
     <section class="section" id="sec-2">
@@ -166,7 +155,7 @@ table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
           <div class="cert-rule"></div>
           <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
           <h2 id="cert-student-name"></h2>
-          <p>قد أتمّ نشاط <strong>الدرس (3): الحاسوب المكتبي والهاتف الذكي</strong> (الأسبوع 9).</p>
+          <p>قد أتمّ نشاط <strong>تدريبات الوحدة الثانية: دورة حياة النظام</strong> (الأسبوع 9).</p>
           <p><span id="cert-score"></span></p>
           <p id="cert-meta"></p>
           <div class="no-print">
@@ -285,45 +274,36 @@ function printCertificate() {
 }
 
     const quizData = [
-  {"q": "ما الفرق الجوهري بين معالج الهاتف الذكي ومعالج الحاسوب المكتبي؟", "options": ["الهاتف لكفاءة الطاقة والمكتبي للأداء", "الهاتف للأداء والمكتبي لكفاءة الطاقة", "كلاهما بالمعمارية نفسها وللغرض نفسه"], "answer": 0},
-  {"q": "كيف يتعامل نظام Android مع ملفات التطبيقات لحماية النظام؟", "options": ["يعزل كل تطبيق في بيئة خاصة به", "يجمع ملفات التطبيقات في مجلد واحد", "يسمح للتطبيقات بتعديل ملفات النظام"], "answer": 0},
-  {"q": "أي مما يلي يميز واجهة المستخدم في الحاسوب المكتبي مقارنة بالهاتف؟", "options": ["إدارة نوافذ متعددة بالفأرة ولوحة المفاتيح", "الاعتماد على اللمس والإيماءات في التنقل", "عرض تطبيق واحد على شاشة صغيرة"], "answer": 0},
-  {"q": "أي نظام يقسّم التخزين إلى أقراص منطقية مثل (C:) و (D:)؟", "options": ["MS Windows", "Google Android", "كلا النظامين"], "answer": 0},
-  {"q": "كيف يدير الهاتف الذكي التطبيقات في الخلفية لتوفير البطارية؟", "options": ["يجمّد التطبيقات غير المستخدمة", "يحذف التطبيقات غير المستخدمة", "يشغّل جميع التطبيقات بأقصى سرعة"], "answer": 0}
+  {"q": "في نظام مكتبة المدرسة، ما الخطوة الأولى في العمل؟", "options": ["جمع احتياجات أمين المكتبة والطلبة", "برمجة شاشة استعارة الكتب واختبارها", "تركيب النظام وتدريب أمين المكتبة عليه"], "answer": 0},
+  {"q": "«يبحث النظام عن الكتاب بالعنوان أو المؤلف» مثال على:", "options": ["متطلب وظيفي", "متطلب غير وظيفي", "عمل من أعمال الصيانة"], "answer": 0},
+  {"q": "ما فائدة توثيق النظام؟", "options": ["تسهيل استخدامه وصيانته لاحقاً", "الاستغناء عن اختباره قبل التشغيل", "زيادة سرعة تنفيذه للعمليات"], "answer": 0},
+  {"q": "ما الهدف من مرحلة التقييم؟", "options": ["قياس مدى تحقيق النظام لأهدافه", "كتابة الكود البرمجي للنظام", "رسم شاشات النظام لأول مرة"], "answer": 0},
+  {"q": "ما الشكل الذي يبدأ به مخطط سير العمل وينتهي؟", "options": ["البيضاوي", "المعيّن", "متوازي الأضلاع"], "answer": 0}
 ];
     initQuiz(quizData);
-    
-    const w9Info = {
-      cpu: ["يعتمد غالباً على معمارية x86، بأداء عالٍ وتبريد نشط، ومصمم لمعالجة البيانات الضخمة والبرمجة المتقدمة.", "يعتمد على معمارية ARM الموفرة للطاقة، ويعمل بالبطارية مع التركيز على سرعة الاستجابة والاتصال الدائم."],
-      storage: ["سعات تخزين ضخمة قابلة للتوسعة بسهولة (SSD/HDD) وذاكرة وصول عشوائي كبيرة لتشغيل عشرات البرامج معاً.", "سعات مدمجة سريعة (UFS) وإدارة ذكية للذاكرة تُجمّد التطبيقات في الخلفية لتوفير البطارية."],
-      os: ["واجهة تعتمد على المؤشر والنوافذ المتعددة وشريط المهام لإنجاز الأعمال المكتبية والهندسية.", "واجهة لمسية تعتمد على الإيماءات والأيقونات والشاشات المنفردة لسهولة الاستخدام بيد واحدة."]
-    };
-    function showW9Comp() {
-      const v = document.getElementById("w9-sel").value;
-      document.getElementById("w9-pc").textContent = w9Info[v][0];
-      document.getElementById("w9-mob").textContent = w9Info[v][1];
-    }
-    const w9Data = [
-      { n: "يقسّم التخزين إلى أقراص منطقية مثل (C:) و (D:) ونظام ملفات NTFS", t: "win" },
-      { n: "يعتمد بنية Linux ويعزل بيانات كل تطبيق في مجلد خاص محمي", t: "and" },
-      { n: "يدعم تعدد النوافذ المتجاورة والتحكم الدقيق بالمؤشر ولوحة المفاتيح", t: "win" },
-      { n: "واجهة مبنية على اللمس المباشر والإشعارات الفورية والمستشعرات", t: "and" }
-    ];
-    let w9Hits = 0; const w9Set = new Set();
-    w9Data.forEach((it, i) => {
-      const d = document.createElement("div"); d.className = "item-row";
-      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
-        <button class="choice-btn" onclick="chkW9(${i},'win',this)">MS Windows</button>
-        <button class="choice-btn" onclick="chkW9(${i},'and',this)">Google Android</button></div>`;
-      document.getElementById("list-w9").appendChild(d);
+
+function makeSort(listId, sumId, items, cats) {
+  const right = new Set();
+  const list = document.getElementById(listId);
+  items.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item-row";
+    row.innerHTML = `<span><strong>${i + 1}.</strong> ${it[0]}</span>`;
+    const g = document.createElement("div"); g.className = "btn-group";
+    Object.keys(cats).forEach((k) => {
+      const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = cats[k];
+      b.onclick = () => {
+        g.querySelectorAll(".choice-btn").forEach((x) => x.classList.remove("ok", "bad"));
+        const ok = it[1] === k; b.classList.add(ok ? "ok" : "bad");
+        if (ok) right.add(i); else right.delete(i);
+        document.getElementById(sumId).textContent = `النتيجة: ${right.size} من ${items.length}`;
+      };
+      g.appendChild(b);
     });
-    function chkW9(i, c, btn) {
-      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
-      const ok = w9Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
-      if (ok && !w9Set.has(i)) { w9Set.add(i); w9Hits++; } else if (!ok && w9Set.has(i)) { w9Set.delete(i); w9Hits--; }
-      document.getElementById("sum-w9").textContent = `النتيجة: ${w9Hits} من ${w9Data.length}`;
-    }
-    
+    row.appendChild(g); list.appendChild(row);
+  });
+}
+makeSort("list-a", "sum-a", [["تركيب النظام في المكتبة وتدريب أمينها", "4"], ["جمع احتياجات أمين المكتبة والطلبة", "1"], ["إصلاح الأعطال وإضافة تحسينات", "5"], ["رسم شاشات البحث والاستعارة", "2"], ["برمجة شاشة الاستعارة واختبارها", "3"]], {"1": "1", "2": "2", "3": "3", "4": "4", "5": "5"});
+makeSort("list-b", "sum-b", [["المتطلبات الوظيفية تصف ما يفعله النظام", "t"], ["يُستخدم الشكل البيضاوي لاتخاذ القرار في المخطط", "f"], ["التوثيق يساعد على صيانة النظام لاحقاً", "t"], ["تبدأ البرمجة قبل تحليل احتياجات المستخدمين", "f"], ["سرعة الاستجابة متطلب غير وظيفي", "t"]], {"t": "صحيحة", "f": "خاطئة"});
   </script>
 </body>
 </html>

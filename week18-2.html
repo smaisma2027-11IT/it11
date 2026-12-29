@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأسبوع 18 | الدرس (5): البرمجة المتقدمة (TTS والألوان) وتصدير APK</title>
+  <style>
+:root {
+  --bg: #f0f7ff;
+  --card: #ffffff;
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --accent: #0ea5e9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --border: #bae6fd;
+}
+* { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+body { margin: 0; background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%); color: var(--text); line-height: 1.7; padding: 20px; }
+.container { max-width: 960px; margin: 0 auto; }
+header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08); border-top: 6px solid var(--primary); }
+.top-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.home-link { text-decoration: none; background: #e0f2fe; color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+.badge { display: inline-block; background: #e0f2fe; color: var(--primary-dark); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+h1 { margin: 8px 0 4px; font-size: 1.6rem; color: var(--primary-dark); }
+.subtitle { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { flex: 1; min-width: 190px; padding: 13px 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 12px; font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
+.section { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+.section.active { display: block; }
+h2 { margin-top: 0; color: var(--primary-dark); font-size: 1.28rem; border-bottom: 2px solid #e0f2fe; padding-bottom: 10px; }
+.item-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.choice-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.choice-btn:hover { background: #f0f9ff; }
+.choice-btn.ok { background: var(--success); color: #fff; border-color: var(--success); }
+.choice-btn.bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+.quiz-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.quiz-options { display: grid; gap: 8px; margin-top: 10px; }
+.quiz-opt { text-align: right; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.95rem; }
+.quiz-opt:hover { background: #f0f9ff; }
+.action-btn { background: var(--primary); color: #fff; border: none; padding: 11px 20px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+.action-btn:hover { background: var(--primary-dark); }
+.certificate { display: none; margin-top: 20px; text-align: center; }
+.student-input { padding: 10px 14px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 1rem; width: 260px; max-width: 100%; margin-left: 8px; }
+.status-banner { margin-top: 14px; padding: 14px; border-radius: 10px; font-weight: 600; }
+.status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.status-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.status-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+.box-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+input[type="range"], input[type="number"], select { padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+.quiz-opt.picked { background: #e0f2fe; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); font-weight: 700; }
+.tab-btn:disabled { opacity: .45; cursor: not-allowed; }
+.certificate { position: relative; overflow: hidden; border: 2px solid var(--primary); border-radius: 14px; background: #fff; padding: 44px 28px 36px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.certificate::before { content: ""; position: absolute; inset: 9px; border: 1px solid #d4a73c; border-radius: 8px; pointer-events: none; }
+.certificate .corner { position: absolute; width: 84px; height: 84px; pointer-events: none; }
+.certificate .c1 { top: 0; right: 0; transform: scaleX(-1); }
+.certificate .c2 { top: 0; left: 0; }
+.certificate .c3 { bottom: 0; right: 0; transform: scale(-1); }
+.certificate .c4 { bottom: 0; left: 0; transform: scaleY(-1); }
+.cert-body { position: relative; }
+.cert-body p { margin: 0 0 12px; }
+.cert-medal { width: 64px; height: 64px; display: block; margin: 0 auto 8px; }
+.cert-title { margin: 0 0 6px; font-size: 1.7rem; color: var(--primary-dark); }
+.cert-rule { width: 150px; height: 2px; margin: 0 auto 18px; background: linear-gradient(90deg, transparent, #d4a73c, transparent); }
+#cert-student-name { display: inline-block; min-width: 240px; max-width: 100%; margin: 0 0 16px; padding: 0 20px 6px; font-size: 1.9rem; color: #0f172a; border: none; border-bottom: 1px dashed #d4a73c; }
+#cert-score { display: inline-block; padding: 6px 22px; border-radius: 999px; background: #e0f2fe; color: var(--primary-dark); font-weight: 700; }
+#cert-meta { color: var(--muted); font-size: 0.92rem; }
+@media print {
+  /* هامش صفري يخفي عنوان الملف والتاريخ اللذين يضيفهما المتصفح */
+  @page { size: A4 landscape; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .container { max-width: none; margin: 0; }
+  header, .tabs, #sec-2 > *:not(#cert-box), .no-print { display: none !important; }
+  .section { border: none; box-shadow: none; padding: 0; border-radius: 0; }
+  .certificate { box-sizing: border-box; width: calc(100vw - 24mm); height: calc(100vh - 24mm); margin: 12mm; padding: 14mm 24mm; break-inside: avoid; }
+  #cert-box[style*="block"] { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+  .certificate .corner { width: 38mm; height: 38mm; }
+  .cert-body { width: 100%; font-size: 15pt; }
+  .cert-body p { margin-bottom: 6mm; }
+  .cert-medal { width: 26mm; height: 26mm; margin-bottom: 4mm; }
+  .cert-title { font-size: 30pt; }
+  .cert-rule { width: 80mm; margin-bottom: 8mm; }
+  #cert-student-name { font-size: 30pt; min-width: 110mm; margin-bottom: 8mm; }
+  #cert-score { font-size: 16pt; }
+  #cert-meta { font-size: 12pt; margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-nav">
+        <span class="badge">الأسبوع 18 (2027/5/6-2) | الصف الحادي عشر - المسار التكنولوجي</span>
+        <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
+      </div>
+      <h1>الدرس (5): البرمجة المتقدمة (TTS والألوان) وتصدير APK</h1>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — تحويل النص إلى كلام ومشاركة التطبيق</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">1. محاكي النطق الصوتي (TTS) والألوان</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. خطوات تصدير ومشاركة التطبيق</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. الاختبار النهائي</button>
+    </div>
+
+    <section class="section active" id="sec-0">
+      <h2>أولاً: محاكي برمجة الألوان وتحويل النص إلى كلام (Text-to-Speech)</h2>
+    <p>اختبر اللبنات الخاصة بدعم المكفوفين وتغيير لغة التطبيق:</p>
+    <div class="grid-2">
+      <div class="box-panel">
+        <div class="block-code">call <strong>TextToSpeech1.Speak</strong><br>&nbsp;&nbsp;message: <strong>lblMessage.Text</strong></div>
+        <button class="action-btn" onclick="speakW19()" style="margin-bottom:12px;">🔊 محاكاة نطق النص</button>
+        <div class="block-code">set <strong>Screen1.BackgroundColor</strong> to <strong>Black</strong><br>set <strong>lblMessage.TextColor</strong> to <strong>Yellow</strong></div>
+        <button class="choice-btn" onclick="contrastW19()">تطبيق وضع التباين العالي</button>
+      </div>
+      <div id="w19-screen" class="box-panel" style="text-align:center;">
+        <p id="w19-msg" style="font-size:1.1rem; font-weight:700;">مرحباً بكم في تطبيق المدرسة الذكي</p>
+        <div id="w19-tts-status" class="status-banner status-ok" style="display:none;">🔊 جاري قراءة النص صوتياً للمستخدم...</div>
+      </div>
+    </div>
+    </section>
+
+    <section class="section" id="sec-1">
+      <h2>ثانياً: ترتيب خطوات اختبار ونشر التطبيق للهواتف الذكية</h2>
+    <div id="list-w19"></div>
+    <p id="sum-w19" style="font-weight:700; color:var(--primary-dark);"></p>
+    </section>
+
+    <section class="section" id="sec-2">
+      <h2>ثالثاً: الاختبار النهائي</h2>
+      <div id="exam-intro">
+        <div class="box-panel" style="margin-bottom:16px;">
+          <p style="margin-top:0;"><strong>5 أسئلة</strong> عن الدرس والتدريبات السابقة. أكمل التدريبين 1 و 2 قبل أن تبدأ.</p>
+          <ul style="margin:0; padding-inline-start:20px;">
+            <li>لا تظهر الإجابات الصحيحة أثناء الاختبار ولا بعده.</li>
+            <li>يمكنك تغيير إجابتك قبل التسليم.</li>
+            <li>تُقفل التدريبات من البدء حتى التسليم.</li>
+          </ul>
+        </div>
+        <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." aria-label="اسم الطالب" />
+        <button class="action-btn" onclick="startExam()">بدء الاختبار</button>
+      </div>
+      <div id="exam-body" style="display:none;">
+        <div id="quiz-container"></div>
+        <p id="exam-progress" style="font-weight:700; color:var(--primary-dark);"></p>
+        <button class="action-btn" onclick="submitExam()">تسليم الاختبار</button>
+      </div>
+      <div class="certificate" id="cert-box">
+        <svg class="corner c1" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c2" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c3" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg><svg class="corner c4" viewBox="0 0 84 84" aria-hidden="true"><path d="M0 0H64Q22 22 0 64Z" fill="#0284c7"/><path d="M0 0H42Q15 15 0 42Z" fill="#0369a1"/><path d="M74 0Q26 26 0 74" fill="none" stroke="#d4a73c" stroke-width="2"/></svg>
+        <div class="cert-body">
+          <svg class="cert-medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 36 15 61l9-4 6 6 4-22zM42 36l7 25-9-4-6 6-4-22z" fill="#0284c7"/><circle cx="32" cy="24" r="21" fill="#d4a73c"/><circle cx="32" cy="24" r="16.5" fill="#fff"/><path d="m32 12 3.6 7.6 8.3 1.1-6.1 5.7 1.6 8.3-7.4-4.1-7.4 4.1 1.6-8.3-6.1-5.7 8.3-1.1z" fill="#d4a73c"/></svg>
+          <h3 class="cert-title">شهادة إتمام النشاط التربوي</h3>
+          <div class="cert-rule"></div>
+          <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
+          <h2 id="cert-student-name"></h2>
+          <p>قد أتمّ نشاط <strong>الدرس (5): البرمجة المتقدمة (TTS والألوان) وتصدير APK</strong> (الأسبوع 18).</p>
+          <p><span id="cert-score"></span></p>
+          <p id="cert-meta"></p>
+          <div class="no-print">
+            <button class="action-btn" onclick="printCertificate()">طباعة / حفظ PDF</button>
+            <button class="choice-btn" onclick="retryQuiz()">إعادة المحاولة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    
+function switchTab(index) {
+  if (examOn && index !== 2) return;
+  document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === index));
+  document.querySelectorAll(".section").forEach((s, i) => s.classList.toggle("active", i === index));
+}
+let quizScore = 0;
+let quizAttempt = 1;
+let examOn = false;
+let quizItems = [];
+let quizPicks = [];
+function shuffled(n) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function initQuiz(quizData) { quizItems = quizData; }
+function lockTabs(on) {
+  examOn = on;
+  document.querySelectorAll(".tab-btn").forEach((b, i) => { b.disabled = on && i !== 2; });
+}
+// رقم المحاولة محفوظ على الجهاز لكل طالب، فلا يعود إلى 1 عند تحديث الصفحة
+function nextAttempt(name) {
+  const key = "it11-week18-2-" + name;
+  let n = quizAttempt;
+  try { n = (parseInt(localStorage.getItem(key), 10) || 0) + 1; localStorage.setItem(key, n); } catch (e) { nextAttempt.n = (nextAttempt.n || 0) + 1; n = nextAttempt.n; }
+  return n;
+}
+function startExam() {
+  const name = document.getElementById("student-name").value.trim().replace(/\s+/g, " ");
+  if (!name) { alert("يرجى كتابة اسم الطالب أولاً."); return; }
+  document.getElementById("student-name").value = name;
+  quizAttempt = nextAttempt(name);
+  quizPicks = quizItems.map(() => null);
+  const box = document.getElementById("quiz-container");
+  box.innerHTML = "";
+  shuffled(quizItems.length).forEach((qIdx, pos) => {
+    const item = quizItems[qIdx];
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    const q = document.createElement("strong");
+    q.textContent = `${pos + 1}. ${item.q}`;
+    card.appendChild(q);
+    const opts = document.createElement("div");
+    opts.className = "quiz-options";
+    shuffled(item.options.length).forEach((oIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "quiz-opt";
+      btn.textContent = item.options[oIdx];
+      btn.setAttribute("aria-pressed", "false");
+      btn.onclick = () => {
+        // تحديد الاختيار فقط، دون إظهار صحته، ويمكن تغييره قبل التسليم
+        quizPicks[qIdx] = oIdx;
+        opts.querySelectorAll(".quiz-opt").forEach((b) => { b.classList.remove("picked"); b.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("picked");
+        btn.setAttribute("aria-pressed", "true");
+        showProgress();
+      };
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts);
+    box.appendChild(card);
+  });
+  document.getElementById("exam-intro").style.display = "none";
+  document.getElementById("cert-box").style.display = "none";
+  document.getElementById("exam-body").style.display = "block";
+  lockTabs(true);
+  showProgress();
+}
+function showProgress() {
+  const n = quizPicks.filter((p) => p !== null).length;
+  document.getElementById("exam-progress").textContent = `أجبت عن ${n} من ${quizItems.length}`;
+}
+function submitExam() {
+  const left = quizPicks.filter((p) => p === null).length;
+  if (left) { alert(`بقي ${left} من الأسئلة دون إجابة.`); return; }
+  if (!confirm("هل تريد تسليم الاختبار؟ لا يمكن تغيير الإجابات بعد التسليم.")) return;
+  quizScore = quizItems.filter((it, i) => quizPicks[i] === it.answer).length;
+  document.getElementById("quiz-container").innerHTML = "";
+  document.getElementById("exam-body").style.display = "none";
+  lockTabs(false);
+  const d = new Date();
+  const total = quizItems.length;
+  document.getElementById("cert-student-name").textContent = document.getElementById("student-name").value;
+  document.getElementById("cert-score").textContent = `درجة الاختبار: ${quizScore} من ${total} (${Math.round(quizScore * 100 / total)}%)`;
+  document.getElementById("cert-meta").textContent = `التاريخ: ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} — المحاولة: ${quizAttempt}`;
+  document.getElementById("cert-box").style.display = "block";
+  document.getElementById("cert-box").scrollIntoView();
+}
+function retryQuiz() {
+  document.getElementById("cert-box").style.display = "none";
+  document.getElementById("exam-intro").style.display = "block";
+}
+function printCertificate() {
+  // عنوان الصفحة يصبح الاسم المقترح لملف PDF
+  const old = document.title;
+  const name = document.getElementById("cert-student-name").textContent.replace(/[\\/:*?"<>|]/g, " ").trim();
+  document.title = `الأسبوع 18 - ${name}`;
+  window.addEventListener("afterprint", () => { document.title = old; }, { once: true });
+  window.print();
+}
+
+    const quizData = [
+  {"q": "ما وظيفة اللبنة call TextToSpeech1.Speak؟", "options": ["تحويل النص المكتوب إلى صوت مسموع", "تحويل صوت المستخدم إلى نص مكتوب", "تحويل النص المكتوب إلى لغة أخرى"], "answer": 0},
+  {"q": "ما صيغة الملف التنفيذي الذي يتم تصديره لتثبيت التطبيق على هواتف Android؟", "options": ["APK", "DOCX", "PDF"], "answer": 0},
+  {"q": "كيف يمكن للزملاء تحميل التطبيق وتجربته بسرعة من الحاسوب؟", "options": ["مسح رمز QR الناتج عن بناء التطبيق", "إعادة بناء المشروع على كل هاتف", "التقاط صورة لشاشة التطبيق بالهاتف"], "answer": 0},
+  {"q": "ما الخطوة التي تسبق بناء التطبيق وتصديره؟", "options": ["اختباره عبر MIT AI2 Companion", "مشاركة رمز QR مع المستخدمين", "تثبيت ملف APK على الهواتف"], "answer": 0},
+  {"q": "ما الألوان التي طبّقها وضع التباين العالي في المحاكي؟", "options": ["خلفية داكنة ونص أصفر", "خلفية بيضاء ونص رمادي", "خلفية زرقاء ونص أسود"], "answer": 0}
+];
+    initQuiz(quizData);
+    
+    function speakW19() {
+      const st = document.getElementById("w19-tts-status");
+      st.style.display = "block";
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(document.getElementById("w19-msg").textContent);
+        u.lang = 'ar-SA';
+        window.speechSynthesis.speak(u);
+      }
+    }
+    function contrastW19() {
+      const s = document.getElementById("w19-screen");
+      s.style.background = "#0f172a";
+      document.getElementById("w19-msg").style.color = "#facc15";
+    }
+    const w19Data = [
+      { n: "اختبار التطبيق مباشرة عبر تطبيق MIT AI2 Companion قبل التصدير", t: "s1" },
+      { n: "اختيار أمر Build -> Android App (.apk) لتوليد حزمة التثبيت", t: "s2" },
+      { n: "مشاركة رمز QR أو ملف APK مع المستخدمين لتثبيته", t: "s3" }
+    ];
+    let w19Hits = 0; const w19Set = new Set();
+    w19Data.forEach((it, i) => {
+      const d = document.createElement("div"); d.className = "item-row";
+      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
+        <button class="choice-btn" onclick="chkW19(${i},'s1',this)">المرحلة 1: الاختبار</button>
+        <button class="choice-btn" onclick="chkW19(${i},'s2',this)">المرحلة 2: البناء</button>
+        <button class="choice-btn" onclick="chkW19(${i},'s3',this)">المرحلة 3: النشر</button></div>`;
+      document.getElementById("list-w19").appendChild(d);
+    });
+    function chkW19(i, c, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
+      const ok = w19Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
+      if (ok && !w19Set.has(i)) { w19Set.add(i); w19Hits++; } else if (!ok && w19Set.has(i)) { w19Set.delete(i); w19Hits--; }
+      document.getElementById("sum-w19").textContent = `النتيجة: ${w19Hits} من ${w19Data.length}`;
+    }
+    
+  </script>
+</body>
+</html>
