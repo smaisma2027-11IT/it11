@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأسبوع 17 | الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</title>
+  <style>
+:root {
+  --bg: #f0f7ff;
+  --card: #ffffff;
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --accent: #0ea5e9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --border: #bae6fd;
+}
+* { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+body { margin: 0; background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%); color: var(--text); line-height: 1.7; padding: 20px; }
+.container { max-width: 960px; margin: 0 auto; }
+header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08); border-top: 6px solid var(--primary); }
+.top-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.home-link { text-decoration: none; background: #e0f2fe; color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+.badge { display: inline-block; background: #e0f2fe; color: var(--primary-dark); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+h1 { margin: 8px 0 4px; font-size: 1.6rem; color: var(--primary-dark); }
+.subtitle { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { flex: 1; min-width: 190px; padding: 13px 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 12px; font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
+.section { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+.section.active { display: block; }
+h2 { margin-top: 0; color: var(--primary-dark); font-size: 1.28rem; border-bottom: 2px solid #e0f2fe; padding-bottom: 10px; }
+.item-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.choice-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.choice-btn:hover { background: #f0f9ff; }
+.choice-btn.ok { background: var(--success); color: #fff; border-color: var(--success); }
+.choice-btn.bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+.quiz-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.quiz-options { display: grid; gap: 8px; margin-top: 10px; }
+.quiz-opt { text-align: right; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.95rem; }
+.quiz-opt:hover { background: #f0f9ff; }
+.quiz-opt.correct { background: #dcfce7; border-color: var(--success); font-weight: 700; }
+.quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); }
+.action-btn { background: var(--primary); color: #fff; border: none; padding: 11px 20px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+.action-btn:hover { background: var(--primary-dark); }
+.certificate { display: none; margin-top: 20px; padding: 24px; border: 3px double var(--primary); border-radius: 16px; background: #f0f9ff; text-align: center; }
+.student-input { padding: 10px 14px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 1rem; width: 260px; max-width: 100%; margin-left: 8px; }
+.status-banner { margin-top: 14px; padding: 14px; border-radius: 10px; font-weight: 600; }
+.status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.status-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.status-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+.box-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+input[type="range"], input[type="number"], select { padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+.phone-frame { width: 280px; margin: 0 auto; border: 8px solid #1e293b; border-radius: 28px; padding: 16px; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: 0.3s; }
+.block-code { direction: ltr; text-align: left; font-family: Consolas, monospace; background: #fef3c7; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-nav">
+        <span class="badge">الأسبوع 17 (2026/4/30-26) | الصف الحادي عشر - المسار التكنولوجي</span>
+        <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
+      </div>
+      <h1>الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</h1>
+      <p class="subtitle">الوحدة الثالثة: شمولية التصميم — بناء الشاشات وأدوات التخطيط</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">1. استكشاف بيئة App Inventor</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. تصنيف المكونات المرئية وغير المرئية</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. تحدي الفهم</button>
+    </div>
+
+    <section class="section active" id="sec-0">
+      <h2>أولاً: محاكي بيئة Designer في MIT App Inventor</h2>
+    <p>اختر جزءاً من واجهة المصمم (Designer) للتعرف على وظيفته:</p>
+    <div class="btn-group" style="margin-bottom:14px;">
+      <button class="choice-btn" onclick="infoW17('pal')">1. لوحة المكونات (Palette)</button>
+      <button class="choice-btn" onclick="infoW17('view')">2. العارض (Viewer)</button>
+      <button class="choice-btn" onclick="infoW17('comp')">3. قائمة المكونات (Components)</button>
+      <button class="choice-btn" onclick="infoW17('prop')">4. الخصائص (Properties)</button>
+    </div>
+    <div id="w17-box" class="status-banner status-ok">لوحة المكونات (Palette): تحتوي على جميع الأدوات مثل Button و Label و HorizontalArrangement لسحبها إلى الشاشة.</div>
+    </section>
+
+    <section class="section" id="sec-1">
+      <h2>ثانياً: تمييز المكونات المرئية وغير المرئية في App Inventor</h2>
+    <div id="list-w17"></div>
+    <p id="sum-w17" style="font-weight:700; color:var(--primary-dark);"></p>
+    </section>
+
+    <section class="section" id="sec-2">
+      <h2>ثالثاً: اختبر فهمك وأصدر بطاقة الإنجاز</h2>
+      <div id="quiz-container"></div>
+      <div style="margin-top:20px; border-top:1px solid #e2e8f0; padding-top:16px;">
+        <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." />
+        <button class="action-btn" onclick="generateCertificate('الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor', 17, 3)">إصدار بطاقة إنجاز النشاط</button>
+      </div>
+      <div class="certificate" id="cert-box">
+        <h3 style="color:var(--primary-dark); margin-top:0;">شهادة إتمام النشاط التربوي</h3>
+        <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
+        <h2 id="cert-student-name" style="border:none; color:#0f172a; margin:8px 0;"></h2>
+        <p>قد أتمّ بنجاح نشاط <strong>الدرس (5): تصميم واجهة تطبيق الهاتف في MIT App Inventor</strong> (الأسبوع 17).</p>
+        <p id="cert-score" style="font-weight:bold; color:var(--success);"></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    
+function switchTab(index) {
+  document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === index));
+  document.querySelectorAll(".section").forEach((s, i) => s.classList.toggle("active", i === index));
+}
+let quizScore = 0;
+const quizAnswered = new Set();
+function initQuiz(quizData) {
+  const container = document.getElementById("quiz-container");
+  quizData.forEach((item, qIdx) => {
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    card.innerHTML = `<strong>${item.q}</strong>`;
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "quiz-options";
+    item.options.forEach((opt, oIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "quiz-opt";
+      btn.textContent = opt;
+      btn.onclick = () => {
+        optsDiv.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("correct", "wrong"));
+        if (oIdx === item.answer) {
+          btn.classList.add("correct");
+          if (!quizAnswered.has(qIdx)) { quizAnswered.add(qIdx); quizScore++; }
+        } else {
+          btn.classList.add("wrong");
+        }
+      };
+      optsDiv.appendChild(btn);
+    });
+    card.appendChild(optsDiv);
+    container.appendChild(card);
+  });
+}
+function generateCertificate(topicTitle, weekNum, totalQ) {
+  const name = document.getElementById("student-name").value.trim();
+  if (!name) { alert("يرجى كتابة اسم الطالب أولاً."); return; }
+  document.getElementById("cert-student-name").textContent = name;
+  document.getElementById("cert-score").textContent = `درجة التحقق من الفهم: ${quizScore} من ${totalQ}`;
+  document.getElementById("cert-box").style.display = "block";
+}
+
+    const quizData = [
+      { q: "1. ما الأداة المستخدمة لترتيب أزرار التكبير (+) والتصغير (-) بجانب بعضها أفقياً؟", options: ["HorizontalArrangement", "VerticalArrangement", "TextToSpeech"], answer: 0 },
+      { q: "2. لماذا يُنصح بإعادة تسمية الأزرار برمجياً مثل (btnZoomIn) بدلاً من (Button1)؟", options: ["لتسهيل التعرف عليها عند كتابة اللبنات البرمجية (Blocks)", "لتغيير لون الزر تلقائياً", "لتقليل حجم الشاشة"], answer: 0 },
+      { q: "3. أين نضبط لون خلفية الشاشة وحجم الخط؟", options: ["من لوحة الخصائص (Properties)", "من لوحة المكونات (Palette)", "من سلة المهملات"], answer: 0 }
+    ];
+    initQuiz(quizData);
+    
+    const w17Texts = {
+      pal: "لوحة المكونات (Palette): تحتوي على جميع الأدوات مثل Button و Label و HorizontalArrangement لسحبها إلى الشاشة.",
+      view: "العارض (Viewer): يمثل شاشة الهاتف الذكي الافتراضية التي تُرتب عليها العناصر وتعاين شكلها.",
+      comp: "قائمة المكونات (Components): تعرض شجرة العناصر المضافة للشاشة وتتيح إعادة تسميتها (Rename) أو حذفها.",
+      prop: "لوحة الخصائص (Properties): تتيح تعديل حجم الخط، لون الخلفية، الصورة، ومحاذاة النص لكل مكون محدد."
+    };
+    function infoW17(k) { document.getElementById("w17-box").textContent = w17Texts[k]; }
+    const w17Data = [
+      { n: "زر الأمر (Button) وعنوان النص (Label)", t: "vis" },
+      { n: "مكون تحويل النص إلى كلام (TextToSpeech)", t: "invis" },
+      { n: "أداة الترتيب الأفقي (HorizontalArrangement)", t: "vis" },
+      { n: "مستشعر الصوت (Sound / Player)", t: "invis" }
+    ];
+    let w17Hits = 0; const w17Set = new Set();
+    w17Data.forEach((it, i) => {
+      const d = document.createElement("div"); d.className = "item-row";
+      d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
+        <button class="choice-btn" onclick="chkW17(${i},'vis',this)">مكون مرئي (Visible)</button>
+        <button class="choice-btn" onclick="chkW17(${i},'invis',this)">مكون غير مرئي (Non-Visible)</button></div>`;
+      document.getElementById("list-w17").appendChild(d);
+    });
+    function chkW17(i, c, btn) {
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
+      const ok = w17Data[i].t === c; btn.classList.add(ok ? "ok" : "bad");
+      if (ok && !w17Set.has(i)) { w17Set.add(i); w17Hits++; } else if (!ok && w17Set.has(i)) { w17Set.delete(i); w17Hits--; }
+      document.getElementById("sum-w17").textContent = `النتيجة: ${w17Hits} من ${w17Data.length}`;
+    }
+    
+  </script>
+</body>
+</html>

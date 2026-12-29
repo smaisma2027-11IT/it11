@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأسبوع 6 | الدرس (5): خوارزميات جدولة العمليات في المعالج</title>
+  <style>
+:root {
+  --bg: #f0f7ff;
+  --card: #ffffff;
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --accent: #0ea5e9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --border: #bae6fd;
+}
+* { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+body { margin: 0; background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%); color: var(--text); line-height: 1.7; padding: 20px; }
+.container { max-width: 960px; margin: 0 auto; }
+header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08); border-top: 6px solid var(--primary); }
+.top-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.home-link { text-decoration: none; background: #e0f2fe; color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+.badge { display: inline-block; background: #e0f2fe; color: var(--primary-dark); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+h1 { margin: 8px 0 4px; font-size: 1.6rem; color: var(--primary-dark); }
+.subtitle { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { flex: 1; min-width: 190px; padding: 13px 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 12px; font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
+.section { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+.section.active { display: block; }
+h2 { margin-top: 0; color: var(--primary-dark); font-size: 1.28rem; border-bottom: 2px solid #e0f2fe; padding-bottom: 10px; }
+.item-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.choice-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.choice-btn:hover { background: #f0f9ff; }
+.choice-btn.ok { background: var(--success); color: #fff; border-color: var(--success); }
+.choice-btn.bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+.quiz-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.quiz-options { display: grid; gap: 8px; margin-top: 10px; }
+.quiz-opt { text-align: right; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.95rem; }
+.quiz-opt:hover { background: #f0f9ff; }
+.quiz-opt.correct { background: #dcfce7; border-color: var(--success); font-weight: 700; }
+.quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); }
+.action-btn { background: var(--primary); color: #fff; border: none; padding: 11px 20px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+.action-btn:hover { background: var(--primary-dark); }
+.certificate { display: none; margin-top: 20px; padding: 24px; border: 3px double var(--primary); border-radius: 16px; background: #f0f9ff; text-align: center; }
+.student-input { padding: 10px 14px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 1rem; width: 260px; max-width: 100%; margin-left: 8px; }
+.status-banner { margin-top: 14px; padding: 14px; border-radius: 10px; font-weight: 600; }
+.status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.status-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.status-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+.box-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+input[type="range"], input[type="number"], select { padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+table.sim-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+table.sim-table th, table.sim-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+table.sim-table th { background: #e0f2fe; color: var(--primary-dark); }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-nav">
+        <span class="badge">الأسبوع 6 (2026/2/12-8) | الصف الحادي عشر - المسار التكنولوجي</span>
+        <a href="index.html" class="home-link">← العودة لفهرس الأسابيع</a>
+      </div>
+      <h1>الدرس (5): خوارزميات جدولة العمليات في المعالج</h1>
+      <p class="subtitle">الوحدة الأولى: إدارة المشاريع — نشاط تربوي تفاعلي</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">1. محاكي خوارزميات الجدولة</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. تطبيقات الجدولة</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. تحدي الفهم</button>
+    </div>
+
+    <section class="section active" id="sec-0">
+<h2>أولاً: محاكي خوارزميات جدولة المعالج (CPU Scheduling)</h2>
+<p>لدينا 4 عمليات وصلت في نفس اللحظة (الزمن = 0). اختر الخوارزمية وشاهد ترتيب التنفيذ ومتوسط زمن الانتظار:</p>
+<table class="sim-table">
+  <thead><tr><th>العملية</th><th>زمن التنفيذ (Burst Time)</th><th>الأولوية (1 = الأعلى)</th></tr></thead>
+  <tbody>
+    <tr><td>P1</td><td>8 مللي ثانية</td><td>3</td></tr>
+    <tr><td>P2</td><td>2 مللي ثانية</td><td>1</td></tr>
+    <tr><td>P3</td><td>4 مللي ثانية</td><td>2</td></tr>
+    <tr><td>P4</td><td>6 مللي ثانية</td><td>4</td></tr>
+  </tbody>
+</table>
+<div style="margin-top:16px;" class="btn-group">
+  <button class="action-btn" onclick="simSched('fcfs')">من يأتي أولاً يُخدم أولاً (FCFS)</button>
+  <button class="action-btn" onclick="simSched('sjf')">الأقصر وقتاً أولاً (SJF)</button>
+  <button class="action-btn" onclick="simSched('prio')">حسب الأولوية (Priority)</button>
+  <button class="action-btn" onclick="simSched('rr')">التخصيص الدوري (Round Robin q=3)</button>
+</div>
+<div id="sched-out" class="status-banner status-ok" style="margin-top:14px;">اختر خوارزمية من الأعلى لمحاكاة الجدولة.</div>
+</section>
+    <section class="section" id="sec-1">
+<h2>ثانياً: اختر الخوارزمية الأنسب لكل نظام</h2>
+<div id="alg-list"></div>
+<p id="alg-sum" style="font-weight:700; color:var(--primary-dark);"></p>
+</section>
+    <section class="section" id="sec-2">
+      <h2>ثالثاً: اختبر فهمك وأصدر بطاقة الإنجاز</h2>
+      <div id="quiz-container"></div>
+      <div style="margin-top:20px; border-top:1px solid #e2e8f0; padding-top:16px;">
+        <input type="text" id="student-name" class="student-input" placeholder="اكتب اسمك الثلاثي هنا..." />
+        <button class="action-btn" onclick="generateCertificate('الدرس (5): خوارزميات جدولة العمليات في المعالج', 506)">إصدار بطاقة إنجاز النشاط</button>
+      </div>
+      <div class="certificate" id="cert-box">
+        <h3 style="color:var(--primary-dark); margin-top:0;">شهادة إتمام النشاط التربوي</h3>
+        <p>يشهد مختبر تكنولوجيا المعلومات بأن الطالب:</p>
+        <h2 id="cert-student-name" style="border:none; color:#0f172a; margin:8px 0;"></h2>
+        <p>قد أتمّ بنجاح نشاط <strong>الدرس (5): خوارزميات جدولة العمليات في المعالج</strong> (الأسبوع 6).</p>
+        <p id="cert-score" style="font-weight:bold; color:var(--success);"></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    
+function switchTab(index) {
+  document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === index));
+  document.querySelectorAll(".section").forEach((s, i) => s.classList.toggle("active", i === index));
+}
+let quizScore = 0;
+const quizAnswered = new Set();
+function initQuiz(quizData) {
+  const container = document.getElementById("quiz-container");
+  quizData.forEach((item, qIdx) => {
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    card.innerHTML = `<strong>${item.q}</strong>`;
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "quiz-options";
+    item.options.forEach((opt, oIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "quiz-opt";
+      btn.textContent = opt;
+      btn.onclick = () => {
+        optsDiv.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("correct", "wrong"));
+        if (oIdx === item.answer) {
+          btn.classList.add("correct");
+          if (!quizAnswered.has(qIdx)) { quizAnswered.add(qIdx); quizScore++; }
+        } else {
+          btn.classList.add("wrong");
+        }
+      };
+      optsDiv.appendChild(btn);
+    });
+    card.appendChild(optsDiv);
+    container.appendChild(card);
+  });
+}
+function generateCertificate(topicTitle, totalQ) {
+  const name = document.getElementById("student-name").value.trim();
+  if (!name) { alert("يرجى كتابة اسم الطالب أولاً."); return; }
+  document.getElementById("cert-student-name").textContent = name;
+  document.getElementById("cert-score").textContent = `درجة التحقق من الفهم: ${quizScore} من ${totalQ}`;
+  document.getElementById("cert-box").style.display = "block";
+}
+
+    const quizData = [
+  { q: "1. أي خوارزمية جدولة تمنح كل عملية شريحة زمنية ثابتة (Time Quantum) بالتناوب؟", options: ["التخصيص الدوري Round Robin", "FCFS", "SJF"], answer: 0 },
+  { q: "2. من عيوب خوارزمية FCFS عند وصول عملية طويلة جداً في البداية:", options: ["تأخر العمليات القصيرة التي تليها (تأثير القافلة)", "سرعة التنفيذ الفائقة", "عدم استخدام المعالج"], answer: 0 },
+  { q: "3. ما هو خيط المعالجة (Thread)؟", options: ["أصغر وحدة تنفيذ داخل العملية الواحدة", "نوع من كابلات الشبكة", "وحدة تخزين خارجية"], answer: 0 }
+];
+    initQuiz(quizData);
+    
+function simSched(type) {
+  const out = document.getElementById("sched-out");
+  if (type === "fcfs") {
+    out.innerHTML = "<strong>ترتيب FCFS:</strong> P1 (0→8) ← P2 (8→10) ← P3 (10→14) ← P4 (14→20)<br/>متوسط زمن الانتظار = (0 + 8 + 10 + 14) / 4 = <strong>8 مللي ثانية</strong>.";
+  } else if (type === "sjf") {
+    out.innerHTML = "<strong>ترتيب SJF (الأقصر أولاً):</strong> P2 (0→2) ← P3 (2→6) ← P4 (6→12) ← P1 (12→20)<br/>متوسط زمن الانتظار = (0 + 2 + 6 + 12) / 4 = <strong>5 مللي ثانية (الأقل انتظاراً!)</strong>.";
+  } else if (type === "prio") {
+    out.innerHTML = "<strong>ترتيب الأولوية:</strong> P2 (0→2) ← P3 (2→6) ← P1 (6→14) ← P4 (14→20)<br/>تُنفذ المهام الحرجة ذات الأولوية الأعلى أولاً.";
+  } else {
+    out.innerHTML = "<strong>ترتيب Round Robin (شريحة زمنية 3ms):</strong> P1(3) ← P2(2) ← P3(3) ← P4(3) ← P1(3) ← P3(1) ← P4(3) ← P1(2)<br/>تضمن العدالة وتمنع احتكار المعالج.";
+  }
+}
+const algData = [
+  { n: "أنظمة المشاركة الزمنية التفاعلية لضمان استجابة عادلة لجميع البرامج", t: "rr" },
+  { n: "نظام طوارئ يعطي الأسبقية المطلقة لعمليات النظام الحرجة", t: "prio" },
+  { n: "تقليل متوسط زمن الانتظار إلى أدنى حد ممكن عندما تكون أزمنة المهام معروفة", t: "sjf" }
+];
+let aHits = 0; const aSet = new Set();
+algData.forEach((it, i) => {
+  const d = document.createElement("div"); d.className = "item-row";
+  d.innerHTML = `<span><strong>${i+1}.</strong> ${it.n}</span><div class="btn-group">
+    <button class="choice-btn" onclick="chkAlg(${i},'rr',this)">Round Robin</button>
+    <button class="choice-btn" onclick="chkAlg(${i},'prio',this)">Priority</button>
+    <button class="choice-btn" onclick="chkAlg(${i},'sjf',this)">SJF</button></div>`;
+  document.getElementById("alg-list").appendChild(d);
+});
+function chkAlg(i, c, btn) {
+  btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("ok","bad"));
+  const ok = algData[i].t === c; btn.classList.add(ok ? "ok" : "bad");
+  if (ok && !aSet.has(i)) { aSet.add(i); aHits++; } else if (!ok && aSet.has(i)) { aSet.delete(i); aHits--; }
+  document.getElementById("alg-sum").textContent = `النتيجة: ${aHits} من ${algData.length}`;
+}
+
+  </script>
+</body>
+</html>
